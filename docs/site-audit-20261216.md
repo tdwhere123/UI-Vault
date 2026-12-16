@@ -20,3 +20,14 @@
 | 14 | 根目录无 LICENSE、无个人参考与下架声明 | 已修：根 LICENSE（MIT，tdwhere123，注明不覆盖第三方）、README/关于页/页脚声明 |
 
 测试：x-picks.test.mjs 覆盖引用原文逐字核对、源码包与运行时组合、参考条目不冒充文件、X 推荐/类型筛选/多词检索、来源级引用挂接、URL 状态往返、路径屏蔽、导出守卫。limited-countable-acceptances.test.mjs 原先要求 app.js/index.html 与验收基线逐字节一致；因本次必须改站壳，改为冻结预览挂载段与沙箱 iframe 标记（其余宿主文件仍逐字节冻结）。
+
+## 第三轮返工（2026-12-16 浏览器抽检 01dfe96e 之后）
+
+| # | 问题 | 处理 |
+|---|---|---|
+| 15 | 改版前后首页视觉几乎一样 | 首页加 hero 与由目录数据生成的统计、X 推荐横幅；卡片改为统一卡片容器，预览/标题/描述/来源/徽标分行，悬停上浮；侧栏分组加分隔线与计数胶囊；搜索结果显示命中词及各词命中数并高亮；详情页两栏（左预览，右元信息卡），窄屏单栏 |
+| 16 | 首页旧条目普遍显示“许可：不明” | 原因：轻目录 catalog.json 不含 license 字段。已在加载时按 items.json 同 ID 记录补齐 license；catalog.json 保持冻结哈希不变 |
+| 17 | master-ui:board 徽标“明确开源”与 GitHub NOASSERTION 不一致 | 核对 5c5a65cf 的 LICENSE、packages/ui/LICENSE、site/LICENSE：库与文档示例按 MIT，条目取自 site/examples/，维持明确开源，并在详情许可行写明 NOASSERTION 原因 |
+| 18 | master-ui:board 头像被 img-src data: blob: 拦截 | 上游 site/public/demo 图片原样内联为 data URI，CREDITS.md 随 ZIP；CSP 未改 |
+| 19 | assistant-ui 预览包 797 KB 超限 | 在语句边界拆成两个分片，按既有 runtime.scripts 契约加载 |
+| 20 | TentUI 隔离 | 组件为静态 React + Tailwind，不依赖服务端；按不明收 3 条源码条目 |

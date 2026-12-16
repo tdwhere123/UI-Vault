@@ -2,12 +2,12 @@
 
 本文件由 tools/x-picks/build.mjs 从 apps/atlas-sample/x-picks.json 同源数据生成。
 
-- 新条目：74（源码+站内预览 50，参考条目 24）
+- 新条目：77（源码+站内预览 54，参考条目 23）
 - 现有来源追加 X 引用：9 个来源
-- 隔离：3
+- 隔离：1
 - 均未做真实浏览器视觉/交互验收，不计入正式合格数（40/500 不变）。
 
-- 许可状态（逐项数据生成）：明确开源 45，受限 24，不明 5
+- 许可状态（逐项数据生成）：明确开源 46，受限 23，不明 8
 
 | id | 类型 | 标题 | 许可 | 许可状态 | X 引用（原帖 / 作者 / 推荐原话） |
 |---|---|---|---|---|---|
@@ -54,7 +54,6 @@
 | xref:designeer | reference | Designeer 设计资源精选 | 目录网站；许可未核 | 不明 | [@BenjaminUIX](https://x.com/BenjaminUIX/status/2131055763682660543)：“Hand-picked design resources and tools.” |
 | xref:microkit | reference | MicroKit 微交互合集 | 页面自称 MIT；未找到可核官方仓库，暂按许可待核 | 不明 | [@csaba_kissi](https://x.com/csaba_kissi/status/2124403937684103265)：“54 free UI microinteractions” |
 | xref:motiq | reference | Motiq 动效 React 组件 | 帖称开源；官方仓库与许可未核 | 不明 | [@csaba_kissi](https://x.com/csaba_kissi/status/2124403937684103265)：“86 open-source animated React components” |
-| xref:tentui | reference | TentUI 动效组件与区块 | 页面称 source-available（非明确开源） | 受限 | [@csaba_kissi](https://x.com/csaba_kissi/status/2132387495719678191)：“39 free animated React components” |
 | xref:shadcn-studio-blocks | reference | Shadcn Studio 区块 | Free & Pro 混合；Pro 不收 | 受限 | [@csaba_kissi](https://x.com/csaba_kissi/status/2128402936661508593)：“57 free Shadcn blocks” |
 | xref:aceternity-ui | reference | Aceternity UI | 免费组件与 Pro 并存；帖中仓库链接 404 | 受限 | [@OTWAICOMMUNITY](https://x.com/OTWAICOMMUNITY/status/2130676918018101331)：“Modern animated components and effects for standout websites.” |
 | xref:21st-dev | reference | 21st.dev 组件社区 | 社区平台；各组件作者许可各异 | 不明 | [@VullnetAdemaj](https://x.com/VullnetAdemaj/status/2125154106264170637)：“Prompt Designs” |
@@ -83,8 +82,12 @@
 | master-ui:multi-step | source | Master UI 多步表单示例页 | MIT（packages/ui/LICENSE；site/LICENSE 声明文档示例按 MIT） | 明确开源 | [@aron1tw](https://x.com/aron1tw/status/2130959013265432822)：“Native HTML and CSS, so the same markup works in React, Svelte, Vue or plain HTML.” |
 | master-ui:filter-bar | source | Master UI 筛选栏示例页 | MIT（packages/ui/LICENSE；site/LICENSE 声明文档示例按 MIT） | 明确开源 | [@aron1tw](https://x.com/aron1tw/status/2130959013265432822)：“Native HTML and CSS, so the same markup works in React, Svelte, Vue or plain HTML.” |
 | master-ui:file-upload | source | Master UI 文件上传示例页 | MIT（packages/ui/LICENSE；site/LICENSE 声明文档示例按 MIT） | 明确开源 | [@aron1tw](https://x.com/aron1tw/status/2130959013265432822)：“Native HTML and CSS, so the same markup works in React, Svelte, Vue or plain HTML.” |
+| assistant-ui:local-thread | source | assistant-ui 本地运行时对话线程 | MIT | 明确开源 | [@OTWAICOMMUNITY](https://x.com/OTWAICOMMUNITY/status/2130676918018101331)：“Build polished AI chat interfaces with reusable React components.” |
 | libdev:border-beam | source | Libraries.dev Border Beam 描边光束 | MIT | 明确开源 | [@BenjaminUIX](https://x.com/BenjaminUIX/status/2131055763682660543)：“Every UI library in one place.” |
 | libdev:thinking-orbs | source | Libraries.dev Thinking Orb 思考指示球 | MIT | 明确开源 | [@BenjaminUIX](https://x.com/BenjaminUIX/status/2131055763682660543)：“Every UI library in one place.” |
+| tentui:animated-tabs | source | TentUI 动效标签页 | 仓库无 LICENSE 文件；站内许可页为 TentUI License（source-available：可用于终端产品，禁止在市场转售组件或模板） | 不明 | [@csaba_kissi](https://x.com/csaba_kissi/status/2132387495719678191)：“39 free animated React components” |
+| tentui:glass-toggle | source | TentUI 玻璃开关 | 仓库无 LICENSE 文件；站内许可页为 TentUI License（source-available：可用于终端产品，禁止在市场转售组件或模板） | 不明 | [@csaba_kissi](https://x.com/csaba_kissi/status/2132387495719678191)：“39 free animated React components” |
+| tentui:elastic-slider | source | TentUI 弹性滑块 | 仓库无 LICENSE 文件；站内许可页为 TentUI License（source-available：可用于终端产品，禁止在市场转售组件或模板） | 不明 | [@csaba_kissi](https://x.com/csaba_kissi/status/2132387495719678191)：“39 free animated React components” |
 
 ## 现有来源追加引用
 
@@ -101,5 +104,3 @@
 ## 隔离
 
 - jolyui.dev（未知）：域名当前为停放页，无可核来源，排除。 引用帖 https://x.com/csaba_kissi/status/2122229433042170182
-- TentUI（仓库无 LICENSE（页面称 source-available））：已找到公开仓库，但为含服务端的 turbo monorepo，本批未完成构建；保留参考条目，待下批。 引用帖 https://x.com/csaba_kissi/status/2132387495719678191
-- assistant-ui 本地运行时对话线程（MIT）：构建失败：bundle 797393 bytes exceeds the 700KB preview script limit 引用帖 https://x.com/OTWAICOMMUNITY/status/2130676918018101331

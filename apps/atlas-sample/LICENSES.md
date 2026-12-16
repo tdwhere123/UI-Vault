@@ -70,8 +70,10 @@ Remix Icon当前官方许可限制独立图标集合的再分发，未纳入本�
 - **Vercel Labs UI**：<https://github.com/vercel-labs/ui> @ `21c25165af8272747d029c06a98a1269ea0db729`，Apache-2.0，许可状态 明确开源。原 LICENSE（LICENSE）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
 - **benday**：<https://github.com/KacemMathlouthi/benday> @ `04e05f356f83ae36426b698fb08ca5ce2e4643d8`，MIT，许可状态 明确开源。原 LICENSE（LICENSE）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
 - **React Bits**：<https://github.com/DavidHDev/react-bits> @ `59448805081e58b811181878cbf90924fd4bfa74`，MIT + Commons Clause，许可状态 受限。原 LICENSE（LICENSE.md）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
-- **Master UI**：<https://github.com/master-co/ui> @ `5c5a65cfce6197af62d35e6e8e8f8e1ea2b0bac2`，MIT（packages/ui/LICENSE；site/LICENSE 声明文档示例按 MIT），许可状态 明确开源。原 LICENSE（LICENSE、packages/ui/LICENSE、site/LICENSE、packages/ui/THIRD_PARTY_NOTICES.md）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
-- **assistant-ui**：<https://github.com/assistant-ui/assistant-ui> @ `7cd3559dd666731848c327baaa82cae28ad177cd`，MIT。本批已按锁文件安装并构建，但预览包 797 KB 超过 700 KB 单脚本上限，隔离，未收源码条目。
+- **Master UI**：<https://github.com/master-co/ui> @ `5c5a65cfce6197af62d35e6e8e8f8e1ea2b0bac2`，MIT（packages/ui/LICENSE；site/LICENSE 声明文档示例按 MIT），许可状态 明确开源。演示图片按上游 site/public/demo/CREDITS.md（Pexels / Unsplash 许可）原样内联为 data URI。原 LICENSE（LICENSE、packages/ui/LICENSE、site/LICENSE、packages/ui/THIRD_PARTY_NOTICES.md）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
+- **assistant-ui**：<https://github.com/assistant-ui/assistant-ui> @ `7cd3559dd666731848c327baaa82cae28ad177cd`，MIT。预览包 797 KB 超过 700 KB 单脚本上限，已按既有 runtime.scripts 分片契约在语句边界拆成两个分片（各 < 700 KB），收为源码条目。
+- **TentUI**：<https://github.com/sourabhs701/tentui.com> @ `16b7b41a20e5431afa08fe90354b241bfdeff886`，仓库无 LICENSE 文件，站内许可页为 TentUI License（source-available），许可状态 不明；许可页原文 `apps/web/src/app/(site)/(company)/license/page.tsx` 随 ZIP 保存。组件本身是静态 React + Tailwind，不依赖其服务端，已收 3 条源码条目。
+- **Master UI 许可说明**：GitHub 识别为 NOASSERTION，因根 LICENSE 是自定义说明；该说明与 site/LICENSE 写明库与文档示例按 MIT，条目取自 site/examples/，故为明确开源。
 - **Libraries.dev**：<https://github.com/Jakubantalik/Libraries.dev> @ `9194b0e215390773abbc753da506b35a081ad501`，MIT，许可状态 明确开源。原 LICENSE（LICENSE）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
 - 以上 React 条目由本仓库脚本 `tools/react-picks/build.mjs` 在仓库外按上游锁文件安装依赖后用 esbuild 打包，是本地构建产物，不是上游官方发布包。
 - **React Bits** 的 MIT + Commons Clause 限制再分发与售卖：按阿黄 2026-12-16 授权以“受限”状态收作个人参考源码条目，保留原 LICENSE.md 与版权；早先 Animate UI 因同类条款跳过的记录保持不变，未重新收录。

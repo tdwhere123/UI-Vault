@@ -71,7 +71,8 @@
    "cite": {
     "post": "2130959013265432822",
     "quote": "Native HTML and CSS, so the same markup works in React, Svelte, Vue or plain HTML."
-   }
+   },
+   "licenseNote": "GitHub 许可证识别为 NOASSERTION，因为根 LICENSE 是自定义许可说明而非标准 MIT 全文；该说明写明 packages/ui/ 及 site/ 以外的一方源码按 packages/ui/LICENSE 的 MIT 许可，site/LICENSE 写明文档中供复用的示例（含页面标记）按同一 MIT 许可。本条取自 site/examples/，故按固定 SHA 5c5a65cf 的 LICENSE 原文判为明确开源。"
   },
   "assistantui": {
    "dir": "assistant-ui",
@@ -99,6 +100,30 @@
    "cite": {
     "post": "2131055763682660543",
     "quote": "Every UI library in one place."
+   }
+  },
+  "tentui": {
+   "dir": "sourabhs701-tentui.com",
+   "repo": "https://github.com/sourabhs701/tentui.com",
+   "source": "TentUI",
+   "license": "仓库无 LICENSE 文件；站内许可页为 TentUI License（source-available：可用于终端产品，禁止在市场转售组件或模板）",
+   "licenseStatus": "不明",
+   "licenseFiles": [
+    "apps/web/src/app/(site)/(company)/license/page.tsx"
+   ],
+   "esbuildArgs": [
+    "--alias:@/components/ui={repo}/packages/ui/src/components",
+    "--alias:@={repo}/apps/web/src",
+    "--alias:@tentui.com/ui/globals.css={repo}/packages/ui/src/styles/globals.css",
+    "--alias:@tentui.com/ui={repo}/packages/ui/src",
+    "--alias:tailwindcss={build}/sourabhs701-tentui.com/node_modules/.pnpm/tailwindcss@4.3.2/node_modules/tailwindcss",
+    "--alias:tw-animate-css={build}/sourabhs701-tentui.com/node_modules/.pnpm/tw-animate-css@1.4.0/node_modules/tw-animate-css",
+    "--alias:shadcn/tailwind.css={build}/sourabhs701-tentui.com/node_modules/.pnpm/shadcn@4.13.0_typescript@7.0.2/node_modules/shadcn/dist/tailwind.css",
+    "--alias:shadcn={build}/sourabhs701-tentui.com/node_modules/.pnpm/shadcn@4.13.0_typescript@7.0.2/node_modules/shadcn"
+   ],
+   "cite": {
+    "post": "2132387495719678191",
+    "quote": "39 free animated React components"
    }
   }
  },
@@ -366,7 +391,12 @@
    "noReactMount": true,
    "exportName": "",
    "custom": "import '@master/css';\nimport '@master/ui';\nimport {MasterCSSRuntime} from '@master/css-runtime';\nimport {defaultProgram} from '@master/css-runtime/default-program';\nimport {mount} from './main.js';\nMasterCSSRuntime.start({program:defaultProgram});\nmount(document.querySelector('[data-example]'));\n",
-   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。"
+   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。",
+   "publicDir": "site/public",
+   "assetLicenseFiles": [
+    "site/public/demo/CREDITS.md"
+   ],
+   "assetCredit": "图片来源见 site/public/demo/CREDITS.md：Pexels / Unsplash 许可的免费图库照片与程序生成壁纸"
   },
   {
    "id": "master-ui:messaging",
@@ -382,7 +412,12 @@
    "noReactMount": true,
    "exportName": "",
    "custom": "import '@master/css';\nimport '@master/ui';\nimport {MasterCSSRuntime} from '@master/css-runtime';\nimport {defaultProgram} from '@master/css-runtime/default-program';\nimport {mount} from './main.js';\nMasterCSSRuntime.start({program:defaultProgram});\nmount(document.querySelector('[data-example]'));\n",
-   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。"
+   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。",
+   "publicDir": "site/public",
+   "assetLicenseFiles": [
+    "site/public/demo/CREDITS.md"
+   ],
+   "assetCredit": "图片来源见 site/public/demo/CREDITS.md：Pexels / Unsplash 许可的免费图库照片与程序生成壁纸"
   },
   {
    "id": "master-ui:multi-step",
@@ -398,7 +433,12 @@
    "noReactMount": true,
    "exportName": "",
    "custom": "import '@master/css';\nimport '@master/ui';\nimport {MasterCSSRuntime} from '@master/css-runtime';\nimport {defaultProgram} from '@master/css-runtime/default-program';\nimport {mount} from './main.js';\nMasterCSSRuntime.start({program:defaultProgram});\nmount(document.querySelector('[data-example]'));\n",
-   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。"
+   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。",
+   "publicDir": "site/public",
+   "assetLicenseFiles": [
+    "site/public/demo/CREDITS.md"
+   ],
+   "assetCredit": "图片来源见 site/public/demo/CREDITS.md：Pexels / Unsplash 许可的免费图库照片与程序生成壁纸"
   },
   {
    "id": "master-ui:filter-bar",
@@ -414,7 +454,12 @@
    "noReactMount": true,
    "exportName": "",
    "custom": "import '@master/css';\nimport '@master/ui';\nimport {MasterCSSRuntime} from '@master/css-runtime';\nimport {defaultProgram} from '@master/css-runtime/default-program';\nimport {mount} from './main.js';\nMasterCSSRuntime.start({program:defaultProgram});\nmount(document.querySelector('[data-example]'));\n",
-   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。"
+   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。",
+   "publicDir": "site/public",
+   "assetLicenseFiles": [
+    "site/public/demo/CREDITS.md"
+   ],
+   "assetCredit": "图片来源见 site/public/demo/CREDITS.md：Pexels / Unsplash 许可的免费图库照片与程序生成壁纸"
   },
   {
    "id": "master-ui:file-upload",
@@ -430,7 +475,12 @@
    "noReactMount": true,
    "exportName": "",
    "custom": "import '@master/css';\nimport '@master/ui';\nimport {MasterCSSRuntime} from '@master/css-runtime';\nimport {defaultProgram} from '@master/css-runtime/default-program';\nimport {mount} from './main.js';\nMasterCSSRuntime.start({program:defaultProgram});\nmount(document.querySelector('[data-example]'));\n",
-   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。"
+   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。",
+   "publicDir": "site/public",
+   "assetLicenseFiles": [
+    "site/public/demo/CREDITS.md"
+   ],
+   "assetCredit": "图片来源见 site/public/demo/CREDITS.md：Pexels / Unsplash 许可的免费图库照片与程序生成壁纸"
   },
   {
    "id": "assistant-ui:local-thread",
@@ -466,6 +516,58 @@
    "exportName": "Demo",
    "note": "演示外壳为本站编写，使用组件默认参数。",
    "custom": "import {ThinkingOrb} from './src/index';\nfunction Demo(){return <div style={{minHeight:'100vh',display:'grid',placeItems:'center',background:'#fafaf9'}}><ThinkingOrb/></div>}\nexport {Demo};"
+  },
+  {
+   "id": "tentui:animated-tabs",
+   "lib": "tentui",
+   "title": "TentUI 动效标签页",
+   "category": "导航与组织",
+   "files": [
+    "apps/web/src/index.css",
+    "apps/web/src/registry/examples/animated-tabs-demo.tsx",
+    "apps/web/src/registry/components/animated-tabs/animated-tabs.tsx",
+    "apps/web/src/registry/components/animated-tabs/index.ts"
+   ],
+   "custom": "import './index.css';\nimport C from './registry/examples/animated-tabs-demo';\nimport {createRoot} from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<C/>);",
+   "entryDir": "apps/web/src",
+   "exportName": "C",
+   "wrapStyle": "min-height:100vh;display:flex;align-items:center;justify-content:center",
+   "note": "演示为上游 registry/examples 原样示例；样式为上游 Tailwind v4 全局样式（apps/web/src/index.css 与 packages/ui globals.css）随包编译。",
+   "noReactMount": true
+  },
+  {
+   "id": "tentui:glass-toggle",
+   "lib": "tentui",
+   "title": "TentUI 玻璃开关",
+   "category": "输入与选择",
+   "files": [
+    "apps/web/src/index.css",
+    "apps/web/src/registry/examples/glass-toggle-demo.tsx",
+    "apps/web/src/registry/components/glass-toggle/glass-toggle.tsx"
+   ],
+   "custom": "import './index.css';\nimport C from './registry/examples/glass-toggle-demo';\nimport {createRoot} from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<C/>);",
+   "entryDir": "apps/web/src",
+   "exportName": "C",
+   "wrapStyle": "min-height:100vh;display:flex;align-items:center;justify-content:center",
+   "note": "演示为上游 registry/examples 原样示例；样式为上游 Tailwind v4 全局样式（apps/web/src/index.css 与 packages/ui globals.css）随包编译。",
+   "noReactMount": true
+  },
+  {
+   "id": "tentui:elastic-slider",
+   "lib": "tentui",
+   "title": "TentUI 弹性滑块",
+   "category": "输入与选择",
+   "files": [
+    "apps/web/src/index.css",
+    "apps/web/src/registry/examples/elastic-slider-demo.tsx",
+    "apps/web/src/registry/components/elastic-slider/elastic-slider.tsx"
+   ],
+   "custom": "import './index.css';\nimport C from './registry/examples/elastic-slider-demo';\nimport {createRoot} from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<C/>);",
+   "entryDir": "apps/web/src",
+   "exportName": "C",
+   "wrapStyle": "min-height:100vh;display:flex;align-items:center;justify-content:center",
+   "note": "演示为上游 registry/examples 原样示例；样式为上游 Tailwind v4 全局样式（apps/web/src/index.css 与 packages/ui globals.css）随包编译。",
+   "noReactMount": true
   }
  ]
 }

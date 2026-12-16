@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {Script} from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,mkdtempSync,writeFileSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -89,11 +90,12 @@ test('built React/Master entries ship pinned originals, licenses, dependency not
   assert.match(x.revision,/^[0-9a-f]{40}$/);assert.ok(x.upstream.includes('/blob/'+x.revision+'/'));
   const dir=x.preview.slice(0,x.preview.lastIndexOf('/'));const names=zipNames(join(ROOT,x.archive));
   for(const n of ['index.html','runtime.js','runtime.css','entry.tsx','THIRD-PARTY.md','SOURCE.txt'])assert.ok(names.includes(n),x.id+' '+n);
-  assert.ok(names.some(n=>/^(?:[^/]+\/)*LICENSE/.test(n)),x.id+' license');assert.ok(names.some(n=>n.startsWith('originals/')),x.id+' originals');
+  if(x.id.startsWith('tentui:')){assert.ok(names.some(n=>/\/license\/page\.tsx$/.test(n)),x.id+' license page');assert.equal(x.licenseStatus,'不明')}else assert.ok(names.some(n=>/^(?:[^/]+\/)*LICENSE/.test(n)),x.id+' license');assert.ok(names.some(n=>n.startsWith('originals/')),x.id+' originals');
   assert.ok(existsSync(join(ROOT,x.code)),x.code);assert.ok(Array.isArray(x.thirdParty));
   assert.match(text(dir+'/THIRD-PARTY.md'),/打包进 runtime\.js 的第三方包/);
-  const item=adaptPick(x),runtime=runtimeFor(item);assert.doesNotThrow(()=>composePreview(text(x.preview),text(runtime.css),text(runtime.js),runtime));
-  assert.ok(readFileSync(join(ROOT,runtime.js)).length<=700*1024);
+  const item=adaptPick(x),runtime=runtimeFor(item);const parts=runtime.scripts??[runtime.scriptSrc];const joined=parts.map(n=>text(dir+'/'+n)).join('\n;\n');assert.doesNotThrow(()=>composePreview(text(x.preview),text(runtime.css),joined,runtime));
+  for(const n of parts)assert.ok(readFileSync(join(ROOT,dir+'/'+n)).length<700*1024,x.id+' '+n);
+  assert.doesNotMatch(text(x.preview),/(?:src|href)="\/[^"\/]/,x.id+' root-relative asset');
  }
  assert.ok(picks.entries.filter(x=>x.id.startsWith('reactbits:')).every(x=>x.licenseStatus==='受限'));
 });
@@ -130,4 +132,37 @@ test('local-path guard: rewrite rules, code-literal exemption and full-site scan
 });
 test('footer and about carry the personal-reference and takedown notice',()=>{
  const html=text('index.html');assert.match(html,/仅作个人参考/);assert.match(html,/github\.com\/tdwhere123\/UI-Vault\/issues/);assert.match(html,/不受本仓库 MIT 覆盖/);
+});
+
+test('assistant-ui and TentUI are source entries; assistant-ui preview is split into declared chunks each under 700KB',()=>{
+ const aui=picks.entries.find(x=>x.id==='assistant-ui:local-thread');assert.ok(aui&&aui.entryType==='source');assert.deepEqual(aui.runtime.scripts,['runtime-part1.js','runtime.js']);
+ const dir='batches/react-picks-20261216/assistant-ui-local-thread';const html=text(dir+'/index.html');assert.ok(html.indexOf('<script src="runtime-part1.js">')<html.indexOf('<script src="runtime.js">'));
+ const joined=['runtime-part1.js','runtime.js'].map(n=>text(dir+'/'+n)).join('\n;\n');assert.ok(Buffer.byteLength(joined)>700*1024);new Script(joined);
+ const tent=picks.entries.filter(x=>x.id.startsWith('tentui:'));assert.ok(tent.length>=3);assert.ok(tent.every(x=>x.entryType==='source'&&x.licenseStatus==='不明'&&x.citations.length));
+ assert.ok(!picks.entries.some(x=>x.id==='xref:tentui'));assert.deepEqual(picks.isolated.map(i=>i.name),['jolyui.dev']);
+});
+test('Master UI demo images are inlined as data URIs and credited; license conclusion matches the pinned LICENSE texts',()=>{
+ for(const id of ['master-ui-board','master-ui-messaging']){const html=text('batches/react-picks-20261216/'+id+'/index.html');assert.ok((html.match(/src="data:image\/webp;base64,/g)||[]).length>=5,id);assert.match(text('batches/react-picks-20261216/'+id+'/SOURCE.txt'),/inlined as data: URIs/);assert.ok(zipNames(join(ROOT,'batches/react-picks-20261216/'+id+'/bundle.zip')).includes('site/public/demo/CREDITS.md'))}
+ const root=text('batches/react-picks-20261216/master-ui-board/LICENSE'),site=text('batches/react-picks-20261216/master-ui-board/site/LICENSE'),pkg=text('batches/react-picks-20261216/master-ui-board/packages/ui/LICENSE');
+ assert.match(root,/outside site\/ are licensed\s+under the MIT License/);assert.match(site,/available under the MIT License/);assert.match(pkg,/MIT License/);
+ assert.ok(picks.entries.filter(x=>x.id.startsWith('master-ui:')).every(x=>x.licenseStatus==='明确开源'&&/NOASSERTION/.test(x.licenseNote||'')));
+});
+test('listing cards get the recorded license: light catalog entries resolve to MIT sources, only entries without license data are 不明',async()=>{
+ const cat=JSON.parse(text('catalog.json')),full=JSON.parse(text('items.json'));const byId=new Map(full.map(x=>[x.id,x.license]));
+ assert.ok(cat.every(x=>x.license===undefined),'catalog.json stays frozen and light');
+ const merged=cat.map(x=>({...x,license:byId.get(x.id)}));assert.ok(merged.every(x=>licenseStatusOf(x)==='明确开源'));
+ assert.equal(licenseStatusOf(merged.find(x=>x.id==='magicui:warp')),'明确开源');
+ const cand=JSON.parse(text('candidate-catalog.json')).filter(x=>x.preview);assert.ok(cand.filter(x=>/Uiverse/.test(x.source)).every(x=>licenseStatusOf(x)==='明确开源'));
+ const oldUnknown=[...merged,...cand].filter(x=>licenseStatusOf(x)==='不明');assert.deepEqual(oldUnknown,[]);
+ assert.match(text('app.js'),/licenseById=new Map/);
+});
+test('round 3 layout: hero with data-generated stats, X picks banner, card rows, search term chips, two-column detail',()=>{
+ const html=text('index.html'),app=text('app.js'),css=text('style.css');
+ for(const id of ['hero','hero-stats','xpicks-banner'])assert.match(html,new RegExp('id="'+id+'"'));
+ assert.match(app,/stat\(dl,'站内条目',items\.length/);assert.match(app,/items\.filter\(x=>licenseStatusOf\(x\)===k\)\.length/);
+ assert.match(app,/card-badges/);assert.match(app,/card-source/);assert.match(app,/query-term-count/);assert.match(app,/mark\.hit|,'hit'\)/);
+ assert.match(css,/#detail:not\(\[hidden\]\)\{display:grid;grid-template-columns:minmax\(0,1fr\) 340px/);
+ assert.match(css,/@media\(max-width:760px\)\{main\{padding-top:18px\}\.hero/);
+ assert.doesNotMatch(html,/https?:\/\/[^"']*\.(?:js|css)/);
+ assert.match(html,/<iframe id="demo" title="组件交互预览" sandbox="allow-scripts"><\/iframe>/);
 });
