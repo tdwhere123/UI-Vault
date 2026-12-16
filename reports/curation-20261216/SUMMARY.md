@@ -1,6 +1,6 @@
 # 质量门槛结果（生成）
 
-- 总数 1474，精选 536，正式合格但判为普通、待拍板 40，删除 898
+- 总数 1474，精选 553，正式合格但判为普通、待拍板 40，删除 881
 
 ## 正式合格条目（40 条 ledger）中判为普通的
 
@@ -54,6 +54,7 @@
 - Cult UI：29
 - Bencho：27
 - Uiverse Galaxy：23
+- UI Layouts：19
 - SmoothUI：14
 - AI Canvas free library：12
 - Motion Primitives：10
@@ -71,7 +72,6 @@
 - Orb UI：3
 - SpatialBoard：3
 - TentUI：3
-- UI Layouts：2
 - Beautiful UI：2
 - plop-ui：2
 - fluidkit：2

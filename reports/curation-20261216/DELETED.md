@@ -3,8 +3,8 @@
 由 tools/curation/score.mjs + tools/curation/rules.json 生成，数字全部来自 scores.json。
 
 - 删除前基线：a0ed1c0b0a90f8a2ba9f1fb7c1111d237e7573b7（找回：git checkout a0ed1c0b0a90f8a2ba9f1fb7c1111d237e7573b7 -- <路径>）
-- 打分总数 1474；保留 576（其中精选 536、正式合格待拍板 40）；删除 898
-- 删除路径单元 1009 个（整批目录 161 个），见 DELETED.json 的 removedPaths
+- 打分总数 1474；保留 593（其中精选 553、正式合格待拍板 40）；删除 881
+- 删除路径单元 981 个（整批目录 155 个），见 DELETED.json 的 removedPaths
 
 ## 按来源
 
@@ -25,7 +25,6 @@
 | AdminLTE | 23 |
 | daisyUI | 23 |
 | Mantine UI | 21 |
-| UI Layouts | 17 |
 | Tailblocks | 14 |
 | Prompt Kit | 10 |
 | AstryX | 10 |
@@ -240,23 +239,6 @@
 | cult:ai-instructions | Cult UI | 可组合智能指令管理 | 得分 1（门槛 2）：+3 展示型来源 Cult UI；-2 基础组件词 开关,设置 |
 | eldora:pricing-02 | Eldora UI | 三档功能对照表 | 人工修正：普通三档定价表；得分 2（门槛 2）：+3 展示型来源 Eldora UI；-1 基础组件词 pricing |
 | leko:jodie-complete-site | LekoArts | 非对称设计图集与项目阅读 | 得分 1（门槛 2）：+1 独立项目展示件 |
-| uilayout:gallery-modal-slider | UI Layouts | 素材墙与纵向胶片预览 | 得分 -1（门槛 2）：-2 组件库/模板来源 UI Layouts；+2 风格标签 空间感；+1 动效/质感词 drag；-2 基础组件词 按钮,modal |
-| uilayout:trading-price-flow | UI Layouts | 价格与涨跌流动 | 得分 -1（门槛 2）：-2 组件库/模板来源 UI Layouts；+1 动效/质感词 motion |
-| uilayout:attachment-composer | UI Layouts | 本地图片附件输入 | 得分 -2（门槛 2）：-2 组件库/模板来源 UI Layouts |
-| uilayout:tree-code-viewer | UI Layouts | 文件树与代码联动 | 得分 -2（门槛 2）：-2 组件库/模板来源 UI Layouts |
-| uilayout:drag-drag-items | UI Layouts | 拖动元素布局 | 得分 -1（门槛 2）：-2 组件库/模板来源 UI Layouts；+1 动效/质感词 drag |
-| uilayout:swapy-swapy-handle | UI Layouts | 拖柄交换布局 | 得分 -2（门槛 2）：-2 组件库/模板来源 UI Layouts |
-| uilayout:scroll-animation-sticky-hero-scroll | UI Layouts | 吸附首屏滚动展示 | 得分 -1（门槛 2）：-2 组件库/模板来源 UI Layouts；+1 动效/质感词 animat |
-| uilayout:scroll-animation-repeat-scroll | UI Layouts | 重复滚动动效 | 得分 0（门槛 2）：-2 组件库/模板来源 UI Layouts；+2 动效/质感词 动效,animat |
-| uilayout:timeline-animation-index | UI Layouts | 常见问题区块滚动显现 | 得分 -1（门槛 2）：-2 组件库/模板来源 UI Layouts；+1 动效/质感词 animat |
-| uilayout:mac-genie-effect | UI Layouts | 窗口收缩精灵动效 | 得分 -1（门槛 2）：-2 组件库/模板来源 UI Layouts；+1 动效/质感词 动效 |
-| uilayout:linear-modal-standalone-version | UI Layouts | 快捷操作模态框 | 得分 -3（门槛 2）：-2 组件库/模板来源 UI Layouts；-1 基础组件词 modal |
-| uilayout:image-reveal-image-reveal | UI Layouts | 图片揭示动效 | 得分 -1（门槛 2）：-2 组件库/模板来源 UI Layouts；+1 动效/质感词 动效 |
-| uilayout:drawer-nested-vaul-drawer | UI Layouts | 嵌套抽屉 | 得分 -2（门槛 2）：-2 组件库/模板来源 UI Layouts |
-| uilayout:drawer-responsive-header | UI Layouts | 响应式页头抽屉 | 得分 -2（门槛 2）：-2 组件库/模板来源 UI Layouts |
-| uilayout:footers-animated-logo-footer | UI Layouts | 动态标识页脚 | 得分 -3（门槛 2）：-2 组件库/模板来源 UI Layouts；+1 动效/质感词 animat；-2 基础组件词 页脚,footer |
-| uilayout:card-product-card4 | UI Layouts | 商品展示卡片 | 得分 -2（门槛 2）：-2 组件库/模板来源 UI Layouts |
-| uilayout:color-picker-raws-color-picker | UI Layouts | 原生色彩选择器 | 得分 -2（门槛 2）：-2 组件库/模板来源 UI Layouts |
 | kibo:calendar | Kibo | 事件月历与月份导航 | 得分 -2（门槛 2）：-2 组件库/模板来源 Kibo |
 | kibo:deck | Kibo | 可拖拽卡组导航 | 得分 0（门槛 2）：-2 组件库/模板来源 Kibo；+2 动效/质感词 motion,拖拽 |
 | kibo:dialog-stack | Kibo | 多层对话框流程 | 得分 -4（门槛 2）：-2 组件库/模板来源 Kibo；-2 基础组件词 表单,对话框 |
