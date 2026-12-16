@@ -32,6 +32,7 @@ for(const s of specs.items){
   const meta=join(buildRoot,'_meta-'+slug+'.json');
   execFileSync(esbuild,[entry,'--bundle','--format=iife','--minify','--jsx=automatic','--target=es2020','--loader:.svg=dataurl','--loader:.png=dataurl','--loader:.woff2=dataurl','--define:process.env.NODE_ENV="production"','--legal-comments=eof','--metafile='+meta,'--outfile='+join(out,'runtime.js'),...(lib.esbuildArgs||[]).map(a=>a.replaceAll('{repo}',repoDir).replaceAll('{build}',buildRoot))],{cwd:entryDir,stdio:['ignore','pipe','pipe']});
   if(!existsSync(join(out,'runtime.css')))await writeFile(join(out,'runtime.css'),'');
+  if(lib.tailwind){const {compileTailwind}=await import('./tailwind-css.mjs');const tw=await compileTailwind(buildRoot,slug,lib.dir,lib.tailwind.css,entryDir);if(/@tailwind\s/.test(tw))throw Error('Tailwind directives left uncompiled');await writeFile(join(out,'runtime.css'),tw)}
   const jsBytes=(await stat(join(out,'runtime.js'))).size;let chunks=null;
   if(jsBytes>=700*1024){const acorn=await import(pathToFileURL(join(buildRoot,'ui/node_modules/acorn/dist/acorn.mjs')).href);const parts=splitBundle(await readFile(join(out,'runtime.js'),'utf8'),640*1024,acorn);if(parts.length>16||parts.some(p=>Buffer.byteLength(p)>=700*1024))throw Error('bundle '+jsBytes+' bytes cannot be split under the 700KB preview script limit');
    chunks=[...parts.slice(0,-1).map((_,i)=>'runtime-part'+(i+1)+'.js'),'runtime.js'];for(let i=0;i<parts.length-1;i++)await writeFile(join(out,chunks[i]),parts[i]);await writeFile(join(out,'runtime.js'),parts.at(-1))}

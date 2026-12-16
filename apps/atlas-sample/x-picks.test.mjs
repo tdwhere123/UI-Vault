@@ -166,3 +166,26 @@ test('round 3 layout: hero with data-generated stats, X picks banner, card rows,
  assert.doesNotMatch(html,/https?:\/\/[^"']*\.(?:js|css)/);
  assert.match(html,/<iframe id="demo" title="组件交互预览" sandbox="allow-scripts"><\/iframe>/);
 });
+
+test('X picks banner is not an aside, so the fixed sidebar rule cannot pin it over the sidebar',()=>{
+ const html=text('index.html');assert.match(html,/<div id="xpicks-banner"/);assert.doesNotMatch(html,/<aside id="xpicks-banner"/);
+ assert.equal((html.match(/<aside\b/g)||[]).length,1);assert.match(html,/<aside id="sidebar">/);
+});
+test('TentUI previews ship compiled Tailwind utilities, not the unprocessed @tailwind directive',()=>{
+ for(const s of ['tentui-animated-tabs','tentui-glass-toggle','tentui-elastic-slider']){const css=text('batches/react-picks-20261216/'+s+'/runtime.css');
+  assert.doesNotMatch(css,/@tailwind\s/,s);assert.match(css,/@layer utilities/,s);assert.match(css, /\.flex\s*\{/,s);assert.match(css,/\.inline-flex\s*\{/,s);
+  const zip=execFileSync('python3',['-c','import sys,zipfile; sys.stdout.write(zipfile.ZipFile(sys.argv[1]).read("runtime.css").decode())',join(ROOT,'batches/react-picks-20261216/'+s+'/bundle.zip')],{encoding:'utf8'});assert.doesNotMatch(zip,/@tailwind\s/,s+' zip')}
+});
+test('Master UI board and messaging preview files reference no /demo/ path; inlined images are valid WebP data URIs',()=>{
+ for(const [d,n] of [['master-ui-board',14],['master-ui-messaging',5]]){const dir='batches/react-picks-20261216/'+d+'/';
+  for(const f of ['index.html','runtime.js','runtime.css'])assert.ok(!text(dir+f).includes('/demo/'),d+'/'+f);
+  const uris=[...text(dir+'index.html').matchAll(/src="data:image\/webp;base64,([^"]+)"/g)];assert.equal(uris.length,n,d);
+  for(const m of uris){const b=Buffer.from(m[1],'base64');assert.equal(b.subarray(0,4).toString(),'RIFF');assert.equal(b.subarray(8,12).toString(),'WEBP')}}
+});
+test('page declares an inline favicon so /favicon.ico is not requested',()=>{assert.match(text('index.html'),/<link rel="icon" href="data:image\/svg\+xml,/)});
+test('licenseStatus is derived from each record license text, never defaulted to open source',()=>{
+ assert.equal(licenseStatusOf({}),'不明');assert.equal(licenseStatusOf({license:'  '}),'不明');assert.equal(licenseStatusOf({license:'see project website'}),'不明');
+ const ids=new Set(JSON.parse(text('catalog.json')).map(x=>x.id));const cand=JSON.parse(text('candidate-catalog.json')).filter(x=>x.preview&&!ids.has(x.id));
+ assert.ok(cand.every(x=>typeof x.license==='string'&&x.license.trim()),'every shown candidate records a license');
+ assert.ok(cand.every(x=>/\b(?:mit|apache|bsd|isc|mpl|cc0|cc-by|ofl|unlicense|0bsd|zlib|lgpl|gpl|agpl|epl)\b/i.test(x.license)));
+});
