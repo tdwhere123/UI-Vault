@@ -271,8 +271,8 @@ export default [
     "scopeLabel": "AstryX · 素材库浏览与筛选",
     "reason": "原 template-assets 图无法在现有 img-src（仅 data/blob）下加载。现有 30 张缩略图是本地装饰 SVG 替代素材，不是原模板摄影，视觉保真度降低，不能称为原视觉已修复。筛选/搜索仍可用，但主要参考价值已减弱，继续留在待复核，不进入默认精选。",
     "evidence": [
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/records/astryx--library.json",
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/final-closeout-summary.json"
+      "reports/thumbnail-capture/records/astryx--library.json",
+      "reports/thumbnail-capture/final-closeout-summary.json"
     ],
     "evidenceStatus": "historical-render-failure",
     "historicalCapture": {
@@ -311,8 +311,8 @@ export default [
     "scopeLabel": "fancy:screensaver",
     "reason": "原404屏保实验自身显示 page not found；动画、尺寸与参考价值待复核，不能据此判定路由404或当前渲染失败。",
     "evidence": [
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/records/fancy--screensaver.json",
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/final-closeout-summary.json"
+      "reports/thumbnail-capture/records/fancy--screensaver.json",
+      "reports/thumbnail-capture/final-closeout-summary.json"
     ],
     "evidenceStatus": "historical-failure-disputed",
     "historicalCapture": {
@@ -358,8 +358,8 @@ export default [
     "scopeLabel": "像素画板与撤销",
     "reason": "本地笔画仍为空（0 painted pixels），空画布不算成品封面",
     "evidence": [
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/records/smoothui--pixel-brush-canvas.json",
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/final-closeout-summary.json"
+      "reports/thumbnail-capture/records/smoothui--pixel-brush-canvas.json",
+      "reports/thumbnail-capture/final-closeout-summary.json"
     ],
     "evidenceStatus": "historical-render-failure",
     "historicalCapture": {
@@ -398,8 +398,8 @@ export default [
     "scopeLabel": "常见问题区块滚动显现",
     "reason": "不是错文件映射。官方 timeline-animation/index.tsx 首屏就是 UI Layouts 常见问题区块目录，滚动显现才是时间线能力。中文名已改为「常见问题区块滚动显现」。保留原件，待浏览器复验滚动显现后再议，不凭旧名称淘汰。",
     "evidence": [
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/records/uilayout--timeline-animation-index.json",
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/final-closeout-summary.json"
+      "reports/thumbnail-capture/records/uilayout--timeline-animation-index.json",
+      "reports/thumbnail-capture/final-closeout-summary.json"
     ],
     "evidenceStatus": "historical-render-failure",
     "historicalCapture": {
@@ -438,8 +438,8 @@ export default [
     "scopeLabel": "可编辑任务时间轴 · 分组时序计划",
     "reason": "Timeline plot region blank after Fit all tasks; no usable #demo subject for cover.",
     "evidence": [
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/records/vis-timeline--local-task-planner.json",
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/final-closeout-summary.json"
+      "reports/thumbnail-capture/records/vis-timeline--local-task-planner.json",
+      "reports/thumbnail-capture/final-closeout-summary.json"
     ],
     "evidenceStatus": "historical-render-failure",
     "historicalCapture": {
@@ -459,8 +459,8 @@ export default [
     "scopeLabel": "Stack Tower · 错相字层动态雕塑",
     "reason": "partial_content_overflow",
     "evidence": [
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/records/aicanvas--stack-tower.json",
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/final-closeout-summary.json"
+      "reports/thumbnail-capture/records/aicanvas--stack-tower.json",
+      "reports/thumbnail-capture/final-closeout-summary.json"
     ],
     "evidenceStatus": "needs-recapture",
     "historicalCapture": {
@@ -499,8 +499,8 @@ export default [
     "scopeLabel": "实体面板 · 拖动缩放网格",
     "reason": "DnD grid after scroll; upper tile A still truncated at iframe top.",
     "evidence": [
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/records/blode--dnd-grid.json",
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/final-closeout-summary.json"
+      "reports/thumbnail-capture/records/blode--dnd-grid.json",
+      "reports/thumbnail-capture/final-closeout-summary.json"
     ],
     "evidenceStatus": "needs-recapture",
     "historicalCapture": {
@@ -539,8 +539,8 @@ export default [
     "scopeLabel": "Omni 二维惯性主题颜色选择器",
     "reason": "partial_content_overflow",
     "evidence": [
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/records/blode--omni-color-picker.json",
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/final-closeout-summary.json"
+      "reports/thumbnail-capture/records/blode--omni-color-picker.json",
+      "reports/thumbnail-capture/final-closeout-summary.json"
     ],
     "evidenceStatus": "needs-recapture",
     "historicalCapture": {
@@ -579,8 +579,8 @@ export default [
     "scopeLabel": "图片元数据展开卡",
     "reason": "Image+metadata preview after upward scroll; illustration/meta still partially clipped.",
     "evidence": [
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/records/smoothui--image-metadata-preview.json",
-      "/workspace/scratch/15f43349f656/ui-vault-581/reports/thumbnail-capture/final-closeout-summary.json"
+      "reports/thumbnail-capture/records/smoothui--image-metadata-preview.json",
+      "reports/thumbnail-capture/final-closeout-summary.json"
     ],
     "evidenceStatus": "needs-recapture",
     "historicalCapture": {

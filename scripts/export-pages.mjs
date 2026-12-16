@@ -3,6 +3,7 @@ import { mkdir, readdir, copyFile, lstat, readFile, writeFile } from 'node:fs/pr
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import {hasLocalPath} from './local-paths.mjs';
 import {collectionAccountingFrom} from '../apps/atlas-sample/collection-accounting.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export async function exportPages(output,basePath='/UI-Vault/') {
@@ -26,6 +27,7 @@ export async function exportPages(output,basePath='/UI-Vault/') {
   const candidates=JSON.parse(await readFile(join(output,'candidate-catalog.json'),'utf8'));
   for(const x of candidates)if(x.preview)await lstat(join(output,x.preview));
   const picksSummary=await validatePicks(output);
+  const leaks=await scanLocalPaths(output);if(leaks.length)throw Error('Internal path in published files: '+leaks.slice(0,5).join(', ')+(leaks.length>5?' …+'+(leaks.length-5):''));
   const ledger=JSON.parse(await readFile(join(output,'COLLECTION-LEDGER.json'),'utf8'));
   const accounting=collectionAccountingFrom(candidates,ledger);
   if(accounting.oldSourceReconnects!==ledger.accounts.oldSourceReconnects||accounting.duplicateOriginalExclusions!==ledger.accounts.duplicateOriginalExclusions||accounting.novelSourceIdentityUpperBound!==ledger.accounts.novelSourceIdentityUpperBound||accounting.verifiedNewIndependentUIs!==ledger.accounts.verifiedNewIndependentUIs)throw Error('Export collection accounting does not match ledger');
@@ -35,11 +37,14 @@ export async function exportPages(output,basePath='/UI-Vault/') {
   await writeFile(join(output,'.nojekyll'),'');
   return version;
 }
-const LOCAL_PATH=/\/workspace\/|\/home\/box|\/cursor\/stores|notion\.so|app\.notion\.com/;
 /** X-cited picks: every entry cites a post; source entries ship real files; references ship none; no internal paths. */
+/** Every published text file, and every text member of every ZIP, must be free of machine-local paths. */
+export async function scanLocalPaths(output){const leaks=[];const zips=[];async function walk(rel){for(const name of await readdir(join(output,rel))){const r=rel?rel+'/'+name:name,info=await lstat(join(output,r));if(info.isDirectory())await walk(r);else if(/.zip$/i.test(name))zips.push(r);else if(/.(?:html|css|js|mjs|json|md|txt|svg|xml|map|ts|tsx|jsx)$/i.test(name)&&hasLocalPath(await readFile(join(output,r),'utf8')))leaks.push(r)}}await walk('');
+ if(zips.length){const out=execFileSync('python3',[join(root,'scripts/zip-local-paths.py')],{input:zips.map(z=>join(output,z)).join('\n'),encoding:'utf8',maxBuffer:64*1024*1024});leaks.push(...out.split('\n').filter(Boolean).map(l=>l.slice(output.length+1)))}
+ return leaks}
 export async function validatePicks(output){
   const text=await readFile(join(output,'x-picks.json'),'utf8');
-  if(LOCAL_PATH.test(text))throw Error('x-picks.json contains an internal path or index link');
+  if(hasLocalPath(text))throw Error('x-picks.json contains an internal path or index link');
   const data=JSON.parse(text);const ids=new Set();
   for(const x of data.entries){
     if(ids.has(x.id))throw Error('Duplicate pick '+x.id);ids.add(x.id);
@@ -50,7 +55,7 @@ export async function validatePicks(output){
     else throw Error('Unknown pick type '+x.id);
   }
   const batches=[...new Set(data.entries.filter(x=>x.entryType==='source').map(x=>x.preview.split('/').slice(0,2).join('/')))];
-  async function scan(dir){for(const name of await readdir(join(output,dir))){const rel=dir+'/'+name,info=await lstat(join(output,rel));if(info.isDirectory())await scan(rel);else if(/\.(?:html|css|js|json|md|txt)$/.test(name)&&LOCAL_PATH.test(await readFile(join(output,rel),'utf8')))throw Error('Internal path in published pick file '+rel)}}
+  async function scan(dir){for(const name of await readdir(join(output,dir))){const rel=dir+'/'+name,info=await lstat(join(output,rel));if(info.isDirectory())await scan(rel);else if(/\.(?:html|css|js|json|md|txt)$/.test(name)&&hasLocalPath(await readFile(join(output,rel),'utf8')))throw Error('Internal path in published pick file '+rel)}}
   for(const b of batches)await scan(b);
   return {entries:data.entries.length,source:data.entries.filter(x=>x.entryType==='source').length,reference:data.entries.filter(x=>x.entryType==='reference').length,batches,note:'X-cited candidates; none visually or interactively accepted'};
 }

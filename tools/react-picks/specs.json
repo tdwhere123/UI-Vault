@@ -1,0 +1,471 @@
+{
+ "libs": {
+  "primitives": {
+   "dir": "primitives",
+   "repo": "https://github.com/radix-ui/primitives",
+   "source": "Radix UI Primitives",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2130676918018101331",
+    "quote": "Accessible, unstyled primitives for building your own design system."
+   }
+  },
+  "vercelui": {
+   "dir": "ui",
+   "repo": "https://github.com/vercel-labs/ui",
+   "source": "Vercel Labs UI",
+   "license": "Apache-2.0",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2130676918018101331",
+    "quote": "A library of UI behaviors designed for AI agents to build and operate interfaces."
+   }
+  },
+  "benday": {
+   "dir": "benday",
+   "repo": "https://github.com/KacemMathlouthi/benday",
+   "source": "benday",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2122229433042170182",
+    "quote": "21 animated AI loading presets"
+   }
+  },
+  "reactbits": {
+   "dir": "DavidHDev-react-bits",
+   "repo": "https://github.com/DavidHDev/react-bits",
+   "source": "React Bits",
+   "license": "MIT + Commons Clause",
+   "licenseStatus": "受限",
+   "licenseFiles": [
+    "LICENSE.md"
+   ],
+   "cite": {
+    "post": "2130676918018101331",
+    "quote": "Animated React components, interactive effects and modern UI elements."
+   }
+  },
+  "masterui": {
+   "dir": "master-co-ui",
+   "repo": "https://github.com/master-co/ui",
+   "source": "Master UI",
+   "license": "MIT（packages/ui/LICENSE；site/LICENSE 声明文档示例按 MIT）",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE",
+    "packages/ui/LICENSE",
+    "site/LICENSE",
+    "packages/ui/THIRD_PARTY_NOTICES.md"
+   ],
+   "cite": {
+    "post": "2130959013265432822",
+    "quote": "Native HTML and CSS, so the same markup works in React, Svelte, Vue or plain HTML."
+   }
+  },
+  "assistantui": {
+   "dir": "assistant-ui",
+   "repo": "https://github.com/assistant-ui/assistant-ui",
+   "source": "assistant-ui",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2130676918018101331",
+    "quote": "Build polished AI chat interfaces with reusable React components."
+   }
+  },
+  "libdev": {
+   "dir": "Jakubantalik-Libraries.dev",
+   "repo": "https://github.com/Jakubantalik/Libraries.dev",
+   "source": "Libraries.dev",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2131055763682660543",
+    "quote": "Every UI library in one place."
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "radix:dialog",
+   "lib": "primitives",
+   "title": "Radix 对话框（带样式）",
+   "category": "输入与选择",
+   "files": [
+    "apps/storybook/stories/dialog.stories.tsx",
+    "apps/storybook/stories/dialog.stories.module.css"
+   ],
+   "module": "apps/storybook/stories/dialog.stories.tsx",
+   "exportName": "Styled"
+  },
+  {
+   "id": "radix:dropdown-menu",
+   "lib": "primitives",
+   "title": "Radix 下拉菜单",
+   "category": "输入与选择",
+   "files": [
+    "apps/storybook/stories/dropdown-menu.stories.tsx",
+    "apps/storybook/stories/dropdown-menu.stories.module.css"
+   ],
+   "module": "apps/storybook/stories/dropdown-menu.stories.tsx",
+   "exportName": "Styled"
+  },
+  {
+   "id": "radix:slider",
+   "lib": "primitives",
+   "title": "Radix 滑块",
+   "category": "输入与选择",
+   "files": [
+    "apps/storybook/stories/slider.stories.tsx",
+    "apps/storybook/stories/slider.stories.module.css"
+   ],
+   "module": "apps/storybook/stories/slider.stories.tsx",
+   "exportName": "Styled"
+  },
+  {
+   "id": "radix:popover",
+   "lib": "primitives",
+   "title": "Radix 弹出层",
+   "category": "展示与媒体",
+   "files": [
+    "apps/storybook/stories/popover.stories.tsx",
+    "apps/storybook/stories/popover.stories.module.css"
+   ],
+   "module": "apps/storybook/stories/popover.stories.tsx",
+   "exportName": "Styled"
+  },
+  {
+   "id": "radix:accordion",
+   "lib": "primitives",
+   "title": "Radix 折叠面板",
+   "category": "导航与组织",
+   "files": [
+    "apps/storybook/stories/accordion.stories.tsx",
+    "apps/storybook/stories/accordion.stories.module.css"
+   ],
+   "module": "apps/storybook/stories/accordion.stories.tsx",
+   "exportName": "Single"
+  },
+  {
+   "id": "radix:select",
+   "lib": "primitives",
+   "title": "Radix 选择器",
+   "category": "输入与选择",
+   "files": [
+    "apps/storybook/stories/select.stories.tsx",
+    "apps/storybook/stories/select.stories.module.css"
+   ],
+   "module": "apps/storybook/stories/select.stories.tsx",
+   "exportName": "Styled"
+  },
+  {
+   "id": "vercel-ui:dialog",
+   "lib": "vercelui",
+   "title": "Vercel UI 对话框",
+   "category": "输入与选择",
+   "files": [
+    "examples/components/dialog/react/basic.tsx",
+    "examples/components/dialog/dialog.css",
+    "examples/styles/base.css"
+   ],
+   "module": "examples/components/dialog/react/basic.tsx",
+   "exportName": "Example",
+   "css": [
+    "examples/styles/base.css",
+    "examples/components/dialog/dialog.css"
+   ]
+  },
+  {
+   "id": "vercel-ui:menu",
+   "lib": "vercelui",
+   "title": "Vercel UI 菜单",
+   "category": "输入与选择",
+   "files": [
+    "examples/components/menu/react/basic.tsx",
+    "examples/components/menu/menu.css",
+    "examples/styles/base.css"
+   ],
+   "module": "examples/components/menu/react/basic.tsx",
+   "exportName": "Example",
+   "css": [
+    "examples/styles/base.css",
+    "examples/components/menu/menu.css"
+   ]
+  },
+  {
+   "id": "vercel-ui:combobox",
+   "lib": "vercelui",
+   "title": "Vercel UI 组合框",
+   "category": "输入与选择",
+   "files": [
+    "examples/components/combobox/react/controlled.tsx",
+    "examples/components/combobox/combobox.css",
+    "examples/styles/base.css"
+   ],
+   "module": "examples/components/combobox/react/controlled.tsx",
+   "exportName": "Example",
+   "css": [
+    "examples/styles/base.css",
+    "examples/components/combobox/combobox.css"
+   ]
+  },
+  {
+   "id": "vercel-ui:date-picker",
+   "lib": "vercelui",
+   "title": "Vercel UI 日期选择器",
+   "category": "输入与选择",
+   "files": [
+    "examples/components/date-picker/react/basic.tsx",
+    "examples/components/date-picker/date-picker.css",
+    "examples/styles/base.css"
+   ],
+   "module": "examples/components/date-picker/react/basic.tsx",
+   "exportName": "Example",
+   "css": [
+    "examples/styles/base.css",
+    "examples/components/date-picker/date-picker.css"
+   ]
+  },
+  {
+   "id": "vercel-ui:tabs",
+   "lib": "vercelui",
+   "title": "Vercel UI 标签页",
+   "category": "导航与组织",
+   "files": [
+    "examples/components/tabs/react/basic.tsx",
+    "examples/components/tabs/tabs.css",
+    "examples/styles/base.css"
+   ],
+   "module": "examples/components/tabs/react/basic.tsx",
+   "exportName": "Example",
+   "css": [
+    "examples/styles/base.css",
+    "examples/components/tabs/tabs.css"
+   ]
+  },
+  {
+   "id": "vercel-ui:popover",
+   "lib": "vercelui",
+   "title": "Vercel UI 弹出层",
+   "category": "展示与媒体",
+   "files": [
+    "examples/components/popover/react/basic.tsx",
+    "examples/components/popover/popover.css",
+    "examples/styles/base.css"
+   ],
+   "module": "examples/components/popover/react/basic.tsx",
+   "exportName": "Example",
+   "css": [
+    "examples/styles/base.css",
+    "examples/components/popover/popover.css"
+   ]
+  },
+  {
+   "id": "benday:presets",
+   "lib": "benday",
+   "title": "benday 点阵加载指示器（21 预设）",
+   "category": "视觉与动效",
+   "files": [
+    "registry/ui/benday.tsx",
+    "registry/ui/benday/presets.ts",
+    "registry/ui/benday/renderer.ts",
+    "registry/ui/benday/bake.ts",
+    "registry/ui/benday/dom.ts",
+    "registry/ui/benday/types.ts",
+    "registry/ui/benday/use-dot-map.ts",
+    "apps/web/public/benday-mark.svg"
+   ],
+   "custom": "import {Benday} from '../../registry/ui/benday';\nimport {PRESET_NAMES} from '../../registry/ui/benday/presets';\nimport mark from './public/benday-mark.svg';\nimport {useState} from 'react';\nfunction Demo(){const [state,setState]=useState('thinking');return <div style={{fontFamily:'system-ui',padding:24}}><div style={{marginBottom:16,display:'flex',gap:8}}>{['idle','thinking','done'].map(s=><button key={s} onClick={()=>setState(s)} aria-pressed={state===s}>{s}</button>)}</div><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(110px,1fr))',gap:16}}>{PRESET_NAMES.map(p=><figure key={p} style={{margin:0,textAlign:'center'}}><Benday src={mark} preset={p} state={state} size={64}/><figcaption style={{fontSize:12,opacity:.7}}>{p}</figcaption></figure>)}</div></div>}\nexport {Demo};",
+   "exportName": "Demo",
+   "note": "演示外壳（状态切换按钮与预设网格）为本站编写；组件与预设为上游原样源码，图标取上游 apps/web/public/benday-mark.svg。",
+   "entryDir": "apps/web"
+  },
+  {
+   "id": "reactbits:aurora",
+   "lib": "reactbits",
+   "title": "React Bits Aurora 极光背景",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/Aurora",
+   "module": "src/content/Backgrounds/Aurora/Aurora.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "height:100vh;background:#0b0b10"
+  },
+  {
+   "id": "reactbits:shinytext",
+   "lib": "reactbits",
+   "title": "React Bits ShinyText 流光文字",
+   "category": "视觉与动效",
+   "dir": "src/content/TextAnimations/ShinyText",
+   "module": "src/content/TextAnimations/ShinyText/ShinyText.jsx",
+   "exportName": "default",
+   "props": "{text:'React Bits · ShinyText'}",
+   "wrapStyle": ""
+  },
+  {
+   "id": "reactbits:clickspark",
+   "lib": "reactbits",
+   "title": "React Bits ClickSpark 点击火花",
+   "category": "视觉与动效",
+   "dir": "src/content/Animations/ClickSpark",
+   "module": "src/content/Animations/ClickSpark/ClickSpark.jsx",
+   "exportName": "default",
+   "props": "{children:<div style={{height:'100vh',display:'grid',placeItems:'center',fontFamily:'system-ui'}}>点击任意位置</div>}",
+   "wrapStyle": ""
+  },
+  {
+   "id": "reactbits:decryptedtext",
+   "lib": "reactbits",
+   "title": "React Bits DecryptedText 解码文字",
+   "category": "视觉与动效",
+   "dir": "src/content/TextAnimations/DecryptedText",
+   "module": "src/content/TextAnimations/DecryptedText/DecryptedText.jsx",
+   "exportName": "default",
+   "props": "{text:'Hover to decrypt this line',animateOn:'hover'}",
+   "wrapStyle": ""
+  },
+  {
+   "id": "reactbits:spotlightcard",
+   "lib": "reactbits",
+   "title": "React Bits SpotlightCard 聚光卡片",
+   "category": "展示与媒体",
+   "dir": "src/content/Components/SpotlightCard",
+   "module": "src/content/Components/SpotlightCard/SpotlightCard.jsx",
+   "exportName": "default",
+   "props": "{children:<div style={{padding:32,color:'#fff',fontFamily:'system-ui'}}>Spotlight card</div>}",
+   "wrapStyle": ""
+  },
+  {
+   "id": "master-ui:board",
+   "lib": "masterui",
+   "title": "Master UI 看板拖拽示例页",
+   "category": "数据与状态",
+   "files": [
+    "site/examples/board/index.html",
+    "site/examples/board/main.js"
+   ],
+   "entryDir": "site/examples/board",
+   "bodyFile": "site/examples/board/index.html",
+   "noReactMount": true,
+   "exportName": "",
+   "custom": "import '@master/css';\nimport '@master/ui';\nimport {MasterCSSRuntime} from '@master/css-runtime';\nimport {defaultProgram} from '@master/css-runtime/default-program';\nimport {mount} from './main.js';\nMasterCSSRuntime.start({program:defaultProgram});\nmount(document.querySelector('[data-example]'));\n",
+   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。"
+  },
+  {
+   "id": "master-ui:messaging",
+   "lib": "masterui",
+   "title": "Master UI 消息会话示例页",
+   "category": "Agent与对话",
+   "files": [
+    "site/examples/messaging/index.html",
+    "site/examples/messaging/main.js"
+   ],
+   "entryDir": "site/examples/messaging",
+   "bodyFile": "site/examples/messaging/index.html",
+   "noReactMount": true,
+   "exportName": "",
+   "custom": "import '@master/css';\nimport '@master/ui';\nimport {MasterCSSRuntime} from '@master/css-runtime';\nimport {defaultProgram} from '@master/css-runtime/default-program';\nimport {mount} from './main.js';\nMasterCSSRuntime.start({program:defaultProgram});\nmount(document.querySelector('[data-example]'));\n",
+   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。"
+  },
+  {
+   "id": "master-ui:multi-step",
+   "lib": "masterui",
+   "title": "Master UI 多步表单示例页",
+   "category": "输入与选择",
+   "files": [
+    "site/examples/multi-step/index.html",
+    "site/examples/multi-step/main.js"
+   ],
+   "entryDir": "site/examples/multi-step",
+   "bodyFile": "site/examples/multi-step/index.html",
+   "noReactMount": true,
+   "exportName": "",
+   "custom": "import '@master/css';\nimport '@master/ui';\nimport {MasterCSSRuntime} from '@master/css-runtime';\nimport {defaultProgram} from '@master/css-runtime/default-program';\nimport {mount} from './main.js';\nMasterCSSRuntime.start({program:defaultProgram});\nmount(document.querySelector('[data-example]'));\n",
+   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。"
+  },
+  {
+   "id": "master-ui:filter-bar",
+   "lib": "masterui",
+   "title": "Master UI 筛选栏示例页",
+   "category": "数据与状态",
+   "files": [
+    "site/examples/filter-bar/index.html",
+    "site/examples/filter-bar/main.js"
+   ],
+   "entryDir": "site/examples/filter-bar",
+   "bodyFile": "site/examples/filter-bar/index.html",
+   "noReactMount": true,
+   "exportName": "",
+   "custom": "import '@master/css';\nimport '@master/ui';\nimport {MasterCSSRuntime} from '@master/css-runtime';\nimport {defaultProgram} from '@master/css-runtime/default-program';\nimport {mount} from './main.js';\nMasterCSSRuntime.start({program:defaultProgram});\nmount(document.querySelector('[data-example]'));\n",
+   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。"
+  },
+  {
+   "id": "master-ui:file-upload",
+   "lib": "masterui",
+   "title": "Master UI 文件上传示例页",
+   "category": "输入与选择",
+   "files": [
+    "site/examples/file-upload/index.html",
+    "site/examples/file-upload/main.js"
+   ],
+   "entryDir": "site/examples/file-upload",
+   "bodyFile": "site/examples/file-upload/index.html",
+   "noReactMount": true,
+   "exportName": "",
+   "custom": "import '@master/css';\nimport '@master/ui';\nimport {MasterCSSRuntime} from '@master/css-runtime';\nimport {defaultProgram} from '@master/css-runtime/default-program';\nimport {mount} from './main.js';\nMasterCSSRuntime.start({program:defaultProgram});\nmount(document.querySelector('[data-example]'));\n",
+   "note": "挂载入口为本站编写：启动 Master CSS 运行时（默认 program）并调用示例 main.js 的 mount(root)。"
+  },
+  {
+   "id": "assistant-ui:local-thread",
+   "lib": "assistantui",
+   "title": "assistant-ui 本地运行时对话线程",
+   "category": "Agent与对话",
+   "files": [
+    "packages/react/package.json"
+   ],
+   "entryDir": "packages/react",
+   "exportName": "Demo",
+   "note": "演示外壳与回声模型适配器为本站编写（不连真实模型）；线程、消息、输入框均为上游 @assistant-ui/react 原语与本地运行时。",
+   "custom": "import {AssistantRuntimeProvider,useLocalRuntime,ThreadPrimitive,MessagePrimitive,ComposerPrimitive} from './src/index';\nconst echo={async *run({messages}){const last=messages[messages.length-1];const text=(last?.content||[]).filter(p=>p.type==='text').map(p=>p.text).join(' ');let out='';for(const w of ('收到：'+text+'（本地回声，不连接模型）').split('')){out+=w;await new Promise(r=>setTimeout(r,25));yield {content:[{type:'text',text:out}]}}}};\nconst Msg=()=> <MessagePrimitive.Root style={{margin:'8px 0'}}><MessagePrimitive.If user><div style={{textAlign:'right'}}><span style={{background:'#272824',color:'#fff',padding:'8px 12px',borderRadius:12,display:'inline-block'}}><MessagePrimitive.Content/></span></div></MessagePrimitive.If><MessagePrimitive.If assistant><div><span style={{background:'#f0efea',padding:'8px 12px',borderRadius:12,display:'inline-block'}}><MessagePrimitive.Content/></span></div></MessagePrimitive.If></MessagePrimitive.Root>;\nfunction Demo(){const runtime=useLocalRuntime(echo);return <AssistantRuntimeProvider runtime={runtime}><ThreadPrimitive.Root style={{fontFamily:'system-ui',height:'100vh',display:'flex',flexDirection:'column'}}><ThreadPrimitive.Viewport style={{flex:1,overflow:'auto',padding:16}}><ThreadPrimitive.Empty><p style={{opacity:.6}}>输入一句话试试（本地回声）。</p></ThreadPrimitive.Empty><ThreadPrimitive.Messages components={{UserMessage:Msg,AssistantMessage:Msg}}/></ThreadPrimitive.Viewport><ComposerPrimitive.Root style={{display:'flex',gap:8,padding:12,borderTop:'1px solid #e8e8e3'}}><ComposerPrimitive.Input placeholder=\"输入消息…\" style={{flex:1,padding:8}}/><ComposerPrimitive.Send>发送</ComposerPrimitive.Send></ComposerPrimitive.Root></ThreadPrimitive.Root></AssistantRuntimeProvider>}\nexport {Demo};"
+  },
+  {
+   "id": "libdev:border-beam",
+   "lib": "libdev",
+   "title": "Libraries.dev Border Beam 描边光束",
+   "category": "视觉与动效",
+   "dir": "packages/border-beam/src",
+   "entryDir": "packages/border-beam",
+   "exportName": "Demo",
+   "note": "演示外壳（深色卡片内容，取自上游 README 用法）为本站编写。",
+   "custom": "import {BorderBeam} from './src/index';\nfunction Demo(){return <div style={{minHeight:'100vh',display:'grid',placeItems:'center',background:'#0b0b0c',fontFamily:'system-ui',color:'#eee'}}><BorderBeam><div style={{padding:32,borderRadius:16,background:'#1d1d1d'}}>Your content here</div></BorderBeam></div>}\nexport {Demo};"
+  },
+  {
+   "id": "libdev:thinking-orbs",
+   "lib": "libdev",
+   "title": "Libraries.dev Thinking Orb 思考指示球",
+   "category": "Agent与对话",
+   "dir": "packages/thinking-orbs/src",
+   "entryDir": "packages/thinking-orbs",
+   "exportName": "Demo",
+   "note": "演示外壳为本站编写，使用组件默认参数。",
+   "custom": "import {ThinkingOrb} from './src/index';\nfunction Demo(){return <div style={{minHeight:'100vh',display:'grid',placeItems:'center',background:'#fafaf9'}}><ThinkingOrb/></div>}\nexport {Demo};"
+  }
+ ]
+}

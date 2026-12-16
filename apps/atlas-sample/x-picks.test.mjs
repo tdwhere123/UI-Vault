@@ -6,9 +6,10 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {dirname,join} from 'node:path';
 import {adaptPick,attachSourceCitations,loadPicks} from './x-picks.mjs';
-import {filterItems,browseHash,parseBrowseHash,publicEvidence,queryTerms,entryTypeOf} from './atlas-model.mjs';
+import {filterItems,browseHash,parseBrowseHash,publicEvidence,queryTerms,entryTypeOf,licenseStatusOf,searchItems,browseStateToApply,LICENSE_STATUSES} from './atlas-model.mjs';
 import {composePreview,runtimeFor} from './preview-runtime.mjs';
-import {validatePicks} from '../../scripts/export-pages.mjs';
+import {validatePicks,scanLocalPaths} from '../../scripts/export-pages.mjs';
+import {hasLocalPath,sanitizeLocalPaths} from '../../scripts/local-paths.mjs';
 const ROOT=dirname(fileURLToPath(import.meta.url));
 const text=rel=>readFileSync(join(ROOT,rel),'utf8');
 const picks=JSON.parse(text('x-picks.json'));
@@ -22,7 +23,7 @@ test('every pick cites an X post whose saved text contains the quote verbatim',(
  for(const c of all){const id=c.postUrl.match(/status\/(\d+)$/)?.[1];const p=posts.get(id);assert.ok(p,'post saved '+c.postUrl);assert.equal(c.postUrl,p.url);assert.equal(c.handle,p.handle);assert.equal(c.postUrl.split('/')[3],c.handle.slice(1));assert.ok(c.quote.trim().length>0);assert.ok(p.text.includes(c.quote),'verbatim quote '+c.quote);assert.equal(c.quoteField,p.textField)}
 });
 test('source picks ship pinned MIT source, original, preview and ZIP that the runtime accepts',()=>{
- const source=picks.entries.filter(x=>x.entryType==='source');assert.ok(source.length>=20);
+ const source=picks.entries.filter(x=>x.entryType==='source'&&x.id.startsWith('oat:'));assert.ok(source.length>=20);
  for(const x of source){
   assert.match(x.revision,/^[0-9a-f]{40}$/);assert.ok(x.upstream.includes('/blob/'+x.revision+'/'));assert.equal(x.license,'MIT');
   for(const f of [x.preview,x.code,x.archive])assert.ok(existsSync(join(ROOT,f)),f);
@@ -79,4 +80,54 @@ test('export guard rejects uncited picks, references claiming files and internal
  const d=make({entries:[{id:'s',entryType:'source',preview:'b/oat/p.html',code:'b/oat/o.html',archive:'b/oat/z.zip',revision:'a'.repeat(40),citations:[cite]}]});mkdirSync(join(d,'b/oat'),{recursive:true});for(const f of ['p.html','o.html','z.zip'])writeFileSync(join(d,'b/oat',f),'ok');
  assert.deepEqual((await validatePicks(d)).batches,['b/oat']);
  writeFileSync(join(d,'b/oat','p.html'),'see /home/box/x');await assert.rejects(validatePicks(d),/Internal path/);
+});
+
+test('built React/Master entries ship pinned originals, licenses, dependency notices and a runnable bundle',()=>{
+ const built=picks.entries.filter(x=>x.entryType==='source'&&!x.id.startsWith('oat:'));assert.ok(built.length>=20);
+ for(const lib of ['radix:','vercel-ui:','benday:','reactbits:','master-ui:','libdev:'])assert.ok(built.some(x=>x.id.startsWith(lib)),lib);
+ for(const x of built){
+  assert.match(x.revision,/^[0-9a-f]{40}$/);assert.ok(x.upstream.includes('/blob/'+x.revision+'/'));
+  const dir=x.preview.slice(0,x.preview.lastIndexOf('/'));const names=zipNames(join(ROOT,x.archive));
+  for(const n of ['index.html','runtime.js','runtime.css','entry.tsx','THIRD-PARTY.md','SOURCE.txt'])assert.ok(names.includes(n),x.id+' '+n);
+  assert.ok(names.some(n=>/^(?:[^/]+\/)*LICENSE/.test(n)),x.id+' license');assert.ok(names.some(n=>n.startsWith('originals/')),x.id+' originals');
+  assert.ok(existsSync(join(ROOT,x.code)),x.code);assert.ok(Array.isArray(x.thirdParty));
+  assert.match(text(dir+'/THIRD-PARTY.md'),/打包进 runtime\.js 的第三方包/);
+  const item=adaptPick(x),runtime=runtimeFor(item);assert.doesNotThrow(()=>composePreview(text(x.preview),text(runtime.css),text(runtime.js),runtime));
+  assert.ok(readFileSync(join(ROOT,runtime.js)).length<=700*1024);
+ }
+ assert.ok(picks.entries.filter(x=>x.id.startsWith('reactbits:')).every(x=>x.licenseStatus==='受限'));
+});
+test('licenseStatus is one of three values everywhere and filterable',()=>{
+ for(const x of picks.entries)assert.ok(LICENSE_STATUSES.includes(x.licenseStatus),x.id);
+ assert.equal(licenseStatusOf({license:'MIT + Commons Clause'}),'受限');assert.equal(licenseStatusOf({license:'Apache-2.0'}),'明确开源');assert.equal(licenseStatusOf({license:''}),'不明');assert.equal(licenseStatusOf({license:'帖称 MIT；许可字段 NOASSERTION，待核'}),'不明');assert.equal(licenseStatusOf({license:'MIT',licenseStatus:'受限'}),'受限');
+ const items=loadPicks(picks).entries;const limited=filterItems(items,{licenseStatus:'受限'});assert.ok(limited.length>0&&limited.every(x=>licenseStatusOf(x)==='受限'));
+ const html=text('index.html'),app=text('app.js');assert.match(html,/id="license-status"/);assert.match(app,/licenseStatus:\$\('license-status'\)\.value/);assert.match(app,/'许可：'\+ls/);assert.match(app,/许可状态：'\+licenseStatusOf\(x\)/);
+ assert.deepEqual(parseBrowseHash(browseHash({licenseStatus:'不明'})),{licenseStatus:'不明'});
+});
+test('q decodes + as a space; several terms with no joint hit fall back to partial matches, most terms first',()=>{
+ assert.equal(parseBrowseHash('#/browse?c=all&q=button+modal').query,'button modal');
+ const items=[{id:'a',title:'button group'},{id:'b',title:'modal sheet'},{id:'c',title:'button inside modal'},{id:'d',title:'card'}];
+ assert.deepEqual(searchItems(items,{query:'button modal'}),{items:[items[2]],mode:'all',terms:['button','modal']});
+ const partial=searchItems(items.filter(x=>x.id!=='c'),{query:'button modal zebra'});assert.equal(partial.mode,'partial');assert.deepEqual(partial.items.map(x=>x.id),['a','b']);
+ const many=searchItems([{id:'x',title:'button modal'},{id:'y',title:'button'}],{query:'button modal zzz'});assert.deepEqual(many.items.map(x=>x.id),['x','y']);
+ assert.equal(searchItems(items,{query:'zebra'}).mode,'all');assert.deepEqual(searchItems(items,{query:'zebra'}).items,[]);
+ assert.match(text('app.js'),/result\.mode==='partial'/);
+});
+test('hash navigation to a different browse URL is applied and re-rendered without reload',()=>{
+ assert.deepEqual(browseStateToApply('#/browse?c=X%E6%8E%A8%E8%8D%90','#/browse'),{category:'X推荐'});
+ assert.equal(browseStateToApply('#/browse?c=all','#/browse?c=all'),null);assert.equal(browseStateToApply('#/item/oat%3Abutton','#/browse'),null);
+ const app=text('app.js');const route=app.slice(app.indexOf('async function route(){'),app.indexOf("$('back').onclick"));
+ assert.match(route,/browseStateToApply\(location\.hash,lastBrowse\)/);assert.match(route,/applyBrowseState\(next\);render\(\{resetPage:false\}\)/);
+ assert.match(app,/window\.addEventListener\('hashchange',route\)/);
+});
+test('local-path guard: rewrite rules, code-literal exemption and full-site scan',async()=>{
+ assert.equal(sanitizeLocalPaths('/workspace/scratch/15f43349f656/ui-vault-581/apps/x.json'),'apps/x.json');assert.equal(sanitizeLocalPaths('/workspace/scratch/abc123/ui-kibo/a'),'local-scratch/ui-kibo/a');
+ assert.ok(!hasLocalPath('if(i.startsWith("/workspace/"))'));assert.ok(!hasLocalPath('batches/bruno-workspace-01/workspace/index.html'));assert.ok(hasLocalPath('see /home/box/x'));
+ const d=mkdtempSync(join(tmpdir(),'scan-'));mkdirSync(join(d,'a'));writeFileSync(join(d,'a','ok.json'),'{"p":"batches/x/workspace/y"}');assert.deepEqual(await scanLocalPaths(d),[]);
+ writeFileSync(join(d,'a','bad.md'),'path /workspace/foo/bar');assert.deepEqual(await scanLocalPaths(d),['a/bad.md']);
+ execFileSync('python3',['-c','import zipfile,sys; z=zipfile.ZipFile(sys.argv[1],"w"); z.writestr("m.txt","/home/box/secret"); z.close()',join(d,'a','b.zip')]);assert.deepEqual((await scanLocalPaths(d)).sort(),['a/b.zip!m.txt','a/bad.md']);
+ const live=[];for(const f of ['curation-rules.mjs','candidate-catalog.json'])if(hasLocalPath(text(f)))live.push(f);assert.deepEqual(live,[]);
+});
+test('footer and about carry the personal-reference and takedown notice',()=>{
+ const html=text('index.html');assert.match(html,/仅作个人参考/);assert.match(html,/github\.com\/tdwhere123\/UI-Vault\/issues/);assert.match(html,/不受本仓库 MIT 覆盖/);
 });

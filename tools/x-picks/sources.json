@@ -291,25 +291,6 @@
    ]
   },
   {
-   "id": "xref:libraries-dev",
-   "title": "Libraries.dev UI 效果库目录",
-   "source": "Libraries.dev",
-   "website": "https://libraries.dev/",
-   "category": "视觉与动效",
-   "kind": "目录参考",
-   "license": "目录网站；各库许可各异",
-   "citations": [
-    {
-     "post": "2131055763682660543",
-     "quote": "Every UI library in one place."
-    }
-   ],
-   "designNotes": [
-    "页面自述：面向 Agent 的 UI 效果库与端侧模型：动画描边、思考指示器、语音可视化等。",
-    "各条目许可不同，需逐库核官方仓库后才能收源码。"
-   ]
-  },
-  {
    "id": "xref:designeer",
    "title": "Designeer 设计资源精选",
    "source": "Designeer",
@@ -402,44 +383,6 @@
    "designNotes": [
     "页面自述：1100+ shadcn/ui 区块，其中部分免费，其余 Pro。",
     "含 Pro：本站不绕付费；免费部分许可需逐项核实后才收源码。"
-   ]
-  },
-  {
-   "id": "xref:master-ui",
-   "title": "Master UI 原生 HTML/CSS 组件",
-   "source": "Master UI",
-   "website": "https://ui.master.co/",
-   "category": "输入与选择",
-   "kind": "组件参考",
-   "license": "帖称 MIT；GitHub 仓库许可字段为 NOASSERTION，待核",
-   "citations": [
-    {
-     "post": "2130959013265432822",
-     "quote": "Native HTML and CSS, so the same markup works in React, Svelte, Vue or plain HTML."
-    }
-   ],
-   "designNotes": [
-    "页面自述：基于 Master CSS token 的原生 HTML 与 CSS 组件，可直接复制标记。",
-    "许可待核：帖子称 MIT，但官方仓库 master-co/ui 的许可证未被 GitHub 识别，核实全文前不收源码。"
-   ]
-  },
-  {
-   "id": "xref:react-bits",
-   "title": "React Bits 动效组件",
-   "source": "React Bits",
-   "website": "https://reactbits.dev/",
-   "category": "视觉与动效",
-   "kind": "组件参考",
-   "license": "MIT + Commons Clause（GitHub 识别为 NOASSERTION），待核再分发边界",
-   "citations": [
-    {
-     "post": "2130676918018101331",
-     "quote": "Animated React components, interactive effects and modern UI elements."
-    }
-   ],
-   "designNotes": [
-    "页面自述：免费开源的动画文字、背景、交互卡片与微交互 React 组件。",
-    "许可边界待核：附加条款可能限制再分发/售卖，本批只收参考。"
    ]
   },
   {
@@ -577,39 +520,18 @@
  },
  "isolated": [
   {
-   "name": "Radix UI Primitives",
-   "repo": "https://github.com/radix-ui/primitives",
-   "license": "MIT",
-   "post": "2130676918018101331",
-   "reason": "无样式 React 原语，需 React 构建与自建样式才能可视预览；本批不新增依赖，隔离。"
-  },
-  {
-   "name": "assistant-ui",
-   "repo": "https://github.com/assistant-ui/assistant-ui",
-   "license": "MIT",
-   "post": "2130676918018101331",
-   "reason": "React 构建依赖；站内已有 assistant-ui Elements 候选，未核同仓库前不追加引用。"
-  },
-  {
-   "name": "Vercel Labs UI",
-   "repo": "https://github.com/vercel-labs/ui",
-   "license": "Apache-2.0",
-   "post": "2130676918018101331",
-   "reason": "TypeScript/React 构建依赖，本批不新增依赖，隔离。"
-  },
-  {
-   "name": "benday",
-   "repo": "https://github.com/KacemMathlouthi/benday",
-   "license": "MIT",
-   "post": "2122229433042170182",
-   "reason": "shadcn registry + bun 构建，本批不安装，隔离。"
-  },
-  {
    "name": "jolyui.dev",
    "repo": "",
    "license": "未知",
    "post": "2122229433042170182",
    "reason": "域名当前为停放页，无可核来源，排除。"
+  },
+  {
+   "name": "TentUI",
+   "repo": "https://github.com/sourabhs701/tentui.com",
+   "license": "仓库无 LICENSE（页面称 source-available）",
+   "post": "2132387495719678191",
+   "reason": "已找到公开仓库，但为含服务端的 turbo monorepo，本批未完成构建；保留参考条目，待下批。"
   }
  ]
 }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {sanitizeLocalPaths} from '../../scripts/local-paths.mjs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -515,9 +516,10 @@ test('page-head status and ledger markdown project the same named limited record
 
 test('accepted DaisyUI and HyperUI previews compose through the live host adapter and media loader to the frozen output hash', async () => {
   for (const rel of HOST_UNCHANGED_FROM_QUALIFYING_SOURCE_TO_BASELINE) {
+    // 2026-12-16 (approved): machine-local paths were rewritten to neutral/relative text; compare against the same rewrite of the frozen blobs.
     const live = readFileSync(join(REPO, rel));
-    const baseline = gitBlob(BASELINE_COMMIT, rel);
-    const source = gitBlob(E5, rel);
+    const baseline = Buffer.from(sanitizeLocalPaths(gitBlob(BASELINE_COMMIT, rel).toString('utf8')));
+    const source = Buffer.from(sanitizeLocalPaths(gitBlob(E5, rel).toString('utf8')));
     assert.deepEqual(live, baseline, rel);
     assert.deepEqual(live, source, rel);
   }

@@ -33,3 +33,44 @@ main{padding-top:32px}.page-heading{margin-bottom:23px}.browse-meta{margin-top:1
 
 .curation-badge{display:inline-block;margin-top:8px;font-size:11px;color:var(--muted,#6b7280);border:1px solid currentColor;border-radius:6px;padding:2px 7px}#curation-detail{margin:16px 0;font-size:13px;overflow-wrap:anywhere}#curation-detail summary{cursor:pointer}#curation-detail p{margin:8px 0}
 #citations{margin:14px 0}#citations h3{font-size:13px;margin:0 0 8px}.citation{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--line);background:#f4f4f0;border-radius:4px}.citation blockquote{margin:0 0 6px;white-space:pre-wrap;line-height:1.5}.citation figcaption{font-size:12px;color:var(--muted,#6b7280)}.citation a{color:inherit;text-decoration:underline}#reference-panel ul{padding-left:18px;line-height:1.6}#reference-panel p{color:var(--muted,#6b7280);font-size:13px}.citation-badge{margin-left:6px}
+
+/* 2026-12-16 visual refresh. Neutral palette, radii and focus ring adapted from Oat UI src/css/01-theme.css
+   (knadh/oat @ ed922ea1b8b9d49e803f7c4790b32945e48587ee, MIT; see CREDITS.md). Layout and grids unchanged. */
+:root{--uv-bg:#fafafa;--uv-fg:#262626;--uv-card:#fff;--uv-muted:#f4f4f5;--uv-muted-fg:#71717a;--uv-border:#e4e4e7;--uv-ring:#71717a;--uv-success:#008032;--uv-warning:#a65b00;--uv-danger:#d32f2f;--uv-radius:.5rem;--line:var(--uv-border);background:var(--uv-bg);color:var(--uv-fg)}
+body{background:var(--uv-bg)}
+aside{background:#fff;border-right:1px solid var(--uv-border)}
+.nav-label{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;color:var(--uv-muted-fg)}
+nav button{color:#52525b;border-radius:var(--uv-radius);transition:background .15s,color .15s}
+nav button:hover{background:var(--uv-muted);color:var(--uv-fg)}
+nav button.active,nav button[aria-current="page"]{background:var(--uv-fg);color:#fafafa}
+nav button.active .nav-count,nav button[aria-current="page"] .nav-count{color:#d4d4d8}
+.nav-count{font-variant-numeric:tabular-nums}
+#review-states button{font-size:12px;padding-top:8px;padding-bottom:8px}
+.page-heading h1{letter-spacing:-.02em}
+.search{border-color:var(--uv-border);border-radius:var(--uv-radius);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.search:focus-within{border-color:var(--uv-ring);box-shadow:0 0 0 3px rgba(113,113,122,.18)}
+.filters{background:#fff;border-color:var(--uv-border);border-radius:var(--uv-radius);flex-wrap:wrap}
+.filters select{border:1px solid var(--uv-border);border-radius:var(--uv-radius);background:#fff;padding:6px 8px}
+.style-tags button{border-radius:999px}
+#active-query{margin:10px 0 0;padding:8px 12px;border-radius:var(--uv-radius);background:var(--uv-muted);color:#3f3f46;font-size:12.5px}
+#active-query[data-mode="partial"]{background:#fff7ed;color:var(--uv-warning);border:1px solid #fed7aa}
+.card-preview{background:var(--uv-muted);border-color:var(--uv-border);border-radius:calc(var(--uv-radius)*1.5);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card:hover .card-preview{border-color:#a1a1aa;box-shadow:0 10px 24px -12px rgba(0,0,0,.18)}
+.card:focus-visible{outline:2px solid var(--uv-ring);outline-offset:4px;border-radius:calc(var(--uv-radius)*1.5)}
+.card-body h2{letter-spacing:-.01em}
+.card-meta{color:var(--uv-muted-fg)}
+.curation-badge{border-radius:999px;border-color:var(--uv-border);color:#52525b;background:#fff;margin-right:4px}
+.citation-badge{background:#18181b;border-color:#18181b;color:#fafafa;margin-left:0}
+.license-badge[data-status="明确开源"]{color:var(--uv-success);border-color:#bbf7d0;background:#f0fdf4}
+.license-badge[data-status="受限"]{color:var(--uv-warning);border-color:#fed7aa;background:#fff7ed}
+.license-badge[data-status="不明"]{color:var(--uv-danger);border-color:#fecaca;background:#fef2f2}
+.poster-pending{color:var(--uv-muted-fg)}
+#pagination button,.page-jump-form button{border-radius:var(--uv-radius)}
+#detail .detail-heading h1{letter-spacing:-.02em}
+.detail-tabs button[aria-selected="true"]{background:var(--uv-fg);color:#fafafa;border-radius:var(--uv-radius)}
+#preview-stage{border-radius:calc(var(--uv-radius)*1.5);border:1px solid var(--uv-border);overflow:hidden;background:#fff}
+.documentation>div,.source-panel{background:#fff;border:1px solid var(--uv-border);border-radius:calc(var(--uv-radius)*1.5);padding:20px 22px}
+.source-panel{border-left:1px solid var(--uv-border)}
+.citation{background:var(--uv-muted);border-left-color:#18181b}
+#reference-panel{background:#fff;border:1px solid var(--uv-border);border-radius:calc(var(--uv-radius)*1.5);padding:20px 22px}
+footer a{color:inherit;text-decoration:underline}

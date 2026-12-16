@@ -1,6 +1,6 @@
 # 素材与依赖许可
 
-每个条目的来源、原始版本和下载包独立记录，不能用仓库根目录的许可证覆盖第三方素材。
+每个条目的来源、原始版本和下载包独立记录。仓库根目录 LICENSE（MIT，tdwhere123）只覆盖本仓库自有代码，不覆盖任何第三方素材。本站仅作个人参考；认为侵权请在 https://github.com/tdwhere123/UI-Vault/issues 提出，收到即下架。
 
 - **Looseleaf**：[MIT 原文](featured/Looseleaf-MIT.txt)。纸张、手绘界面和 Kevin Sans 字体保留上游许可。原件与演示适配分别存放。
 - **Magic UI**：[MIT 原文](featured/MagicUI-MIT.txt)。注册表中的原组件与动画规则一起保存；演示中的文案、轨道符号等适配不冒充上游品牌资产。
@@ -62,3 +62,17 @@ Remix Icon当前官方许可限制独立图标集合的再分发，未纳入本�
 - **Animate UI**：官方 LICENSE 为 MIT + Commons Clause，禁止以原形式单独或打包再分发组件，已跳过。
 - **Indie UI**：LICENSE.md 为 MIT，但 README Terms of Use 明确写明不可再分发教程与演示，已跳过。
 - **Aceternity UI**：未能在公开 GitHub 以 `aceternity/ui` 取得官方仓库（仓库不存在），未收录。
+
+## X 推荐批（2026-12-16）
+
+- **Oat UI**：<https://github.com/knadh/oat> @ `ed922ea1b8b9d49e803f7c4790b32945e48587ee`，MIT，原文见 `batches/oat-20261216/LICENSE`。
+- **Radix UI Primitives**：<https://github.com/radix-ui/primitives> @ `fd4aefc097cf1b2194cbe5743cd7f73a0560cd45`，MIT，许可状态 明确开源。原 LICENSE（LICENSE）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
+- **Vercel Labs UI**：<https://github.com/vercel-labs/ui> @ `21c25165af8272747d029c06a98a1269ea0db729`，Apache-2.0，许可状态 明确开源。原 LICENSE（LICENSE）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
+- **benday**：<https://github.com/KacemMathlouthi/benday> @ `04e05f356f83ae36426b698fb08ca5ce2e4643d8`，MIT，许可状态 明确开源。原 LICENSE（LICENSE）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
+- **React Bits**：<https://github.com/DavidHDev/react-bits> @ `59448805081e58b811181878cbf90924fd4bfa74`，MIT + Commons Clause，许可状态 受限。原 LICENSE（LICENSE.md）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
+- **Master UI**：<https://github.com/master-co/ui> @ `5c5a65cfce6197af62d35e6e8e8f8e1ea2b0bac2`，MIT（packages/ui/LICENSE；site/LICENSE 声明文档示例按 MIT），许可状态 明确开源。原 LICENSE（LICENSE、packages/ui/LICENSE、site/LICENSE、packages/ui/THIRD_PARTY_NOTICES.md）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
+- **assistant-ui**：<https://github.com/assistant-ui/assistant-ui> @ `7cd3559dd666731848c327baaa82cae28ad177cd`，MIT。本批已按锁文件安装并构建，但预览包 797 KB 超过 700 KB 单脚本上限，隔离，未收源码条目。
+- **Libraries.dev**：<https://github.com/Jakubantalik/Libraries.dev> @ `9194b0e215390773abbc753da506b35a081ad501`，MIT，许可状态 明确开源。原 LICENSE（LICENSE）随批次目录与 ZIP 保存；打进预览包的子依赖及其许可见各条目 `THIRD-PARTY.md`。
+- 以上 React 条目由本仓库脚本 `tools/react-picks/build.mjs` 在仓库外按上游锁文件安装依赖后用 esbuild 打包，是本地构建产物，不是上游官方发布包。
+- **React Bits** 的 MIT + Commons Clause 限制再分发与售卖：按阿黄 2026-12-16 授权以“受限”状态收作个人参考源码条目，保留原 LICENSE.md 与版权；早先 Animate UI 因同类条款跳过的记录保持不变，未重新收录。
+- 参考条目只存链接、设计要点与 X 引用，不存源码；许可不明的显示“不明”。逐项清单：仓库 `reports/x-picks-20261216/ITEMS.md`。
