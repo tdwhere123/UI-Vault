@@ -1,0 +1,351 @@
+{
+ "batch": "aesthetic-x-20261216b",
+ "diversity": {
+  "total": 7,
+  "maxShare": 0.3,
+  "cap": 2,
+  "bySource": {
+   "Anime.js": 2,
+   "three.js": 2,
+   "ThreeUI": 2,
+   "Spectral.js": 1
+  },
+  "byAuthor": {
+   "juliangarnier": 2,
+   "mengto": 2,
+   "mrdoob": 2,
+   "rvanwijnen": 1
+  },
+  "maxSource": 2,
+  "maxAuthor": 2,
+  "maxSourceShare": 0.2857142857142857,
+  "maxAuthorShare": 0.2857142857142857,
+  "ok": true
+ },
+ "standard": "美观特别（tools/x-picks/COLLECTING.md，2026-12-16 起）",
+ "generatedBy": "node tools/aesthetic-picks/accept.mjs <react-build-root> <check-dir>",
+ "independentHumanReview": "not_run",
+ "checksDoc": {
+  "score": "tools/curation/score.mjs 分数 ≥ rules.threshold",
+  "sourceBuild": "originals/ 每个文件与上游固定 SHA 的 git blob 字节相同；esbuild 构建产物 runtime.js 非空",
+  "previewMount": "headless Chrome（--remote-debugging-pipe，仅 file://）直接打开预览：无脚本异常、DOM 非空、截图非纯色；再打开站内详情路由：详情可见、iframe 仅 allow-scripts、srcdoc 非空、显示 X 引用、无异常",
+  "interactionScript": "脚本化指针移动、按下拖动、点击首个可点控件后无脚本异常（像素变化另记，不作门槛）",
+  "license": "上游 LICENSE 在目录与 ZIP 中；THIRD-PARTY.md 列出 esbuild metafile 中全部第三方包及许可，无 UNKNOWN；ZIP 内原件与 originals/ 字节相同",
+  "localPaths": "预览目录内文本文件无本机路径"
+ },
+ "entries": [
+  {
+   "id": "animejs:layered-css-transforms",
+   "title": "Anime.js 多层 CSS 变换",
+   "source": "Anime.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "revision": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+   "passed": true,
+   "checks": {
+    "score": true,
+    "sourceBuild": true,
+    "previewMount": true,
+    "interactionScript": true,
+    "license": true,
+    "localPaths": true
+   },
+   "score": {
+    "rulesVersion": "2026-12-16",
+    "score": 5,
+    "threshold": 2,
+    "reasons": [
+     "+1 独立项目展示件",
+     "+2 类别 视觉与动效",
+     "+2 风格标签 几何空间/空间感",
+     "+1 动效/质感词 动效",
+     "-1 基础组件词 form"
+    ]
+   },
+   "poster": "thumbnails/aesthetic--animejs-layered-css-transforms.webp",
+   "posterStddev": 30.75,
+   "interactionPixelDiff": 0,
+   "clicked": null,
+   "site": {
+    "state": "unverified",
+    "stateText": "文档已载入",
+    "sandbox": "allow-scripts"
+   },
+   "errors": {
+    "load": [],
+    "interaction": [],
+    "site": []
+   },
+   "notes": []
+  },
+  {
+   "id": "animejs:draggable-playground",
+   "title": "Anime.js 拖拽物理游乐场",
+   "source": "Anime.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "revision": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+   "passed": true,
+   "checks": {
+    "score": true,
+    "sourceBuild": true,
+    "previewMount": true,
+    "interactionScript": true,
+    "license": true,
+    "localPaths": true
+   },
+   "score": {
+    "rulesVersion": "2026-12-16",
+    "score": 9,
+    "threshold": 2,
+    "reasons": [
+     "+1 独立项目展示件",
+     "+2 类别 视觉与动效",
+     "+2 风格标签 物理拟态",
+     "+4 动效/质感词 动效,拟态,拖拽,drag"
+    ]
+   },
+   "poster": "thumbnails/aesthetic--animejs-draggable-playground.webp",
+   "posterStddev": 59.23,
+   "interactionPixelDiff": 0,
+   "clicked": "Toggle Drawer",
+   "site": {
+    "state": "unverified",
+    "stateText": "文档已载入",
+    "sandbox": "allow-scripts"
+   },
+   "errors": {
+    "load": [],
+    "interaction": [],
+    "site": []
+   },
+   "notes": []
+  },
+  {
+   "id": "threeui:liquid-form",
+   "title": "ThreeUI 液态形体背景",
+   "source": "ThreeUI",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "revision": "68802d5428071ada5c20db8094b1649e6bb770ed",
+   "passed": true,
+   "checks": {
+    "score": true,
+    "sourceBuild": true,
+    "previewMount": true,
+    "interactionScript": true,
+    "license": true,
+    "localPaths": true
+   },
+   "score": {
+    "rulesVersion": "2026-12-16",
+    "score": 8,
+    "threshold": 2,
+    "reasons": [
+     "+1 独立项目展示件",
+     "+2 类别 视觉与动效",
+     "+2 风格标签 光效/有机光晕",
+     "+4 动效/质感词 动效,webgl,shader,光晕",
+     "-1 基础组件词 form"
+    ]
+   },
+   "poster": "thumbnails/aesthetic--threeui-liquid-form.webp",
+   "posterStddev": 21.98,
+   "interactionPixelDiff": 8.64,
+   "clicked": null,
+   "site": {
+    "state": "unverified",
+    "stateText": "文档已载入",
+    "sandbox": "allow-scripts"
+   },
+   "errors": {
+    "load": [],
+    "interaction": [],
+    "site": []
+   },
+   "notes": []
+  },
+  {
+   "id": "threeui:ribbon-field",
+   "title": "ThreeUI 丝带场背景",
+   "source": "ThreeUI",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "revision": "68802d5428071ada5c20db8094b1649e6bb770ed",
+   "passed": true,
+   "checks": {
+    "score": true,
+    "sourceBuild": true,
+    "previewMount": true,
+    "interactionScript": true,
+    "license": true,
+    "localPaths": true
+   },
+   "score": {
+    "rulesVersion": "2026-12-16",
+    "score": 9,
+    "threshold": 2,
+    "reasons": [
+     "+1 独立项目展示件",
+     "+2 类别 视觉与动效",
+     "+2 风格标签 光效/像素字符",
+     "+4 动效/质感词 动效,webgl,shader,光效"
+    ]
+   },
+   "poster": "thumbnails/aesthetic--threeui-ribbon-field.webp",
+   "posterStddev": 28.51,
+   "interactionPixelDiff": 5.33,
+   "clicked": null,
+   "site": {
+    "state": "unverified",
+    "stateText": "文档已载入",
+    "sandbox": "allow-scripts"
+   },
+   "errors": {
+    "load": [],
+    "interaction": [],
+    "site": []
+   },
+   "notes": []
+  },
+  {
+   "id": "threejs:webgl-geometry-terrain",
+   "title": "three.js 程序化地形",
+   "source": "three.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "revision": "50bd8dd939307cca1bbb5ed454f10909356ab016",
+   "passed": true,
+   "checks": {
+    "score": true,
+    "sourceBuild": true,
+    "previewMount": true,
+    "interactionScript": true,
+    "license": true,
+    "localPaths": true
+   },
+   "score": {
+    "rulesVersion": "2026-12-16",
+    "score": 10,
+    "threshold": 2,
+    "reasons": [
+     "+3 展示型来源 three.js",
+     "+2 类别 视觉与动效",
+     "+2 风格标签 空间感/几何空间",
+     "+3 动效/质感词 动效,webgl,noise"
+    ]
+   },
+   "poster": "thumbnails/aesthetic--threejs-webgl-geometry-terrain.webp",
+   "posterStddev": 41.1,
+   "interactionPixelDiff": 3.93,
+   "clicked": "three.js",
+   "site": {
+    "state": "unverified",
+    "stateText": "文档已载入",
+    "sandbox": "allow-scripts"
+   },
+   "errors": {
+    "load": [],
+    "interaction": [],
+    "site": []
+   },
+   "notes": []
+  },
+  {
+   "id": "threejs:webgl-effects-ascii",
+   "title": "three.js ASCII 字符渲染",
+   "source": "three.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "revision": "50bd8dd939307cca1bbb5ed454f10909356ab016",
+   "passed": true,
+   "checks": {
+    "score": true,
+    "sourceBuild": true,
+    "previewMount": true,
+    "interactionScript": true,
+    "license": true,
+    "localPaths": true
+   },
+   "score": {
+    "rulesVersion": "2026-12-16",
+    "score": 11,
+    "threshold": 2,
+    "reasons": [
+     "+3 展示型来源 three.js",
+     "+2 类别 视觉与动效",
+     "+2 风格标签 像素字符/空间感",
+     "+4 动效/质感词 动效,3d,三维,webgl"
+    ]
+   },
+   "poster": "thumbnails/aesthetic--threejs-webgl-effects-ascii.webp",
+   "posterStddev": 58.31,
+   "interactionPixelDiff": 20.17,
+   "clicked": "three.js",
+   "site": {
+    "state": "unverified",
+    "stateText": "文档已载入",
+    "sandbox": "allow-scripts"
+   },
+   "errors": {
+    "load": [],
+    "interaction": [],
+    "site": []
+   },
+   "notes": []
+  },
+  {
+   "id": "spectral:pigment-mixer",
+   "title": "Spectral.js 颜料混色对比",
+   "source": "Spectral.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "revision": "bb2b05c9d1e65ae824d47e3b1cc17ea32c8ee68f",
+   "passed": true,
+   "checks": {
+    "score": true,
+    "sourceBuild": true,
+    "previewMount": true,
+    "interactionScript": true,
+    "license": true,
+    "localPaths": true
+   },
+   "score": {
+    "rulesVersion": "2026-12-16",
+    "score": 8,
+    "threshold": 2,
+    "reasons": [
+     "+1 独立项目展示件",
+     "+2 类别 视觉与动效",
+     "+2 风格标签 有机光晕",
+     "+3 动效/质感词 动效,光晕,拖拽"
+    ]
+   },
+   "poster": "thumbnails/aesthetic--spectral-pigment-mixer.webp",
+   "posterStddev": 74.89,
+   "interactionPixelDiff": 25.85,
+   "clicked": "随机",
+   "site": {
+    "state": "unverified",
+    "stateText": "文档已载入",
+    "sandbox": "allow-scripts"
+   },
+   "errors": {
+    "load": [],
+    "interaction": [],
+    "site": []
+   },
+   "notes": []
+  }
+ ],
+ "isolated": [
+  {
+   "id": "threeui:liquid-metal-button",
+   "name": "ThreeUI 液态金属按钮",
+   "repo": "https://github.com/MengTo/threeui",
+   "license": "MIT",
+   "post": "2132240846791774615",
+   "reason": "构建失败：✘ [ERROR] No loader is configured for \".html\" files: liquid-metal-button.html?raw LiquidMetalButton.tsx:3:36: 3 │ import liquidMetalButtonSource from \"./liquid-metal-button.html?raw\"; ╵ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 1 error node:child_process:1049 throw err; ^ Error: Command failed: /workspace/ui"
+  }
+ ]
+}

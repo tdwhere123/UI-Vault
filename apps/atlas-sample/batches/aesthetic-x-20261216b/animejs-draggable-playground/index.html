@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime.js 拖拽物理游乐场</title>
+<link rel="stylesheet" href="runtime.css">
+</head>
+<body style="margin:0">
+<body>
+  <div id="draggables" class="grid">
+    <div class="example">
+      <h2>Fixed (vel: <span id="log">0</span>)</h2>
+      <div id="fixed-container" class="example-content">
+        <div id="fixed" class="draggable rectangle">
+          <button id="toggle-drawer" class="button"><span>Toggle Drawer</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="example">
+      <h2>Snap</h2>
+      <div class="example-content example-content-vertical">
+        <div id="body-snap" class="draggable rectangle"></div>
+      </div>
+    </div>
+    <div class="example">
+      <h2>Snap X</h2>
+      <div class="example-content example-content-vertical">
+        <div class="range margin range-x">
+          <div class="draggable square"></div>
+        </div>
+      </div>
+    </div>
+    <div class="example">
+      <h2>Snap Y</h2>
+      <div class="example-content">
+        <div class="range margin range-y">
+          <div class="draggable square"></div>
+        </div>
+      </div>
+    </div>
+    <div class="example">
+      <h2>Container</h2>
+      <div class="example-content example-content-vertical">
+        <div id="container-no-scroll" class="container margin">
+          <div class="draggable square"></div>
+        </div>
+      </div>
+    </div>
+    <div class="example">
+      <h2>Container auto scroll</h2>
+      <div class="example-content example-content-vertical">
+        <div class="margin margin-overlay"></div>
+        <div id="container-scroll" class="container margin overflow">
+          <div class="scroller grid">
+            <div class="draggable square"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="example">
+      <h2>Transformed container</h2>
+      <div class="example-content example-content-vertical transformed-example">
+        <div class="margin margin-overlay"></div>
+        <div id="transformed-container" class="container overflow margin">
+          <div class="scroller grid">
+            <div class="draggable square"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="example">
+      <h2>Snap carousel</h2>
+      <div class="example-content example-content-vertical">
+        <div class="margin margin-overlay"></div>
+        <div id="snap-carousel" class="flicker container margin">
+          <ul class="carousel">
+            <a href="https://animejs.com" target="_blank" class="draggable carousel-item"></a>
+            <li class="draggable carousel-item"><a href="https://animejs.com" target="_blank" class="carousel-link"></a></li>
+            <a href="https://animejs.com" target="_blank" class="draggable carousel-item"></a>
+            <li class="draggable carousel-item"><a href="https://animejs.com" target="_blank" class="carousel-link"></a></li>
+            <a href="https://animejs.com" target="_blank" class="draggable carousel-item"></a>
+            <li class="draggable carousel-item"><a href="https://animejs.com" target="_blank" class="carousel-link"></a></li>
+            <a href="https://animejs.com" target="_blank" class="draggable carousel-item"></a>
+            <li class="draggable carousel-item"><a href="https://animejs.com" target="_blank" class="carousel-link"></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="example">
+      <h2>Bounded flick</h2>
+      <div class="example-content example-content-vertical">
+        <div class="margin margin-overlay"></div>
+        <div id="bounded-flick" class="flicker container margin">
+          <ul class="carousel">
+            <li class="draggable carousel-item"></li>
+            <li class="draggable carousel-item"></li>
+            <li class="draggable carousel-item"></li>
+            <li class="draggable carousel-item"></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="example">
+      <h2>Object target</h2>
+      <div class="example-content example-content-vertical">
+        <div class="margin margin-overlay"></div>
+        <div id="infinite-flick" class="flicker container margin">
+          <ul class="carousel">
+            <li class="draggable carousel-item">1</li>
+            <li class="draggable carousel-item">2</li>
+            <li class="draggable carousel-item">1</li>
+            <li class="draggable carousel-item">2</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="example">
+      <h2>onSnap() callback</h2>
+      <div class="example-content example-content-vertical">
+        <div class="margin margin-overlay"></div>
+        <div id="onsnap-callback" class="container margin overflow">
+          <ul class="list">
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="example">
+      <h2>Array container</h2>
+      <div class="example-content example-content-vertical">
+        <div id="array-container" class="container margin">
+          <div class="draggable square"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example">
+      <h2>Dynamic padding</h2>
+      <div class="example-content example-content-vertical">
+        <div class="range margin dynamic">
+          <div class="draggable bar bar-left"></div>
+          <div class="draggable bar bar-right"></div>
+          <div class="draggable square"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="drawer">
+    <div id="nested-draggable" class="draggable square"></div>
+    <div class="drawer-trigger"></div>
+    <div class="drawer-content">
+      <div id="map-props">
+        <ul class="carousel">
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+        </ul>
+      </div>
+      <fieldset class="carousel-buttons">
+        <button class="button carousel-prev">PREV</button>
+        <button class="button carousel-next">NEXT</button>
+      </fieldset>
+      <p>
+        This is the drawer content. <a href="https://animejs.com">This is a link with a <span>span</span>.</a> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar.
+      </p>
+      <p>
+        This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar.
+      </p>
+      <p>
+        This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar.
+      </p>
+      <p>
+        This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar. This is the drawer content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam iaculis cursus nisi sit amet pulvinar.
+      </p>
+    </div>
+  </div>
+<script src="runtime.js"></script>
+</body>
+</html>

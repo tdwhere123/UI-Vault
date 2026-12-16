@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral.js 颜料混色对比</title>
+<link rel="stylesheet" href="runtime.css">
+</head>
+<body style="margin:0">
+<main class="sp"><h1>Spectral.js</h1><p>同两种颜色：上条按颜料（Kubelka–Munk）混合，下条按 sRGB 直线插值。改颜色或点「随机」。</p><div class="sp-pick"><label>A <input id="a" type="color" value="#002185"></label><label>B <input id="b" type="color" value="#fcd200"></label><button id="rnd" type="button">随机</button></div><div class="sp-row"><span>颜料</span><div id="pig" class="sp-strip"></div></div><div class="sp-row"><span>sRGB</span><div id="rgb" class="sp-strip"></div></div><canvas id="blob" width="640" height="200"></canvas><p class="sp-hint">在下方画布上拖动，以颜料方式把 A 涂进 B。</p></main>
+<script src="runtime.js"></script>
+</body>
+</html>

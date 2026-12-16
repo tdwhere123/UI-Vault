@@ -1,5 +1,7 @@
 // UI Vault demo for canvas-confetti: recipes follow the upstream README examples; src/confetti.js is unchanged.
-import confetti from './confetti.js';
+import upstream from './confetti.js';
+// The preview CSP has no worker-src, so the default worker-backed instance is replaced by the upstream create() API with useWorker:false.
+const confetti = Object.assign(upstream.create(null, { resize: true, useWorker: false }), { shapeFromPath: upstream.shapeFromPath, shapeFromText: upstream.shapeFromText });
 const $ = (s) => document.querySelector(s);
 const status = $('#status');
 const say = (t) => { status.textContent = t; };

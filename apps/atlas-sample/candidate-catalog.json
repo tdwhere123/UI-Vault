@@ -16720,7 +16720,7 @@
     "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
     "gaps": [
       "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
-      "script.js 与 dat.gui.min.js 为上游原样文件；本站入口只补一个空的 ga() 以替代上游页面的 Google Analytics 脚本（预览不联网），并按上游 index.html 的 <body> 结构放置画布与（隐藏的）推广浮层，去掉了外链图片。上游的抖动纹理 LDR_LLL1_0.png 以相对路径加载，预览 CSP 只允许 data:/blob: 图片，因此该纹理不会加载。",
+      "script.js 与 dat.gui.min.js 为上游原样文件；本站入口只补一个空的 ga() 以替代上游页面的 Google Analytics 脚本（预览不联网），并按上游 index.html 的 <body> 结构放置画布与（隐藏的）推广浮层，去掉了外链图片。上游以相对路径加载的抖动纹理 LDR_LLL1_0.png 、dat.GUI 图标字体 iconfont.ttf 与移动端推广浮层背景 promo_back.png 在构建时内联为 data URI（预览 CSP 只允许 data:/blob:，不放开 CSP）；原文件随 originals/ 保留。",
       "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
     ],
     "thirdParty": [],
@@ -17089,6 +17089,547 @@
       "id": "number-flow:odometer",
       "featured": true,
       "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 4≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "animejs:layered-css-transforms",
+    "title": "多层几何变换万花筒",
+    "source": "Anime.js",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/dist/modules/core/consts.js",
+    "website": "https://github.com/juliangarnier/anime",
+    "revision": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+    "batch": "aesthetic-x-20261216b",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "动效库演示",
+    "preview": "batches/aesthetic-x-20261216b/animejs-layered-css-transforms/index.html",
+    "code": "batches/aesthetic-x-20261216b/animejs-layered-css-transforms/originals/dist/modules/core/consts.js",
+    "archive": "batches/aesthetic-x-20261216b/animejs-layered-css-transforms/bundle.zip",
+    "description": "多层 SVG 几何图形各自做 CSS 变换，层层错位旋转，构成持续变化的几何万花筒。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即循环播放（上游示例原样）。",
+    "styleTags": [
+      "几何空间",
+      "空间感"
+    ],
+    "interactionTags": [
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Anime.js Anime.js 多层 CSS 变换 anime.js svg css transform",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216b/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "上游 examples/layered-css-transforms/ 原样（index.html 的 <style>/<body> 与 index.js），animejs 指向同一固定 SHA 的 dist/modules；示例共用的 IoskeleyMono 字体未随包分发（许可未核），@font-face 已移除，回退到系统等宽字体。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/AKhomssi/status/2133068100753047748",
+        "handle": "@AKhomssi",
+        "authorName": "EL KHOMSSI ABDERRAHIM⏳",
+        "postedAt": "2026-12-16T05:14:00.000Z",
+        "quote": "Lightweight animation engine for kinetic typography, SVG and UI motion.",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--animejs-layered-css-transforms.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 5,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 几何空间/空间感",
+        "+1 动效/质感词 动效",
+        "-1 基础组件词 form"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216b/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "animejs:layered-css-transforms",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 5≥2，并通过 reports/aesthetic-20261216b/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "animejs:draggable-playground",
+    "title": "物理拖拽游乐场（吸附与回弹）",
+    "source": "Anime.js",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/dist/modules/core/consts.js",
+    "website": "https://github.com/juliangarnier/anime",
+    "revision": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+    "batch": "aesthetic-x-20261216b",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "交互组件",
+    "preview": "batches/aesthetic-x-20261216b/animejs-draggable-playground/index.html",
+    "code": "batches/aesthetic-x-20261216b/animejs-draggable-playground/originals/dist/modules/core/consts.js",
+    "archive": "batches/aesthetic-x-20261216b/animejs-draggable-playground/bundle.zip",
+    "description": "Anime.js Draggable 的物理拖拽游乐场：可拖拽卡片带速度、吸附与回弹，抽屉可拖出收起。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "拖动卡片或抽屉，松手按速度惯性滑动并吸附。",
+    "styleTags": [
+      "物理拟态"
+    ],
+    "interactionTags": [
+      "拖拽",
+      "点击"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Anime.js Anime.js 拖拽物理游乐场 anime.js draggable spring",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216b/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "上游 examples/draggable-playground/ 原样（index.html 的 <style>/<body> 与 index.js），animejs 指向同一固定 SHA 的 dist/modules；示例共用的 IoskeleyMono 字体未随包分发（许可未核），@font-face 已移除，回退到系统等宽字体。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/AKhomssi/status/2133068100753047748",
+        "handle": "@AKhomssi",
+        "authorName": "EL KHOMSSI ABDERRAHIM⏳",
+        "postedAt": "2026-12-16T05:14:00.000Z",
+        "quote": "Lightweight animation engine for kinetic typography, SVG and UI motion.",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--animejs-draggable-playground.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 物理拟态",
+        "+4 动效/质感词 动效,拟态,拖拽,drag"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216b/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "animejs:draggable-playground",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261216b/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "threeui:liquid-form",
+    "title": "翻涌的液态金属形体",
+    "source": "ThreeUI",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/src/shaders/liquid-form/LiquidFormBackground.tsx",
+    "website": "https://github.com/MengTo/threeui",
+    "revision": "68802d5428071ada5c20db8094b1649e6bb770ed",
+    "batch": "aesthetic-x-20261216b",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216b/threeui-liquid-form/index.html",
+    "code": "batches/aesthetic-x-20261216b/threeui-liquid-form/originals/src/shaders/liquid-form/LiquidFormBackground.tsx",
+    "archive": "batches/aesthetic-x-20261216b/threeui-liquid-form/bundle.zip",
+    "description": "WebGL 着色器渲染的液态金属形体，表面持续翻涌、反射高光。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放；组件默认参数。",
+    "styleTags": [
+      "光效",
+      "有机光晕"
+    ],
+    "interactionTags": [
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "ThreeUI ThreeUI 液态形体背景 threeui webgl shader",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216b/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "上游 src/shaders/liquid-form/ 原样，按组件默认参数挂载。页面外壳按上游 src/styles.css 的 .shader-preview 容器放置（该样式表原样随包）。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.2.8",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.2.8",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.27.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/0xclayo/status/2132240846791774615",
+        "handle": "@0xclayo",
+        "authorName": "clayo",
+        "postedAt": "2026-12-13T22:26:47.000Z",
+        "quote": "live, interactive Three.js components with full source.",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--threeui-liquid-form.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 8,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效/有机光晕",
+        "+4 动效/质感词 动效,webgl,shader,光晕",
+        "-1 基础组件词 form"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216b/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "threeui:liquid-form",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 8≥2，并通过 reports/aesthetic-20261216b/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "threeui:ribbon-field",
+    "title": "点阵发光丝带场",
+    "source": "ThreeUI",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/src/shaders/ribbon-field/RibbonFieldBackground.tsx",
+    "website": "https://github.com/MengTo/threeui",
+    "revision": "68802d5428071ada5c20db8094b1649e6bb770ed",
+    "batch": "aesthetic-x-20261216b",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216b/threeui-ribbon-field/index.html",
+    "code": "batches/aesthetic-x-20261216b/threeui-ribbon-field/originals/src/shaders/ribbon-field/RibbonFieldBackground.tsx",
+    "archive": "batches/aesthetic-x-20261216b/threeui-ribbon-field/bundle.zip",
+    "description": "点阵着色器绘出的发光丝带场，青紫色带在暗场中流动。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放；组件默认参数。",
+    "styleTags": [
+      "光效",
+      "像素字符"
+    ],
+    "interactionTags": [
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "ThreeUI ThreeUI 丝带场背景 threeui webgl shader dot matrix",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216b/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "上游 src/shaders/ribbon-field/ 原样，按组件默认参数挂载。页面外壳按上游 src/styles.css 的 .shader-preview 容器放置（该样式表原样随包）。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.2.8",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.2.8",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.27.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/0xclayo/status/2132240846791774615",
+        "handle": "@0xclayo",
+        "authorName": "clayo",
+        "postedAt": "2026-12-13T22:26:47.000Z",
+        "quote": "live, interactive Three.js components with full source.",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--threeui-ribbon-field.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效/像素字符",
+        "+4 动效/质感词 动效,webgl,shader,光效"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216b/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "threeui:ribbon-field",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261216b/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "threejs:webgl-geometry-terrain",
+    "title": "程序化噪声地形飞行",
+    "source": "three.js",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/mrdoob/three.js/blob/50bd8dd939307cca1bbb5ed454f10909356ab016/build/three.core.js",
+    "website": "https://github.com/mrdoob/three.js",
+    "revision": "50bd8dd939307cca1bbb5ed454f10909356ab016",
+    "batch": "aesthetic-x-20261216b",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "动效库演示",
+    "preview": "batches/aesthetic-x-20261216b/threejs-webgl-geometry-terrain/index.html",
+    "code": "batches/aesthetic-x-20261216b/threejs-webgl-geometry-terrain/originals/build/three.core.js",
+    "archive": "batches/aesthetic-x-20261216b/threejs-webgl-geometry-terrain/bundle.zip",
+    "description": "three.js 官方示例：柏林噪声生成的程序化地形，加雾效与烘焙光照，可第一人称飞行浏览。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "左键前进、右键后退，移动鼠标转向。",
+    "styleTags": [
+      "空间感",
+      "几何空间"
+    ],
+    "interactionTags": [
+      "光标跟随",
+      "点击"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "three.js three.js 程序化地形 three.js terrain noise webgl",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216b/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "上游官方示例 examples/webgl_geometry_terrain.html 的内联模块脚本、<style> 与 <body> 原样；three 与 three/addons 解析到同一固定 SHA 的 build/ 与 examples/jsm/。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/gippp69/status/2132802210002047053",
+        "handle": "@gippp69",
+        "authorName": "Gipp 🦅",
+        "postedAt": "2026-12-15T11:37:27.000Z",
+        "quote": "three.js → the JavaScript 3D library half the web runs on",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--threejs-webgl-geometry-terrain.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 10,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 three.js",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 空间感/几何空间",
+        "+3 动效/质感词 动效,webgl,noise"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216b/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "threejs:webgl-geometry-terrain",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 10≥2，并通过 reports/aesthetic-20261216b/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "threejs:webgl-effects-ascii",
+    "title": "实时三维场景字符画",
+    "source": "three.js",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/mrdoob/three.js/blob/50bd8dd939307cca1bbb5ed454f10909356ab016/build/three.core.js",
+    "website": "https://github.com/mrdoob/three.js",
+    "revision": "50bd8dd939307cca1bbb5ed454f10909356ab016",
+    "batch": "aesthetic-x-20261216b",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "动效库演示",
+    "preview": "batches/aesthetic-x-20261216b/threejs-webgl-effects-ascii/index.html",
+    "code": "batches/aesthetic-x-20261216b/threejs-webgl-effects-ascii/originals/build/three.core.js",
+    "archive": "batches/aesthetic-x-20261216b/threejs-webgl-effects-ascii/bundle.zip",
+    "description": "three.js 官方 AsciiEffect：把实时 3D 场景逐帧转成 ASCII 字符画，球体在平面上弹跳旋转。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放；拖动可轨道旋转视角。",
+    "styleTags": [
+      "像素字符",
+      "空间感"
+    ],
+    "interactionTags": [
+      "自动播放",
+      "拖拽"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "three.js three.js ASCII 字符渲染 three.js ascii effect",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216b/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "上游官方示例 examples/webgl_effects_ascii.html 的内联模块脚本、<style> 与 <body> 原样；three 与 three/addons 解析到同一固定 SHA 的 build/ 与 examples/jsm/。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/gippp69/status/2132802210002047053",
+        "handle": "@gippp69",
+        "authorName": "Gipp 🦅",
+        "postedAt": "2026-12-15T11:37:27.000Z",
+        "quote": "three.js → the JavaScript 3D library half the web runs on",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--threejs-webgl-effects-ascii.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 11,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 three.js",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 像素字符/空间感",
+        "+4 动效/质感词 动效,3d,三维,webgl"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216b/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "threejs:webgl-effects-ascii",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 11≥2，并通过 reports/aesthetic-20261216b/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "spectral:pigment-mixer",
+    "title": "颜料混色对比与涂抹画布",
+    "source": "Spectral.js",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/rvanwijnen/spectral.js/blob/bb2b05c9d1e65ae824d47e3b1cc17ea32c8ee68f/spectral.js",
+    "website": "https://github.com/rvanwijnen/spectral.js",
+    "revision": "bb2b05c9d1e65ae824d47e3b1cc17ea32c8ee68f",
+    "batch": "aesthetic-x-20261216b",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "交互组件",
+    "preview": "batches/aesthetic-x-20261216b/spectral-pigment-mixer/index.html",
+    "code": "batches/aesthetic-x-20261216b/spectral-pigment-mixer/originals/spectral.js",
+    "archive": "batches/aesthetic-x-20261216b/spectral-pigment-mixer/bundle.zip",
+    "description": "Kubelka–Munk 颜料混色与 sRGB 直线插值并排对比：蓝 + 黄混出绿色而不是灰色，并可在画布上像颜料一样涂抹混色。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "改两种颜色或点「随机」；在画布上拖动涂抹。",
+    "styleTags": [
+      "有机光晕"
+    ],
+    "interactionTags": [
+      "拖拽",
+      "点击"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Spectral.js Spectral.js 颜料混色对比 spectral.js color pigment kubelka-munk",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216b/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "spectral.js 为上游原样文件；演示页面按上游 README 的 Color/mix/palette 用法由本站写成（tools/aesthetic-picks/b/demos/spectral.js）。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "demoSource": "tools/aesthetic-picks/b/demos/spectral.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/0xclayo/status/2132240846791774615",
+        "handle": "@0xclayo",
+        "authorName": "clayo",
+        "postedAt": "2026-12-13T22:26:47.000Z",
+        "quote": "mix colors the way real paint mixes.",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--spectral-pigment-mixer.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 8,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 有机光晕",
+        "+3 动效/质感词 动效,光晕,拖拽"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216b/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "spectral:pigment-mixer",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 8≥2，并通过 reports/aesthetic-20261216b/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
     }
   }
 ]

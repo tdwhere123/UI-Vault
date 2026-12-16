@@ -1,4 +1,4 @@
-# 美观特别新门槛：X 推荐批次正式验收（2026-12-16）
+# 美观特别新门槛：X 推荐批次正式验收（2026-12-16，`aesthetic-x-20261216`）
 
 > 由 `node tools/aesthetic-picks/accept.mjs` 生成 ACCEPTANCE.json，再由 `node tools/aesthetic-picks/assemble.mjs reports/aesthetic-20261216/ACCEPTANCE.json` 生成本页；数字均由数据计算。
 
@@ -20,27 +20,27 @@
 
 | ID | 来源 | 许可 | 分数/门槛 | score | sourceBuild | previewMount | interactionScript | license | localPaths | 交互像素差 | X 原帖 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `reactbits:silk` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 64.11 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:iridescence` | React Bits | MIT + Commons Clause（受限） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 5.7 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:threads` | React Bits | MIT + Commons Clause（受限） | 8/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 32.49 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:liquidchrome` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 80.63 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:balatro` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 23.61 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:galaxy` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3.16 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:lightning` | React Bits | MIT + Commons Clause（受限） | 10/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 10.41 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:letterglitch` | React Bits | MIT + Commons Clause（受限） | 10/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2.28 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:liquidether` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 18.2 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:faultyterminal` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 28.59 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:fuzzytext` | React Bits | MIT + Commons Clause（受限） | 10/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1.11 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:glitchtext` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4.39 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:metaballs` | React Bits | MIT + Commons Clause（受限） | 10/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 19.74 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `reactbits:electricborder` | React Bits | MIT + Commons Clause（受限） | 10/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3.03 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:silk` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 64.22 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:iridescence` | React Bits | MIT + Commons Clause（受限） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 5.5 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:threads` | React Bits | MIT + Commons Clause（受限） | 8/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 32.65 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:liquidchrome` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 60.86 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:balatro` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 23.45 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:galaxy` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2.85 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:lightning` | React Bits | MIT + Commons Clause（受限） | 10/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 10.42 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:letterglitch` | React Bits | MIT + Commons Clause（受限） | 10/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2.14 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:liquidether` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 19.95 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:faultyterminal` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 34.8 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:fuzzytext` | React Bits | MIT + Commons Clause（受限） | 10/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0.94 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:glitchtext` | React Bits | MIT + Commons Clause（受限） | 11/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3.71 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:metaballs` | React Bits | MIT + Commons Clause（受限） | 10/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 19.2 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
+| `reactbits:electricborder` | React Bits | MIT + Commons Clause（受限） | 10/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2.78 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
 | `reactbits:gooeynav` | React Bits | MIT + Commons Clause（受限） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
 | `reactbits:folder` | React Bits | MIT + Commons Clause（受限） | 8/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4.34 | [@zhouluobo](https://x.com/zhouluobo/status/2130145342028906831) |
-| `webgl-fluid:simulation` | WebGL Fluid Simulation | MIT（明确开源） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 49.89 | [@0xsoul](https://x.com/0xsoul/status/2124865716721516648) |
-| `canvas-confetti:bursts` | canvas-confetti | ISC（明确开源） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1.42 | [@cryptowluha](https://x.com/cryptowluha/status/2126438593631596921) |
-| `rough-notation:annotations` | Rough Notation | MIT（明确开源） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1.07 | [@cryptowluha](https://x.com/cryptowluha/status/2126438593631596921) |
-| `roughjs:sketch-shapes` | Rough.js | MIT（明确开源） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 10.08 | [@0xsoul](https://x.com/0xsoul/status/2124865716721516648) |
-| `number-flow:odometer` | NumberFlow | MIT（明确开源） | 4/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4.12 | [@cryptowluha](https://x.com/cryptowluha/status/2126438593631596921) |
+| `webgl-fluid:simulation` | WebGL Fluid Simulation | MIT（明确开源） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 54.77 | [@0xsoul](https://x.com/0xsoul/status/2124865716721516648) |
+| `canvas-confetti:bursts` | canvas-confetti | ISC（明确开源） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1.37 | [@cryptowluha](https://x.com/cryptowluha/status/2126438593631596921) |
+| `rough-notation:annotations` | Rough Notation | MIT（明确开源） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1.11 | [@cryptowluha](https://x.com/cryptowluha/status/2126438593631596921) |
+| `roughjs:sketch-shapes` | Rough.js | MIT（明确开源） | 9/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 9.76 | [@0xsoul](https://x.com/0xsoul/status/2124865716721516648) |
+| `number-flow:odometer` | NumberFlow | MIT（明确开源） | 4/2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3.93 | [@cryptowluha](https://x.com/cryptowluha/status/2126438593631596921) |
 
 ## 隔离与未收
 

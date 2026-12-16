@@ -2,6 +2,7 @@
 // Formal acceptance for the aesthetic X batch (new standard since 2026-12-16). Automated, reproducible checks only;
 // independent human review has NOT been run and every row says so.
 // Usage: node tools/aesthetic-picks/accept.mjs <react-build-root> <check-dir>
+import {currentBatch,diversity} from './batches.mjs';
 import fs from 'node:fs';
 import {join,resolve,dirname,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,10 +12,11 @@ import {hasLocalPath} from '../../scripts/local-paths.mjs';
 import {scoreAll,rules} from '../curation/score.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const [buildRoot,checkDir]=process.argv.slice(2).map(p=>resolve(p));
-const A=join(root,'apps/atlas-sample'),REPORT='reports/aesthetic-20261216';
+const CFG=currentBatch(),REPORT=CFG.report,DIR=join(root,CFG.dir);
+const A=join(root,'apps/atlas-sample');
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
-const specs=read(join(root,'tools/aesthetic-picks/specs.json'));
-const {entries,isolated:buildIsolated}=read(join(root,'tools/aesthetic-picks/entries.json'));
+const specs=read(join(DIR,'specs.json'));
+const {entries,isolated:buildIsolated}=read(join(DIR,'entries.json'));
 const results=new Map(read(join(checkDir,'results.json')).map(r=>[r.id,r]));
 const stats=JSON.parse(execFileSync('python3',[join(root,'tools/aesthetic-picks/posters.py'),checkDir,join(A,'thumbnails')],{encoding:'utf8'}));
 const scores=new Map(scoreAll().rows.map(r=>[r.id,r]));
@@ -50,8 +52,11 @@ for(const e of entries){
   site:r?.site?{state:r.site.state,stateText:r.site.stateText,sandbox:r.site.sandbox}:null,
   errors:{load:r?.errorsLoad||[],interaction:r?.errorsInteraction||[],site:r?.siteErrors||[]},notes});
 }
-const out={standard:'美观特别（tools/x-picks/COLLECTING.md，2026-12-16 起）',generatedBy:'node tools/aesthetic-picks/accept.mjs <react-build-root> <check-dir>',
+const passedRows=rows.filter(r=>r.passed).map(r=>({...r,upstream:entries.find(e=>e.id===r.id).upstream}));
+const div=CFG.maxShare?diversity(passedRows,CFG.maxShare):null;
+const out={batch:CFG.batch,...(div?{diversity:div}:{}),standard:'美观特别（tools/x-picks/COLLECTING.md，2026-12-16 起）',generatedBy:'node tools/aesthetic-picks/accept.mjs <react-build-root> <check-dir>',
  independentHumanReview:'not_run',checksDoc:{score:'tools/curation/score.mjs 分数 ≥ rules.threshold',sourceBuild:'originals/ 每个文件与上游固定 SHA 的 git blob 字节相同；esbuild 构建产物 runtime.js 非空',previewMount:'headless Chrome（--remote-debugging-pipe，仅 file://）直接打开预览：无脚本异常、DOM 非空、截图非纯色；再打开站内详情路由：详情可见、iframe 仅 allow-scripts、srcdoc 非空、显示 X 引用、无异常',interactionScript:'脚本化指针移动、按下拖动、点击首个可点控件后无脚本异常（像素变化另记，不作门槛）',license:'上游 LICENSE 在目录与 ZIP 中；THIRD-PARTY.md 列出 esbuild metafile 中全部第三方包及许可，无 UNKNOWN；ZIP 内原件与 originals/ 字节相同',localPaths:'预览目录内文本文件无本机路径'},
  entries:rows,isolated:[...buildIsolated,...rows.filter(r=>!r.passed).map(r=>({id:r.id,reason:'未通过：'+Object.entries(r.checks).filter(([,v])=>!v).map(([k])=>k).join(', ')+(r.notes.length?'；'+r.notes.join('；'):'')}))]};
-fs.writeFileSync(join(root,REPORT,'ACCEPTANCE.json'),JSON.stringify(out,null,1)+'\n');
+fs.mkdirSync(join(root,REPORT),{recursive:true});fs.writeFileSync(join(root,REPORT,'ACCEPTANCE.json'),JSON.stringify(out,null,1)+'\n');
+if(div&&!div.ok){console.error('diversity cap violated: '+JSON.stringify(div));process.exitCode=2}
 console.log(JSON.stringify({entries:rows.length,passed:rows.filter(r=>r.passed).length,failed:rows.filter(r=>!r.passed).map(r=>r.id+' '+JSON.stringify(r.checks)+' '+r.notes.join(';'))},null,1));

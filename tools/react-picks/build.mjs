@@ -25,6 +25,8 @@ for(const s of specs.items){
  const slug=s.id.replace(':','-'),out=join(outRoot,slug);
  try{
   if(s.customFile)s.custom=await readFile(join(root,s.customFile),'utf8');
+  if(s.entryCode)s.custom=s.entryCode;
+  if(s.scriptFromHtml){const h=await readFile(join(repoDir,s.scriptFromHtml),'utf8');const m=[...h.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];if(m.length!==1)throw Error('expected one inline module script in '+s.scriptFromHtml);s.custom=m[0][1];s.extraOriginals=[...new Set([...(s.extraOriginals||[]),s.scriptFromHtml])]}
   let srcFiles=s.files||[];
   for(const f of srcFiles)if(!existsSync(join(repoDir,f)))throw Error('missing upstream file '+f);
   let entryDir,entrySrc;
@@ -47,12 +49,15 @@ for(const s of specs.items){
   if(!s.files)srcFiles=firstParty.filter(f=>!f.startsWith('..'));
   if(s.extraOriginals)srcFiles=[...new Set([...srcFiles,...s.extraOriginals])];
   if(s.cssFromHtml){const h=await readFile(join(repoDir,s.cssFromHtml),'utf8');await writeFile(join(out,'runtime.css'),[...h.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n'));if(!srcFiles.includes(s.cssFromHtml))srcFiles.push(s.cssFromHtml)}
+  if(s.upstreamCss){let c=await readFile(join(out,'runtime.css'),'utf8');for(const f of s.upstreamCss){c+=(c?'\n':'')+'/* upstream '+f+' */\n'+await readFile(join(repoDir,f),'utf8');if(!srcFiles.includes(f))srcFiles.push(f)}if(s.dropFontFaces)c=c.replace(/@font-face\s*\{[^}]*\}/g,'/* @font-face removed: font file not redistributed */');await writeFile(join(out,'runtime.css'),c)}
   if(s.extraCss){const prev=existsSync(join(out,'runtime.css'))?await readFile(join(out,'runtime.css'),'utf8'):'';await writeFile(join(out,'runtime.css'),prev+(prev?'\n':'')+'/* UI Vault demo styles: '+s.extraCss+' */\n'+await readFile(join(root,s.extraCss),'utf8'))}
+  if(s.inlineAssets){for(const a of s.inlineAssets){const uri='data:'+a.mime+';base64,'+(await readFile(join(repoDir,a.file))).toString('base64');const ref=a.ref||a.file;const esc=ref.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');let hits=0;for(const f of (await readdir(out)).filter(n=>/^runtime(-part\d+)?\.(js|css)$/.test(n))){const fp=join(out,f);const t=await readFile(fp,'utf8');const re=f.endsWith('.css')?new RegExp('url\\(([\'"]?)'+esc+'\\1\\)','g'):new RegExp('([\'"])'+esc+'\\1','g');const u=t.replace(re,(m,q)=>{hits++;return f.endsWith('.css')?'url('+q+uri+q+')':q+uri+q});if(u!==t)await writeFile(fp,u)}if(hits!==a.expect)throw Error('inlineAssets '+a.file+': expected '+a.expect+' references, replaced '+hits);if(!srcFiles.includes(a.file))srcFiles.push(a.file)}}
   for(const f of srcFiles){const d=join(out,'originals',f);await mkdir(dirname(d),{recursive:true});await copyFile(join(repoDir,f),d)}
   for(const l of [...lib.licenseFiles,...(s.assetLicenseFiles||[])]){await mkdir(dirname(join(out,l)),{recursive:true});await copyFile(join(repoDir,l),join(out,l))}
   await writeFile(join(out,'entry.tsx'),entrySrc);
   const third='# 构建产物依赖许可（由 esbuild metafile 生成）\n\n上游 '+lib.repo+' @ '+sha+'，许可 '+lib.license+'（见 '+lib.licenseFiles.join(', ')+'）。\n\n## 打包进 runtime.js 的第三方包\n\n| 包 | 版本 | 许可（package.json） |\n|---|---|---|\n'+depList.map(d=>'| '+d.name+' | '+d.version+' | '+d.license+' |').join('\n')+(s.vendored?.length?'\n\n## 上游仓库自带的第三方文件（随上游一方源码打包）\n\n| 文件 | 项目 | 许可 |\n|---|---|---|\n'+s.vendored.map(v=>'| '+v.file+' | '+v.name+' | '+v.license+' |').join('\n'):'')+'\n\n## 打包进的上游一方源码\n\n'+firstParty.map(f=>'- '+f).join('\n')+'\n';
   await writeFile(join(out,'THIRD-PARTY.md'),third);
+  if(s.bodyFromHtml){const h=await readFile(join(repoDir,s.bodyFromHtml),'utf8');const m=/<body[^>]*>([\s\S]*?)(<\/body>|$)/i.exec(h.replace(/^[\s\S]*?<\/head>/i,'<body>'));s.body=(m?m[1]:'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<link[^>]*>/gi,'').trim();if(!srcFiles.includes(s.bodyFromHtml))srcFiles.push(s.bodyFromHtml)}
   let bodyHtml=s.body!==undefined?s.body:s.bodyFile?(await readFile(join(repoDir,s.bodyFile),'utf8')).trim():'<div id="root"'+(s.wrapStyle?' style="'+s.wrapStyle+'"':'')+'></div>';
   const inlined=[];const publicDir=s.publicDir?join(repoDir,s.publicDir):null;
   if(publicDir){const refs=[...new Set([...bodyHtml.matchAll(/(?:src|href)="(\/[^"\/][^"]*)"/g)].map(m=>m[1]))];

@@ -1,0 +1,194 @@
+{
+ "gapsBase": [
+  "构建为本站用 esbuild 单文件打包，非上游官方发布产物。"
+ ],
+ "libs": {
+  "anime": {
+   "dir": "../aesthetic-r10/src/juliangarnier-anime",
+   "repo": "https://github.com/juliangarnier/anime",
+   "source": "Anime.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE.md"
+   ],
+   "cite": {
+    "post": "2133068100753047748",
+    "quote": "Lightweight animation engine for kinetic typography, SVG and UI motion."
+   },
+   "esbuildArgs": [
+    "--alias:animejs={repo}/dist/modules/index.js"
+   ]
+  },
+  "threeui": {
+   "dir": "../aesthetic-r10/src/MengTo-threeui",
+   "repo": "https://github.com/MengTo/threeui",
+   "source": "ThreeUI",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE",
+    "ASSET-LICENSES.md",
+    "THIRD_PARTY_NOTICES.md"
+   ],
+   "cite": {
+    "post": "2132240846791774615",
+    "quote": "live, interactive Three.js components with full source."
+   }
+  },
+  "three": {
+   "dir": "../aesthetic-r10/src/mrdoob-three.js",
+   "repo": "https://github.com/mrdoob/three.js",
+   "source": "three.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2132802210002047053",
+    "quote": "three.js → the JavaScript 3D library half the web runs on"
+   }
+  },
+  "spectral": {
+   "dir": "../aesthetic-r10/src/rvanwijnen-spectral.js",
+   "repo": "https://github.com/rvanwijnen/spectral.js",
+   "source": "Spectral.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2132240846791774615",
+    "quote": "mix colors the way real paint mixes."
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "animejs:layered-css-transforms",
+   "lib": "anime",
+   "title": "Anime.js 多层 CSS 变换",
+   "category": "视觉与动效",
+   "entryDir": "examples/layered-css-transforms",
+   "entryCode": "import './index.js';\n",
+   "noReactMount": true,
+   "cssFromHtml": "examples/layered-css-transforms/index.html",
+   "bodyFromHtml": "examples/layered-css-transforms/index.html",
+   "upstreamCss": [
+    "examples/assets/css/styles.css"
+   ],
+   "dropFontFaces": true,
+   "wrapStyle": "",
+   "note": "上游 examples/layered-css-transforms/ 原样（index.html 的 <style>/<body> 与 index.js），animejs 指向同一固定 SHA 的 dist/modules；示例共用的 IoskeleyMono 字体未随包分发（许可未核），@font-face 已移除，回退到系统等宽字体。"
+  },
+  {
+   "id": "animejs:draggable-playground",
+   "lib": "anime",
+   "title": "Anime.js 拖拽物理游乐场",
+   "category": "视觉与动效",
+   "entryDir": "examples/draggable-playground",
+   "entryCode": "import './index.js';\n",
+   "noReactMount": true,
+   "cssFromHtml": "examples/draggable-playground/index.html",
+   "bodyFromHtml": "examples/draggable-playground/index.html",
+   "upstreamCss": [
+    "examples/assets/css/styles.css"
+   ],
+   "dropFontFaces": true,
+   "wrapStyle": "",
+   "note": "上游 examples/draggable-playground/ 原样（index.html 的 <style>/<body> 与 index.js），animejs 指向同一固定 SHA 的 dist/modules；示例共用的 IoskeleyMono 字体未随包分发（许可未核），@font-face 已移除，回退到系统等宽字体。"
+  },
+  {
+   "id": "threeui:liquid-metal-button",
+   "lib": "threeui",
+   "title": "ThreeUI 液态金属按钮",
+   "category": "视觉与动效",
+   "dir": "src/shaders/liquid-metal-button",
+   "module": "src/shaders/liquid-metal-button/LiquidMetalButton.tsx",
+   "exportName": "LiquidMetalButton",
+   "props": "{}",
+   "note": "上游 src/shaders/liquid-metal-button/ 原样，按组件默认参数挂载。页面外壳按上游 src/styles.css 的 .shader-preview 容器放置（该样式表原样随包）。",
+   "upstreamCss": [
+    "src/styles.css"
+   ],
+   "body": "<div class=\"shader-preview liquid-metal-button\" style=\"position:fixed;inset:0\"><div id=\"root\" style=\"position:absolute;inset:0\"></div></div>"
+  },
+  {
+   "id": "threeui:liquid-form",
+   "lib": "threeui",
+   "title": "ThreeUI 液态形体背景",
+   "category": "视觉与动效",
+   "dir": "src/shaders/liquid-form",
+   "module": "src/shaders/liquid-form/LiquidFormBackground.tsx",
+   "exportName": "LiquidFormBackground",
+   "props": "{}",
+   "note": "上游 src/shaders/liquid-form/ 原样，按组件默认参数挂载。页面外壳按上游 src/styles.css 的 .shader-preview 容器放置（该样式表原样随包）。",
+   "upstreamCss": [
+    "src/styles.css"
+   ],
+   "body": "<div class=\"shader-preview liquid-form\" style=\"position:fixed;inset:0\"><div id=\"root\" style=\"position:absolute;inset:0\"></div></div>"
+  },
+  {
+   "id": "threeui:ribbon-field",
+   "lib": "threeui",
+   "title": "ThreeUI 丝带场背景",
+   "category": "视觉与动效",
+   "dir": "src/shaders/ribbon-field",
+   "module": "src/shaders/ribbon-field/RibbonFieldBackground.tsx",
+   "exportName": "RibbonFieldBackground",
+   "props": "{}",
+   "note": "上游 src/shaders/ribbon-field/ 原样，按组件默认参数挂载。页面外壳按上游 src/styles.css 的 .shader-preview 容器放置（该样式表原样随包）。",
+   "upstreamCss": [
+    "src/styles.css"
+   ],
+   "body": "<div class=\"shader-preview ribbon-field\" style=\"position:fixed;inset:0\"><div id=\"root\" style=\"position:absolute;inset:0\"></div></div>"
+  },
+  {
+   "id": "threejs:webgl-geometry-terrain",
+   "lib": "three",
+   "title": "three.js 程序化地形",
+   "category": "视觉与动效",
+   "entryDir": "examples",
+   "scriptFromHtml": "examples/webgl_geometry_terrain.html",
+   "cssFromHtml": "examples/webgl_geometry_terrain.html",
+   "bodyFromHtml": "examples/webgl_geometry_terrain.html",
+   "upstreamCss": [
+    "examples/main.css"
+   ],
+   "noReactMount": true,
+   "wrapStyle": "",
+   "note": "上游官方示例 examples/webgl_geometry_terrain.html 的内联模块脚本、<style> 与 <body> 原样；three 与 three/addons 解析到同一固定 SHA 的 build/ 与 examples/jsm/。"
+  },
+  {
+   "id": "threejs:webgl-effects-ascii",
+   "lib": "three",
+   "title": "three.js ASCII 字符渲染",
+   "category": "视觉与动效",
+   "entryDir": "examples",
+   "scriptFromHtml": "examples/webgl_effects_ascii.html",
+   "cssFromHtml": "examples/webgl_effects_ascii.html",
+   "bodyFromHtml": "examples/webgl_effects_ascii.html",
+   "upstreamCss": [
+    "examples/main.css"
+   ],
+   "noReactMount": true,
+   "wrapStyle": "",
+   "note": "上游官方示例 examples/webgl_effects_ascii.html 的内联模块脚本、<style> 与 <body> 原样；three 与 three/addons 解析到同一固定 SHA 的 build/ 与 examples/jsm/。"
+  },
+  {
+   "id": "spectral:pigment-mixer",
+   "lib": "spectral",
+   "title": "Spectral.js 颜料混色对比",
+   "category": "视觉与动效",
+   "entryDir": "",
+   "customFile": "tools/aesthetic-picks/b/demos/spectral.js",
+   "noReactMount": true,
+   "extraCss": "tools/aesthetic-picks/b/demos/spectral.css",
+   "body": "<main class=\"sp\"><h1>Spectral.js</h1><p>同两种颜色：上条按颜料（Kubelka–Munk）混合，下条按 sRGB 直线插值。改颜色或点「随机」。</p><div class=\"sp-pick\"><label>A <input id=\"a\" type=\"color\" value=\"#002185\"></label><label>B <input id=\"b\" type=\"color\" value=\"#fcd200\"></label><button id=\"rnd\" type=\"button\">随机</button></div><div class=\"sp-row\"><span>颜料</span><div id=\"pig\" class=\"sp-strip\"></div></div><div class=\"sp-row\"><span>sRGB</span><div id=\"rgb\" class=\"sp-strip\"></div></div><canvas id=\"blob\" width=\"640\" height=\"200\"></canvas><p class=\"sp-hint\">在下方画布上拖动，以颜料方式把 A 涂进 B。</p></main>",
+   "wrapStyle": "",
+   "note": "spectral.js 为上游原样文件；演示页面按上游 README 的 Color/mix/palette 用法由本站写成（tools/aesthetic-picks/b/demos/spectral.js）。"
+  }
+ ]
+}

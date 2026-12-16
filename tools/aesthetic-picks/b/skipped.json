@@ -1,0 +1,36 @@
+{
+ "isolated": [
+  {
+   "id": "morphicons:playground",
+   "reason": "构建与脚本检查均无报错，但预览初始舞台为空，headless 下点击舞台后截图仍未见图标变形，视觉效果未能确认；不收（@0xclayo 推荐，MIT）。"
+  },
+  {
+   "id": "animejs:additive-creature",
+   "reason": "headless Chrome（swiftshader）下预览截图只有底色，粒子生物未出现（DOM 只有 3 个节点），未能确认渲染；不收。"
+  },
+  {
+   "id": "animejs:timeline-refresh-starlings",
+   "reason": "headless 下预览只显示渐变天空，椋鸟群未出现（DOM 仅 1 个节点），未能确认渲染；不收。"
+  },
+  {
+   "id": "threeui:energy-orb",
+   "reason": "headless 下只渲染出星点层，能量球着色器层不可见，未能确认渲染；不收。"
+  },
+  {
+   "id": "threejs:webgl-buffergeometry-drawrange",
+   "reason": "构建与预览正常，但本批 three.js 已有 2 条，再收会超过单一来源上限 floor(0.3×总数)；按上限未收。"
+  },
+  {
+   "id": "canvas-ui (DavidHDev/canvas-ui)",
+   "reason": "@0xclayo、@RealMarvelX 帖中推荐；组件依赖 WebGPU（vgpu），headless swiftshader 无法验证，且许可为 MIT + Commons Clause；本批不收。"
+  },
+  {
+   "id": "thecreativesys「1000 shaders」",
+   "reason": "帖中链接指向 thecreativesystem.io 的引流页，不是公开源码仓库；不收。"
+  },
+  {
+   "id": "LUME (lume/lume)",
+   "reason": "示例依赖仓库内 importmap 与本地 node_modules 布局（并内嵌只读 token 逻辑），本批未处理；不收。"
+  }
+ ]
+}

@@ -756,7 +756,7 @@
    "behavior": "运行上游组件的构建产物；使用上游示例默认内容。",
    "gaps": [
     "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
-    "script.js 与 dat.gui.min.js 为上游原样文件；本站入口只补一个空的 ga() 以替代上游页面的 Google Analytics 脚本（预览不联网），并按上游 index.html 的 <body> 结构放置画布与（隐藏的）推广浮层，去掉了外链图片。上游的抖动纹理 LDR_LLL1_0.png 以相对路径加载，预览 CSP 只允许 data:/blob: 图片，因此该纹理不会加载。"
+    "script.js 与 dat.gui.min.js 为上游原样文件；本站入口只补一个空的 ga() 以替代上游页面的 Google Analytics 脚本（预览不联网），并按上游 index.html 的 <body> 结构放置画布与（隐藏的）推广浮层，去掉了外链图片。上游以相对路径加载的抖动纹理 LDR_LLL1_0.png 、dat.GUI 图标字体 iconfont.ttf 与移动端推广浮层背景 promo_back.png 在构建时内联为 data URI（预览 CSP 只允许 data:/blob:，不放开 CSP）；原文件随 originals/ 保留。"
    ],
    "thirdParty": [],
    "vendored": [

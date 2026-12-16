@@ -9,7 +9,7 @@
     "verifiedNewIndependentUIs": 0,
     "covers": 0,
     "browserVisualQA": 0,
-    "aestheticFormalAccepted": 21
+    "aestheticFormalAccepted": 28
   },
   "notes": [
     "主任务是新增优质 UI，不是新增 ID。502 是本线新写入 candidate-catalog 的 ID 数，不是已核独立数。",
@@ -41,9 +41,10 @@
     "independentHumanReview": "not_run",
     "independentHumanReviewNote": "独立人工验收尚未进行：本口径只表示自动检查通过，不是人工视觉/交互验收。",
     "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
-    "generatedBy": "node tools/aesthetic-picks/assemble.mjs reports/aesthetic-20261216/ACCEPTANCE.json",
+    "generatedBy": "AESTHETIC_BATCH=<batch> node tools/aesthetic-picks/assemble.mjs <report>/ACCEPTANCE.json（每批各跑一次，记录按批次累加）",
     "records": [
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:silk",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -54,7 +55,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-silk/bundle.zip",
           "archiveSha256": "acd97e3d32c74302f7227dcfaff3e1aa99b3810ec6a8cc765da7fc5b704f2a11",
           "thumbnail": "thumbnails/aesthetic--reactbits-silk.webp",
-          "thumbnailSha256": "cb4fa662512f9ed5214d149224b83f715c63784484e2c7071768cc14a1a8bc1a",
+          "thumbnailSha256": "5dd189ca6f9ad84f324281d2a0c39d57f4c6feb29d619d45db6af2818f4c5c17",
           "preview": "batches/aesthetic-x-20261216/reactbits-silk/index.html",
           "previewSha256": "6f2aeba6b08521df6bccb5dbab725dbbcffd2ca70e30f3a7e4ba9b94568f3001",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-silk/runtime.js",
@@ -62,6 +63,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:iridescence",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -72,7 +74,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-iridescence/bundle.zip",
           "archiveSha256": "4ad93a745741edadda3f88bb6e1fc17d4b09a296d0bbe3a0e90da257f96b7431",
           "thumbnail": "thumbnails/aesthetic--reactbits-iridescence.webp",
-          "thumbnailSha256": "5198e7ad354b7f706a5c95ddf2824753ddd2463a1d843b0b9f6d781bb6a01df4",
+          "thumbnailSha256": "6a7c394a997c7ace9f8c3ee27af4b339e81fff8322c2fea1319fc321603f0348",
           "preview": "batches/aesthetic-x-20261216/reactbits-iridescence/index.html",
           "previewSha256": "166893067f697865761adae8882176a779addb8584701bcc4723f4c9b4180997",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-iridescence/runtime.js",
@@ -80,6 +82,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:threads",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -90,7 +93,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-threads/bundle.zip",
           "archiveSha256": "eafabe5948e3873b1ed3390ab63f53990811be295489ec51428decea8b9c527e",
           "thumbnail": "thumbnails/aesthetic--reactbits-threads.webp",
-          "thumbnailSha256": "cdd150d8a562324d65ef36abf453261b109a87858957754e43d73cd688a91012",
+          "thumbnailSha256": "97cc062ea2839dbaf319e11ceadcc43928cc56265a31391f942c114459136543",
           "preview": "batches/aesthetic-x-20261216/reactbits-threads/index.html",
           "previewSha256": "13338b09639a106334740b59c0fd3c9c43faa87d594e9d77d08c895880af74f0",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-threads/runtime.js",
@@ -98,6 +101,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:liquidchrome",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -108,7 +112,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-liquidchrome/bundle.zip",
           "archiveSha256": "48040c4c62d19008d398839c35a0e0c1c3a70aaf3d814467ba966d3477396fe4",
           "thumbnail": "thumbnails/aesthetic--reactbits-liquidchrome.webp",
-          "thumbnailSha256": "acd0dcd7df7e2b7dbd5c86dd893b9a2d2f093d6c21faef1b72b9bbd5dd6d9315",
+          "thumbnailSha256": "49a0ffd7b96be6bb06b376373f9482a34afd133a1a8ba16f8118e86e077944dd",
           "preview": "batches/aesthetic-x-20261216/reactbits-liquidchrome/index.html",
           "previewSha256": "ceea76bd18a2fb28355d7610af767b7eebd2da58841455ace8cc22baed257a6a",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-liquidchrome/runtime.js",
@@ -116,6 +120,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:balatro",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -126,7 +131,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-balatro/bundle.zip",
           "archiveSha256": "c597cc4e77e2ca09cb370d40d8312ea0cb8379e97d26e2323a239b89b3f05f3b",
           "thumbnail": "thumbnails/aesthetic--reactbits-balatro.webp",
-          "thumbnailSha256": "77ffee7f54fa2bd3bc98b14ab851b807f90ac352128653c523c9b9121eee5cdf",
+          "thumbnailSha256": "69a9366ea1b637a966096ef01114e956ba1c45576a51f4e5ac477ce563358c26",
           "preview": "batches/aesthetic-x-20261216/reactbits-balatro/index.html",
           "previewSha256": "75347e93c52c2f4d19e785c25ccdb8d3cae78fd1c1f064a0580af5a779d56cf2",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-balatro/runtime.js",
@@ -134,6 +139,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:galaxy",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -144,7 +150,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-galaxy/bundle.zip",
           "archiveSha256": "68dfe6e97ee5786279e3f20af14be21b4c23697c89504f5c0710ffdaaf71d4b9",
           "thumbnail": "thumbnails/aesthetic--reactbits-galaxy.webp",
-          "thumbnailSha256": "a00446ae2bd439dfff24dd32966220801dee6439514ee9f0ec8efb05f01e0f3e",
+          "thumbnailSha256": "3a34fae543929838cba7ec0472f038c9fb17132f519834ef49111114e4db0f41",
           "preview": "batches/aesthetic-x-20261216/reactbits-galaxy/index.html",
           "previewSha256": "70e66a666ddd9c47b64b155efa5a0aa7e040e05caaa08b17b3a2e6bcece16a33",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-galaxy/runtime.js",
@@ -152,6 +158,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:lightning",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -162,7 +169,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-lightning/bundle.zip",
           "archiveSha256": "22496b35230cf1561a5e47b02c5da974faa33dba3584744e5173fa2a29b54f0c",
           "thumbnail": "thumbnails/aesthetic--reactbits-lightning.webp",
-          "thumbnailSha256": "663e1fb65b12c0e4ebe217584102eb6758294059c2918f538220647fa53be5b6",
+          "thumbnailSha256": "626ad6a902eecb2d6462509650b0a0d7bc510e47ae0a5944ffd3e425ebd6b49c",
           "preview": "batches/aesthetic-x-20261216/reactbits-lightning/index.html",
           "previewSha256": "d799e1b54721e290702b5f71fb1ba748b26580268626fc36bbc230eb9cb296b5",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-lightning/runtime.js",
@@ -170,6 +177,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:letterglitch",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -180,7 +188,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-letterglitch/bundle.zip",
           "archiveSha256": "e020696359cbc955605307756008b1ae3037c606b217677a206051a931f6980d",
           "thumbnail": "thumbnails/aesthetic--reactbits-letterglitch.webp",
-          "thumbnailSha256": "4ec399a1928c0cb1ee04f0c988778fb56b657ebb4620eac0c996efc86cfef357",
+          "thumbnailSha256": "d6d0a63832118dbd1ba20b74b4eca5885f6a82d792497fc5eea380a724eb64e4",
           "preview": "batches/aesthetic-x-20261216/reactbits-letterglitch/index.html",
           "previewSha256": "1b28dbbe45a679aa42b2f1ebbfcbe34eee5d1697ffd853a1bc309acbe90c776f",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-letterglitch/runtime.js",
@@ -188,6 +196,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:liquidether",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -198,7 +207,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-liquidether/bundle.zip",
           "archiveSha256": "6797385f65fc2ef3a21f51e87a2fc95b7cbb2ceb36a2122c4916b0a8e0bb2779",
           "thumbnail": "thumbnails/aesthetic--reactbits-liquidether.webp",
-          "thumbnailSha256": "f1d5e602da23a1935a12fa4ba8560bd145685ddb1136b6f88e537d0d2f77b921",
+          "thumbnailSha256": "2f0ab226be4ebcf8195dec5c89ec3b5236a993a27ec8d55f1463b6f805c2dcae",
           "preview": "batches/aesthetic-x-20261216/reactbits-liquidether/index.html",
           "previewSha256": "8f523645a097a8937d7b5025cdeffb2ccd81da16d9637831704d87573e7214fa",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-liquidether/runtime.js",
@@ -206,6 +215,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:faultyterminal",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -216,7 +226,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-faultyterminal/bundle.zip",
           "archiveSha256": "0b4afec8b0457e487b8fc7e57db48ea07898b464e0f1e1ee7c664e50f7343054",
           "thumbnail": "thumbnails/aesthetic--reactbits-faultyterminal.webp",
-          "thumbnailSha256": "8067537383b639aff122a444f189f02bb3a1ab3ef7928ac7351b735123e6bd2c",
+          "thumbnailSha256": "f82b72b8626c85dae2a7f022817f0df42bf8e97b32fdaa92880a37eba1f2605a",
           "preview": "batches/aesthetic-x-20261216/reactbits-faultyterminal/index.html",
           "previewSha256": "2e4803baf4a5a17f1efddf63854504e43804741139aeca2effd6d0148c61ba01",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-faultyterminal/runtime.js",
@@ -224,6 +234,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:fuzzytext",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -234,7 +245,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-fuzzytext/bundle.zip",
           "archiveSha256": "6932f5b779aa267690009f8f0e33ff581e4d7b9929085269e7317d06b51eecba",
           "thumbnail": "thumbnails/aesthetic--reactbits-fuzzytext.webp",
-          "thumbnailSha256": "2571fddabd7fabde545b7db00a365e0f72f0de0a4e2092d55f80a0cd87285ff0",
+          "thumbnailSha256": "2343c8a70c7801f02fc8f7ab4bab380e7fc7c050603a4b597b131ca05f61503a",
           "preview": "batches/aesthetic-x-20261216/reactbits-fuzzytext/index.html",
           "previewSha256": "47b9240d869347986d26ee00806fe0c8a96d5f67ff6fd5ec69d3fd2e96c5f9d7",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-fuzzytext/runtime.js",
@@ -242,6 +253,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:glitchtext",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -252,7 +264,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-glitchtext/bundle.zip",
           "archiveSha256": "a958f5b37a36efe96a5c4a83b417bd1c3f6332fd04682c4f48ce2839dd0531b4",
           "thumbnail": "thumbnails/aesthetic--reactbits-glitchtext.webp",
-          "thumbnailSha256": "4f5006b6f682c1261885aab9e3844c2527ab41b29776da91031d53937b4a6a53",
+          "thumbnailSha256": "419f320e2087781272524ac8f8fea3ffad2f23547818f3c3a2c86e471b393963",
           "preview": "batches/aesthetic-x-20261216/reactbits-glitchtext/index.html",
           "previewSha256": "e05e0a149128e13dfd34077a9596e2baa1c1dd2893763c6200efe571a7120f4f",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-glitchtext/runtime.js",
@@ -260,6 +272,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:metaballs",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -270,7 +283,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-metaballs/bundle.zip",
           "archiveSha256": "5ed65286660be8e943ff0d50d6ebf27b2bf4ba07005e9dcc52e068ce305eb7f5",
           "thumbnail": "thumbnails/aesthetic--reactbits-metaballs.webp",
-          "thumbnailSha256": "b89d017f94b96927882d54c3c0ab54b4ba4962efe0fe58cd5fb027a9dff315c6",
+          "thumbnailSha256": "1d780bc809c56bddca94facb9df7b222faf3a913fdf5f9eacd9e8349fbe36028",
           "preview": "batches/aesthetic-x-20261216/reactbits-metaballs/index.html",
           "previewSha256": "253df5aa5613f1fcde66f31f2d5dc4e82392c927ecce875f9a47a87d631997b7",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-metaballs/runtime.js",
@@ -278,6 +291,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:electricborder",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -288,7 +302,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-electricborder/bundle.zip",
           "archiveSha256": "70a76a3d4252fbf43195c715afd153fb7b1031571e9769940cc2bffe214dbd38",
           "thumbnail": "thumbnails/aesthetic--reactbits-electricborder.webp",
-          "thumbnailSha256": "df34db3ea9b9588dcf81741420309460eada0cebdeef8f5ada6da59584e54497",
+          "thumbnailSha256": "7f1e09900b0211827ad0e7774514e7001c1e36adc49f669bcc464c5fb7448d29",
           "preview": "batches/aesthetic-x-20261216/reactbits-electricborder/index.html",
           "previewSha256": "aa6a77949ae88afe1972a973afb64f560b3e1c67f5910ab4196170cd54f1352a",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-electricborder/runtime.js",
@@ -296,6 +310,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:gooeynav",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -314,6 +329,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "reactbits:folder",
         "source": "React Bits",
         "sourceCommit": "59448805081e58b811181878cbf90924fd4bfa74",
@@ -324,7 +340,7 @@
           "archive": "batches/aesthetic-x-20261216/reactbits-folder/bundle.zip",
           "archiveSha256": "7367377cb8e110f624eb5b9e41427f02fe52ac49d81259c966f011859d0e4b0e",
           "thumbnail": "thumbnails/aesthetic--reactbits-folder.webp",
-          "thumbnailSha256": "583b813623ba7c26cb4c3df60853f0feebed558a7acceef77d65bb3b7ec9b194",
+          "thumbnailSha256": "7385c39149ae1ac6b4059f6c43a4d614ed133486e7d52d890ebc5050658938c8",
           "preview": "batches/aesthetic-x-20261216/reactbits-folder/index.html",
           "previewSha256": "733d95d02b0f2bf8a390f67612d021d062d1b68a825d237f49a1d14461b39365",
           "runtimeJs": "batches/aesthetic-x-20261216/reactbits-folder/runtime.js",
@@ -332,6 +348,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "webgl-fluid:simulation",
         "source": "WebGL Fluid Simulation",
         "sourceCommit": "a2d292931f19d9b3b9f564e23e6c32729d2121c3",
@@ -340,16 +357,17 @@
         "threshold": 2,
         "evidence": {
           "archive": "batches/aesthetic-x-20261216/webgl-fluid-simulation/bundle.zip",
-          "archiveSha256": "41c07ebebca71f3afa7661143de5d7c62cd32378a5cf2d7e43cd00243e4770db",
+          "archiveSha256": "10e366a2adf27e3e9da236d4a86b7a8740de111df81c39318881b6135389d965",
           "thumbnail": "thumbnails/aesthetic--webgl-fluid-simulation.webp",
-          "thumbnailSha256": "95b14c57abf99bf1afde92fb905022a17495cc5869dde4acd2b983f5b6bc6578",
+          "thumbnailSha256": "4a70be9c8dfbb82da455c3c5837aa98e9c2a676c06950ea91046a1c0d65b3642",
           "preview": "batches/aesthetic-x-20261216/webgl-fluid-simulation/index.html",
           "previewSha256": "6086e90ca3003d87f1db1b71f0b83c4e31ff11a9dc939459ebed3518c2deb5de",
           "runtimeJs": "batches/aesthetic-x-20261216/webgl-fluid-simulation/runtime.js",
-          "runtimeJsSha256": "151f354b47c8736be75b4d7bdc8a8c2457e8fd2924075257c7c4ff55cbca80db"
+          "runtimeJsSha256": "6fef8f0a381b79c797a4e9e90d18d49fa389a9760c0ccdd9d9509b188678c281"
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "canvas-confetti:bursts",
         "source": "canvas-confetti",
         "sourceCommit": "20eebad51dde793070c373d594099a7ed8d96e22",
@@ -358,16 +376,17 @@
         "threshold": 2,
         "evidence": {
           "archive": "batches/aesthetic-x-20261216/canvas-confetti-bursts/bundle.zip",
-          "archiveSha256": "7f0c13a3e50d9b9ff64a787cf09be03daf2dfe12e7f59d5bc2ee8c0d58917a5d",
+          "archiveSha256": "fe03099f5423d391766c30a5efc9a93f7ce32cde0cc27b94aa1d84b7ee8e8d29",
           "thumbnail": "thumbnails/aesthetic--canvas-confetti-bursts.webp",
-          "thumbnailSha256": "d4843ce3d5feac7f6094d6f1670ac679ea05ea279d296376c90e8f122f6c3765",
+          "thumbnailSha256": "9cdbf28602a240d91f1c3f88328ea690d8d80e0a7fae28524cc851632f35ec71",
           "preview": "batches/aesthetic-x-20261216/canvas-confetti-bursts/index.html",
           "previewSha256": "9bf7f0353b3b7a0e5fe0c1a0e3df9d80cd7919a829bcbcbeedeabd731be3f05d",
           "runtimeJs": "batches/aesthetic-x-20261216/canvas-confetti-bursts/runtime.js",
-          "runtimeJsSha256": "bdd39abd2c60d50f34b867caa5d99bb45a5f1b967153cf4382b5a442cdc00e50"
+          "runtimeJsSha256": "8173a8c594b2c921ff48a5a3879baeceb8a25a508e02c3bede1ddda7fe20396d"
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "rough-notation:annotations",
         "source": "Rough Notation",
         "sourceCommit": "668ba82ac89c903d6f59c9351b9b85855da9882c",
@@ -378,7 +397,7 @@
           "archive": "batches/aesthetic-x-20261216/rough-notation-annotations/bundle.zip",
           "archiveSha256": "145e67a85a12230c5c4bb0dd05dcb6a9fd287cf06588b5b9a59a6809cd478c9d",
           "thumbnail": "thumbnails/aesthetic--rough-notation-annotations.webp",
-          "thumbnailSha256": "5982becd3d8b2e17cc99732f59f46e36f273a26c73dfd63266295a4db0ce6073",
+          "thumbnailSha256": "c07b12352b6628e19fe4c1f9fab2be39ace1eb0964a2f0055bd02d13c55ffae4",
           "preview": "batches/aesthetic-x-20261216/rough-notation-annotations/index.html",
           "previewSha256": "c7658b7954b2b39a437784e9d1c0124f545656ccb61aeb72a638b911e36f1a83",
           "runtimeJs": "batches/aesthetic-x-20261216/rough-notation-annotations/runtime.js",
@@ -386,6 +405,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "roughjs:sketch-shapes",
         "source": "Rough.js",
         "sourceCommit": "56a2762171b1294d643501e8d14f120db6b27bd7",
@@ -396,7 +416,7 @@
           "archive": "batches/aesthetic-x-20261216/roughjs-sketch-shapes/bundle.zip",
           "archiveSha256": "ba4c44b7878b395ac3019d62ff226e26175ad722e06058e49055ea5b6557b148",
           "thumbnail": "thumbnails/aesthetic--roughjs-sketch-shapes.webp",
-          "thumbnailSha256": "3161ce87d8ef8e69610b3dfb3209dc27ed1c1ffea6ee71bb6c39d4e0b0860bc7",
+          "thumbnailSha256": "02555478ecc3d4f9fadb86692de97906fa30cb31bc758abd333c9e11ead17287",
           "preview": "batches/aesthetic-x-20261216/roughjs-sketch-shapes/index.html",
           "previewSha256": "10066ca267a4c665ebf69342f5848ae3b55963f059f178171e9cb5127d14f639",
           "runtimeJs": "batches/aesthetic-x-20261216/roughjs-sketch-shapes/runtime.js",
@@ -404,6 +424,7 @@
         }
       },
       {
+        "batch": "aesthetic-x-20261216",
         "id": "number-flow:odometer",
         "source": "NumberFlow",
         "sourceCommit": "c5906cf35c86583e756a6b91e043291c10b416e0",
@@ -414,12 +435,157 @@
           "archive": "batches/aesthetic-x-20261216/number-flow-odometer/bundle.zip",
           "archiveSha256": "76daa3e3681e814f277ad5821119115e9e0331f601e44db293876747e493e690",
           "thumbnail": "thumbnails/aesthetic--number-flow-odometer.webp",
-          "thumbnailSha256": "5122c84f2b6ed033feb3e0043ae4c412f228a7e935dc366bd9977ef56a435444",
+          "thumbnailSha256": "7a19a3f0e0cbc5668003c9ade79b3f3da956b74f712fdd20d1ef5ce8288fbf43",
           "preview": "batches/aesthetic-x-20261216/number-flow-odometer/index.html",
           "previewSha256": "c1c154a2a861c1143203d918ce124cdb0d19672556bdc1501248dcf909913030",
           "runtimeJs": "batches/aesthetic-x-20261216/number-flow-odometer/runtime.js",
           "runtimeJsSha256": "5a27c96c7c6aa1a3738232ab83e790661773ceb0b8644f2bde63f6cdd582de2b"
         }
+      },
+      {
+        "batch": "aesthetic-x-20261216b",
+        "id": "animejs:layered-css-transforms",
+        "source": "Anime.js",
+        "sourceCommit": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+        "licenseStatus": "明确开源",
+        "score": 5,
+        "threshold": 2,
+        "evidence": {
+          "archive": "batches/aesthetic-x-20261216b/animejs-layered-css-transforms/bundle.zip",
+          "archiveSha256": "a97b377787b5fa1fee151b24d23c11d81f4284a089e8b48cd213a107db79b419",
+          "thumbnail": "thumbnails/aesthetic--animejs-layered-css-transforms.webp",
+          "thumbnailSha256": "d6363dcfd4f10693e3a2df718dfc26a80019c72bb4c5509a942ffd393b833bc8",
+          "preview": "batches/aesthetic-x-20261216b/animejs-layered-css-transforms/index.html",
+          "previewSha256": "8969008991499b991fc5d4db39ea3e6ec76f95f1286f58bab49e17b53bf26fde",
+          "runtimeJs": "batches/aesthetic-x-20261216b/animejs-layered-css-transforms/runtime.js",
+          "runtimeJsSha256": "f2979a93a325fecf9605263bd141398a311c8e23388ed7dcff74f92f7e632866"
+        }
+      },
+      {
+        "batch": "aesthetic-x-20261216b",
+        "id": "animejs:draggable-playground",
+        "source": "Anime.js",
+        "sourceCommit": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+        "licenseStatus": "明确开源",
+        "score": 9,
+        "threshold": 2,
+        "evidence": {
+          "archive": "batches/aesthetic-x-20261216b/animejs-draggable-playground/bundle.zip",
+          "archiveSha256": "4cab3f94690e94f673512f2f9b75a8c679f85294d03716b84ed2253660a682bc",
+          "thumbnail": "thumbnails/aesthetic--animejs-draggable-playground.webp",
+          "thumbnailSha256": "558fa77af397226aae23636e370943acc908666f633c4c5525ffd32aafe5899b",
+          "preview": "batches/aesthetic-x-20261216b/animejs-draggable-playground/index.html",
+          "previewSha256": "677200d3b4b11377b89cf7f0e47f19128b1aba2cf1b30505e9aa46cafa10482f",
+          "runtimeJs": "batches/aesthetic-x-20261216b/animejs-draggable-playground/runtime.js",
+          "runtimeJsSha256": "f2979a93a325fecf9605263bd141398a311c8e23388ed7dcff74f92f7e632866"
+        }
+      },
+      {
+        "batch": "aesthetic-x-20261216b",
+        "id": "threeui:liquid-form",
+        "source": "ThreeUI",
+        "sourceCommit": "68802d5428071ada5c20db8094b1649e6bb770ed",
+        "licenseStatus": "明确开源",
+        "score": 8,
+        "threshold": 2,
+        "evidence": {
+          "archive": "batches/aesthetic-x-20261216b/threeui-liquid-form/bundle.zip",
+          "archiveSha256": "b80de5b9bf375cc4db3757b9f9d1a5ae39748cba1dcd67691de79e45a5174463",
+          "thumbnail": "thumbnails/aesthetic--threeui-liquid-form.webp",
+          "thumbnailSha256": "15214a70a0a8686ebb8c32c1915d44b4a8297cdaab9cde69bce564171b8c2b40",
+          "preview": "batches/aesthetic-x-20261216b/threeui-liquid-form/index.html",
+          "previewSha256": "ddb6a2bcf3d4557b400f888b37bd6c5a9a81e5436deaef2503b1cf0091dfba86",
+          "runtimeJs": "batches/aesthetic-x-20261216b/threeui-liquid-form/runtime.js",
+          "runtimeJsSha256": "c229f7cf34b1d7f51cd215df561b8c2e77e7eac2e76e90fcbe4cdd947f79507b"
+        }
+      },
+      {
+        "batch": "aesthetic-x-20261216b",
+        "id": "threeui:ribbon-field",
+        "source": "ThreeUI",
+        "sourceCommit": "68802d5428071ada5c20db8094b1649e6bb770ed",
+        "licenseStatus": "明确开源",
+        "score": 9,
+        "threshold": 2,
+        "evidence": {
+          "archive": "batches/aesthetic-x-20261216b/threeui-ribbon-field/bundle.zip",
+          "archiveSha256": "bbf79fc1df3a6255301776d67c6688b64c79c0877f50403dce28f49ecb361178",
+          "thumbnail": "thumbnails/aesthetic--threeui-ribbon-field.webp",
+          "thumbnailSha256": "dc022274823a8aaf6ae1c251c302b0dbc7f3f6043a2edf0f70ebebef9b226b55",
+          "preview": "batches/aesthetic-x-20261216b/threeui-ribbon-field/index.html",
+          "previewSha256": "6f3c0a7a1a1998c7c098258c7ef6923fe7887736923433aa42e1a7d59c766803",
+          "runtimeJs": "batches/aesthetic-x-20261216b/threeui-ribbon-field/runtime.js",
+          "runtimeJsSha256": "d63a43c28322a0a988746a53fc604b97ca32b9b826347613b784ca87a93eb598"
+        }
+      },
+      {
+        "batch": "aesthetic-x-20261216b",
+        "id": "threejs:webgl-geometry-terrain",
+        "source": "three.js",
+        "sourceCommit": "50bd8dd939307cca1bbb5ed454f10909356ab016",
+        "licenseStatus": "明确开源",
+        "score": 10,
+        "threshold": 2,
+        "evidence": {
+          "archive": "batches/aesthetic-x-20261216b/threejs-webgl-geometry-terrain/bundle.zip",
+          "archiveSha256": "119ced68e00070c35551102b7d91282ef5ca2fd62b6de74acc1f6c6662ee9cc1",
+          "thumbnail": "thumbnails/aesthetic--threejs-webgl-geometry-terrain.webp",
+          "thumbnailSha256": "04c7602ca5c6916e95007b3ca251b4d2862e3dd8b11aaf044b125b98e1040cc1",
+          "preview": "batches/aesthetic-x-20261216b/threejs-webgl-geometry-terrain/index.html",
+          "previewSha256": "893e0716e3bb4fc3063aec67d9504f6ea12cb9a3ac6c9ec9b1b1c614fa7afafa",
+          "runtimeJs": "batches/aesthetic-x-20261216b/threejs-webgl-geometry-terrain/runtime.js",
+          "runtimeJsSha256": "a94aab12f5a284af4794fad243e7040922d5cd11a937eba5f86b44187e195ffd"
+        }
+      },
+      {
+        "batch": "aesthetic-x-20261216b",
+        "id": "threejs:webgl-effects-ascii",
+        "source": "three.js",
+        "sourceCommit": "50bd8dd939307cca1bbb5ed454f10909356ab016",
+        "licenseStatus": "明确开源",
+        "score": 11,
+        "threshold": 2,
+        "evidence": {
+          "archive": "batches/aesthetic-x-20261216b/threejs-webgl-effects-ascii/bundle.zip",
+          "archiveSha256": "92e0198a4ca330f671fe4252296902dd9dc43440e68775f6501502e3d2741444",
+          "thumbnail": "thumbnails/aesthetic--threejs-webgl-effects-ascii.webp",
+          "thumbnailSha256": "12757b5b639133110d301c494e981cef3d02e663cc4fb05ab6a6a122dd24ace2",
+          "preview": "batches/aesthetic-x-20261216b/threejs-webgl-effects-ascii/index.html",
+          "previewSha256": "774b98afd531d07bb30c2cb6be65e25a77278ebfe13ae269d58141f6c3dc924e",
+          "runtimeJs": "batches/aesthetic-x-20261216b/threejs-webgl-effects-ascii/runtime.js",
+          "runtimeJsSha256": "5d05696e58322a2b567a7cc528d11add4f9a4c3952efc719bdd0cfa9a1387802"
+        }
+      },
+      {
+        "batch": "aesthetic-x-20261216b",
+        "id": "spectral:pigment-mixer",
+        "source": "Spectral.js",
+        "sourceCommit": "bb2b05c9d1e65ae824d47e3b1cc17ea32c8ee68f",
+        "licenseStatus": "明确开源",
+        "score": 8,
+        "threshold": 2,
+        "evidence": {
+          "archive": "batches/aesthetic-x-20261216b/spectral-pigment-mixer/bundle.zip",
+          "archiveSha256": "45b4dc33d8a449537d2154352f5e4c51a2e3f8079385d6d56a4f9f5097cbb172",
+          "thumbnail": "thumbnails/aesthetic--spectral-pigment-mixer.webp",
+          "thumbnailSha256": "a5c9cc688b75fa47aac27cfa287695f19d764b52bd2a27c07c8b0ca0b3b0aeb8",
+          "preview": "batches/aesthetic-x-20261216b/spectral-pigment-mixer/index.html",
+          "previewSha256": "815e66ce0f2ad43363bb4032865faadff9494a01c544e647df200b99a323cfc9",
+          "runtimeJs": "batches/aesthetic-x-20261216b/spectral-pigment-mixer/runtime.js",
+          "runtimeJsSha256": "eb829d28f1c6552dfd322e4dbf56b263178489b755779f05246d829f6482019d"
+        }
+      }
+    ],
+    "batches": [
+      {
+        "batch": "aesthetic-x-20261216",
+        "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+        "accepted": 21
+      },
+      {
+        "batch": "aesthetic-x-20261216b",
+        "report": "reports/aesthetic-20261216b/ACCEPTANCE.md",
+        "accepted": 7
       }
     ]
   }
