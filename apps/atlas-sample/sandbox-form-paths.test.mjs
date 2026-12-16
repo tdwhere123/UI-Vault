@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execSync} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {test} from 'node:test';
 
 const BASE = '56d4a215487cf1ea3a07d1a50ae612d33e93cc3b';
@@ -13,52 +13,6 @@ function neu(path) {
   return readFileSync(path, 'utf8');
 }
 
-test('formity Next uses a button click path instead of native submit', () => {
-  const prev = old('apps/atlas-sample/batches/formity-01/interview/runtime.js');
-  const next = neu('apps/atlas-sample/batches/formity-01/interview/runtime.js');
-  assert.match(prev, /function xa\(\{className:e,\.\.\.t\}\)\{return\(0,Gb\.jsx\)\("button",\{"data-cy":"button",className:/);
-  assert.doesNotMatch(prev, /function xa\(\{className:e,\.\.\.t\}\)\{return\(0,Gb\.jsx\)\("button",\{"data-cy":"button",type:"button"/);
-  assert.match(next, /function xa\(\{className:e,\.\.\.t\}\)\{return\(0,Gb\.jsx\)\("button",\{"data-cy":"button",type:"button"/);
-  assert.match(prev, /onSubmit:r\.handleSubmit\(o\)/);
-  assert.match(next, /onClick:s=>\{let i=s\.target\.closest\('button\[data-cy="button"\]'\)/);
-});
-
-test('resume upload is a type=button click, not native submit', () => {
-  const prev = old('apps/atlas-sample/batches/resume-local-01/resume/runtime.js');
-  const next = neu('apps/atlas-sample/batches/resume-local-01/resume/runtime.js');
-  assert.match(prev, /type:"submit",disabled:l\|\|!i/);
-  assert.doesNotMatch(prev, /type:"button",disabled:l\|\|!i,onClick:/);
-  assert.match(next, /type:"button",disabled:l\|\|!i,onClick:/);
-});
-
-test('pdfjs search no longer depends only on form submit', () => {
-  const prevHtml = old('apps/atlas-sample/batches/pdfjs-01/text-reader.html');
-  const nextHtml = neu('apps/atlas-sample/batches/pdfjs-01/text-reader.html');
-  const prevJs = old('apps/atlas-sample/batches/pdfjs-01/runtime.js');
-  const nextJs = neu('apps/atlas-sample/batches/pdfjs-01/runtime.js');
-  assert.match(prevHtml, /<button>Search<\/button>/);
-  assert.doesNotMatch(prevHtml, /id="search-go"/);
-  assert.match(nextHtml, /<button type="button" id="search-go">Search<\/button>/);
-  assert.doesNotMatch(prevJs, /ns\("#search-go"\)\.onclick/);
-  assert.match(nextJs, /ns\("#search-go"\)\.onclick=\(\)=>i5\(\)/);
-  assert.match(nextJs, /ns\("#query"\)\.addEventListener\("keydown"/);
-});
-
-test('ai-elements prompt submit does not call requestSubmit', () => {
-  const prev = old('apps/atlas-sample/batches/ai-elements-05/runtime.js');
-  const next = neu('apps/atlas-sample/batches/ai-elements-05/runtime.js');
-  const prevTsx = old('apps/atlas-sample/batches/ai-elements-05/prompt-input.tsx');
-  const nextTsx = neu('apps/atlas-sample/batches/ai-elements-05/prompt-input.tsx');
-  assert.match(prev, /t\?\.requestSubmit\(\)/);
-  assert.doesNotMatch(next, /t\?\.requestSubmit\(\)/);
-  assert.match(next, /__promptInputSubmit/);
-  assert.match(prev, /type:c&&i\?`button`:`submit`/);
-  assert.match(next, /type:`button`/);
-  assert.match(prevTsx, /form\?\.requestSubmit\(\);/);
-  assert.doesNotMatch(nextTsx, /form\?\.requestSubmit\(\);/);
-  assert.match(nextTsx, /__promptInputSubmit/);
-});
-
 test('peel control is a real button with click, not only onTap/onKeyDown', () => {
   const prev = old('apps/atlas-sample/batches/aicanvas-direct-02/peel-corner-reveal/runtime.js');
   const next = neu('apps/atlas-sample/batches/aicanvas-direct-02/peel-corner-reveal/runtime.js');
@@ -67,29 +21,6 @@ test('peel control is a real button with click, not only onTap/onKeyDown', () =>
   assert.match(next, /ne\.button,\{type:"button"/);
   assert.match(next, /onClick:Be/);
   assert.doesNotMatch(next, /onTap:Be,onKeyDown:un/);
-});
-
-test('vis-timeline container has a definite size and delayed redraw', () => {
-  const prevCss = old('apps/atlas-sample/batches/vis-timeline-01/runtime.css');
-  const nextCss = neu('apps/atlas-sample/batches/vis-timeline-01/runtime.css');
-  const prevJs = old('apps/atlas-sample/batches/vis-timeline-01/runtime.js');
-  const nextJs = neu('apps/atlas-sample/batches/vis-timeline-01/runtime.js');
-  assert.doesNotMatch(prevCss, /#timeline\{[^}]*min-height:350px/);
-  assert.match(nextCss, /#timeline\{[^}]*min-height:350px/);
-  assert.match(nextCss, /html,body,#root\{width:100%/);
-  assert.doesNotMatch(prevJs, /function redrawWhenSized/);
-  assert.match(nextJs, /function redrawWhenSized/);
-});
-
-test('astryx library thumbs are local data fixtures, not template-assets paths', () => {
-  const prev = old('apps/atlas-sample/batches/astryx-next-01/library/runtime.js');
-  const next = neu('apps/atlas-sample/batches/astryx-next-01/library/runtime.js');
-  const nextTsx = neu('apps/atlas-sample/batches/astryx-next-01/library/page.tsx');
-  assert.match(prev, /imageUrl:`\/template-assets\//);
-  assert.doesNotMatch(next, /\/template-assets\//);
-  assert.doesNotMatch(nextTsx, /\/template-assets\//);
-  assert.equal((next.match(/data:image\/svg\+xml,/g) || []).length, 30);
-  assert.doesNotMatch(next, /https:\/\/[^"'` ]*template-assets/);
 });
 
 test('uilayout display title matches the official FAQ catalog demo', () => {
@@ -119,4 +50,48 @@ test('fancy elastic-line stroke is visible without pathLength 0 intro', () => {
   assert.match(prev, /initial:\{pathLength:0\},style:\{pathLength:j\}/);
   assert.doesNotMatch(next, /initial:\{pathLength:0\},style:\{pathLength:j\}/);
   assert.match(next, /stroke:"#171717",strokeWidth:Math\.max\(o,2\)/);
+});
+
+const KNOWN_NATIVE_SUBMIT_GAPS = [
+  'systemcss:monochrome-control-language',
+  'uiverse:cards-0xnihilism-average-mole-62',
+  'uiverse:cards-0xnihilism-nasty-husky-13',
+];
+
+// Generic guard retargeted after the 2026-12-16 curation deleted the formity/resume/pdfjs/ai-elements samples:
+// the preview iframe is sandboxed with allow-scripts only (no allow-forms), so every kept preview that ships a
+// submit control must handle the submit in script instead of relying on native form submission.
+test('kept previews with a submit control handle submit in script under the allow-scripts-only sandbox', async () => {
+  const atlas = new URL('./', import.meta.url);
+  const at = (rel) => new URL(rel, atlas);
+  const index = readFileSync(at('index.html'), 'utf8');
+  assert.match(index, /<iframe id="demo" title="组件交互预览" sandbox="allow-scripts"><\/iframe>/);
+  assert.doesNotMatch(index, /allow-forms/);
+  const {adaptCandidate} = await import('./candidate-adapter.mjs');
+  const {adaptPick} = await import('./x-picks.mjs');
+  const {runtimeFor} = await import('./preview-runtime.mjs');
+  const items = JSON.parse(readFileSync(at('items.json'), 'utf8'));
+  const candidates = JSON.parse(readFileSync(at('candidate-catalog.json'), 'utf8')).filter((x) => x.preview).map(adaptCandidate);
+  const picks = JSON.parse(readFileSync(at('x-picks.json'), 'utf8')).entries.filter((x) => x.preview).map(adaptPick);
+  const checked = [];
+  const offenders = [];
+  for (const item of [...items, ...candidates, ...picks]) {
+    if (!item.preview || !existsSync(at(item.preview))) continue;
+    const html = readFileSync(at(item.preview), 'utf8');
+    for (const action of html.matchAll(/<form\b[^>]*\baction=["']([^"']*)["']/gi)) {
+      assert.doesNotMatch(action[1], /^(?:https?:)?\/\//i, item.id + ' form posts off-site');
+    }
+    if (!/<form\b/i.test(html) || !/type=["']submit["']|<button(?![^>]*\btype=)[^>]*>/i.test(html)) continue;
+    const runtime = runtimeFor(item);
+    const dir = item.preview.slice(0, item.preview.lastIndexOf('/') + 1);
+    const scripts = [runtime?.js, ...(runtime?.scripts || []).map((n) => dir + n), dir + 'runtime.js'].filter((p) => p && p.endsWith('.js') && existsSync(at(p)));
+    const code = [html, ...scripts.map((p) => readFileSync(at(p), 'utf8'))].join('\n');
+    const handled = /addEventListener\(\s*[\w$.]*\s*,?\s*["']submit["']|on\(\s*[\w$.]+\s*,\s*["']submit["']|\bonsubmit\s*=/.test(code);
+    if (!handled) offenders.push(item.id);
+    checked.push(item.id);
+  }
+  assert.ok(checked.length >= 3, 'the guard must still cover real kept previews: ' + checked.join(', '));
+  // Known pre-existing gaps found when this guard was generalised (submit is inert in the sandbox; listed in
+  // docs/CURATION.md). The list is exact so no new preview can join it silently.
+  assert.deepEqual(offenders.sort(), KNOWN_NATIVE_SUBMIT_GAPS);
 });

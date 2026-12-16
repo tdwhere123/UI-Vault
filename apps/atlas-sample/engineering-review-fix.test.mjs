@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {deletedIds, isKept, deletedUnder} from './test-fixtures/curation/deleted.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -171,53 +172,6 @@ function cssDeclarationFixture() {
   return {ImageElement, CSSStyleDeclaration, context, remote};
 }
 
-test('production bootstrap: prior CSS, named-property, and remote mapping fail; current tip and Tabler currentValue pass', async () => {
-  const prior = await import(pathToFileURL(join(fixtures, 'preview-adapters/prior-preview-adapters.mjs')).href);
-  const oldBoot = prior.PREVIEW_ADAPTER_BOOTSTRAP;
-  const {ImageElement, context: oldContext, remote} = cssDeclarationFixture();
-  vm.runInContext(oldBoot, oldContext);
-  const oldImage = new ImageElement();
-  oldImage.src = 'assets/placeholder.jpg?w=200&h=200';
-  assert.equal(oldImage.src, 'blob:review42/placeholder', 'existing img.src+query bridge on the old tip must stay valid');
-  oldImage.style.backgroundImage = 'url("assets/placeholder.jpg")';
-  assert.equal(oldImage.style.backgroundImage, 'url("assets/placeholder.jpg")', 'old production IIFE does not remap CSS backgroundImage');
-  oldContext.localStorage.setItem('tabler-theme', 'dark');
-  assert.notEqual(oldContext.localStorage['tabler-theme'], 'dark', 'old memory Storage lacks named-property reads');
-  assert.equal(resolveAtlasAsset(remote, {'placeholder.jpg': 'blob:review42/placeholder'}), remote, 'resolver without aliases does not invent a mapping');
-
-  const fresh = cssDeclarationFixture();
-  vm.runInContext(PREVIEW_ADAPTER_BOOTSTRAP, fresh.context);
-  const image = new fresh.ImageElement();
-  image.src = 'assets/placeholder.jpg?w=200&h=200';
-  assert.equal(image.src, 'blob:review42/placeholder');
-  image.setAttribute('src', 'assets/second.jpg?size=2');
-  assert.equal(image.getAttribute('src'), 'blob:review42/second');
-  image.style.backgroundImage = 'url("assets/placeholder.jpg")';
-  assert.equal(image.style.backgroundImage, 'url("blob:review42/placeholder")');
-  image.style.setProperty('background-image', 'url("assets/second.jpg")');
-  assert.equal(image.style.backgroundImage, 'url("blob:review42/second")');
-  image.style.backgroundImage = `url("${fresh.remote}")`;
-  assert.equal(image.style.backgroundImage, 'url("blob:review42/placeholder")');
-  fresh.context.localStorage.setItem('tabler-theme', 'dark');
-  assert.equal(fresh.context.localStorage.getItem('tabler-theme'), 'dark');
-  assert.equal(fresh.context.localStorage['tabler-theme'], 'dark');
-
-  const page = readFileSync(join(root, 'batches/tabler-20261111/page-email-inbox.js'), 'utf8');
-  const match = page.match(/var currentValue = function \(key\) \{([\s\S]*?)\n          \};/);
-  assert.ok(match, 'real Tabler currentValue extraction');
-  vm.runInContext('var themeDefaults={theme:"auto"};var currentValue=function(key){' + match[1] + '};', fresh.context);
-  assert.equal(vm.runInContext('currentValue("theme")', fresh.context), 'dark');
-  assert.throws(
-    () => fresh.context.history.pushState({}, '', 'about:srcdoc?theme=dark'),
-    (err) => err && err.name === 'SecurityError',
-    'production bootstrap must not swallow History SecurityError for arbitrary consumers'
-  );
-  image.style.background = 'url("assets/placeholder.jpg")';
-  assert.equal(image.style.background, 'url("assets/placeholder.jpg")', 'style.background shorthand is uncovered and must not be silently remapped');
-  image.style.setProperty('background', 'url("assets/second.jpg")');
-  assert.equal(image.style.background, 'url("assets/second.jpg")', "setProperty('background') shorthand is uncovered");
-});
-
 test('compose keeps CSP, and the CSS url helper remaps placeholder and declared remotes', () => {
   const assets = {'placeholder.jpg': 'blob:atlas/placeholder', 'https://images.unsplash.com/photo-1675285410608-ddd6bb430b19': 'blob:atlas/placeholder'};
   assert.equal(resolveCssImageValue('url("assets/placeholder.jpg?w=200")', assets), 'url("blob:atlas/placeholder")');
@@ -231,31 +185,28 @@ test('compose keeps CSP, and the CSS url helper remaps placeholder and declared 
   assert.equal(policy, "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'");
 });
 
-test('generated Tabler adapter products match the single bootstrap source; old helpers are not a second authority', () => {
-  const product = generatedAdapterFile();
-  const adapter = readFileSync(join(root, 'batches/tabler-20261111/opaque-storage-adapter.js'), 'utf8');
-  assert.equal(adapter, product);
-  const runtime = readFileSync(join(root, 'batches/tabler-20261111/runtime.js'), 'utf8');
-  assert.ok(runtime.startsWith(product), 'runtime.js prefix must be generated from the same source');
-  assert.equal((runtime.match(/function createMemoryStorage/g) || []).length, 1, 'runtime must not keep a competing handwritten copy');
-});
-
 test('export and count consumers read ledger marks; Oxbow duplicate no longer claims a different password interaction', async () => {
   const acc = await loadCollectionAccounting({
     atlasDir: root,
     readFile: (name) => readFile(join(root, name), 'utf8'),
   });
   assert.equal(acc.newCatalogConnects, 554);
-  assert.equal(acc.oldSourceReconnects, 22);
-  assert.equal(acc.duplicateOriginalExclusions, 1);
-  assert.equal(acc.novelSourceIdentityUpperBound, 531);
-  assert.notEqual(acc.catalogRecordCount, 531);
+  assert.equal(acc.oldSourceReconnects, 21);
+  assert.equal(acc.duplicateOriginalExclusions, 0);
+  assert.equal(acc.novelSourceIdentityUpperBound, 533);
+  assert.notEqual(acc.catalogRecordCount, 533);
   assert.equal(acc.verifiedNewIndependentUIs, acc.verifiedNewIndependentRecords.length);
   assert.equal(acc.covers, 0);
   assert.equal(acc.browserVisualQA, 0);
   const catalog = JSON.parse(readFileSync(join(root, 'candidate-catalog.json'), 'utf8'));
   const password = catalog.find((x) => x.id === 'oxbow:signin-password');
   const magic = catalog.find((x) => x.id === 'oxbow:signin-magic-link');
+  if (!password && !magic) {
+    // Both Oxbow sign-in blocks were removed by the 2026-12-16 curation; no duplicate mark may survive them.
+    assert.ok(deletedIds.has('oxbow:signin-password') && deletedIds.has('oxbow:signin-magic-link'));
+    assert.equal(catalog.filter((x) => x.collectionAccounting?.thisRoundRole === 'duplicate-excluded').length, acc.duplicateOriginalExclusions);
+    return;
+  }
   assert.equal(password.collectionAccounting.thisRoundRole, 'duplicate-excluded');
   assert.equal(magic.collectionAccounting.countsAsIndependentOriginal, true);
   assert.doesNotMatch(password.title, /密码登录/);
@@ -320,60 +271,6 @@ function themeUrlContext({origin, href, pushImpl}) {
   return context;
 }
 
-test('theme URL writes degrade only at Tabler call sites; unexpected SecurityError still throws; official originals stay raw', () => {
-  const preview = readFileSync(join(root, 'batches/tabler-20261111/tabs.html'), 'utf8');
-  const inbox = readFileSync(join(root, 'batches/tabler-20261111/page-email-inbox.js'), 'utf8');
-  const original = readFileSync(join(root, 'batches/tabler-20261111/originals/tabs.html'), 'utf8');
-  const helper = extractWriteThemeUrl(preview);
-  assert.equal(extractWriteThemeUrl(inbox), helper, 'page companion and HTML preview share the same call-site helper');
-  assert.match(helper, /window\.history\.pushState\(\{\}, "", url\)/);
-  assert.doesNotMatch(helper, /try \{\s*writeThemeUrl\(url\);/);
-  assert.doesNotMatch(PREVIEW_ADAPTER_BOOTSTRAP, /installHistoryFallback/);
-  assert.doesNotMatch(PREVIEW_ADAPTER_BOOTSTRAP, /__atlasOpaqueHistory/);
-  assert.doesNotMatch(original, /function writeThemeUrl/);
-  assert.match(original, /window\.history\.pushState\(\{\}, "", url\);/);
-  const zipOrig = readZipText(join(root, 'batches/tabler-20261111/bundles/tabs.zip'), 'original.html');
-  const zipPrev = readZipText(join(root, 'batches/tabler-20261111/bundles/tabs.zip'), 'preview.html');
-  assert.doesNotMatch(zipOrig, /function writeThemeUrl/);
-  assert.match(zipPrev, /function writeThemeUrl/);
-  const inboxZipPage = readZipText(join(root, 'batches/tabler-20261111/bundles/email-inbox.zip'), 'page-email-inbox.js');
-  assert.match(inboxZipPage, /function writeThemeUrl/);
-
-  const opaquePushes = [];
-  const opaque = themeUrlContext({
-    origin: 'null',
-    href: 'about:srcdoc',
-    pushImpl() { throw securityError('opaque about:srcdoc'); },
-  });
-  opaque.history.pushState = function (state, title, url) {
-    opaquePushes.push(url);
-    throw securityError('opaque about:srcdoc');
-  };
-  vm.runInContext(helper + 'writeThemeUrl("?theme=dark");', opaque);
-  assert.equal(opaquePushes.length, 1, 'opaque path still attempts the official URL write');
-  assert.equal(opaque.location.href, 'about:srcdoc', 'opaque / about:srcdoc cannot persist the theme URL');
-
-  const sameOriginCalls = [];
-  const sameOrigin = themeUrlContext({
-    origin: 'https://example.com',
-    href: 'https://example.com/tabs.html',
-    pushImpl(state, title, url) { sameOriginCalls.push(url); },
-  });
-  vm.runInContext(helper + 'writeThemeUrl("?theme=dark");', sameOrigin);
-  assert.deepEqual(sameOriginCalls, ['?theme=dark'], 'same-origin theme URL writes still reach history.pushState');
-
-  const unexpected = themeUrlContext({
-    origin: 'https://example.com',
-    href: 'https://example.com/tabs.html',
-    pushImpl() { throw securityError('unexpected same-origin failure'); },
-  });
-  assert.throws(
-    () => vm.runInContext(helper + 'writeThemeUrl("?theme=dark");', unexpected),
-    (err) => err && err.name === 'SecurityError' && /unexpected same-origin failure/.test(err.message),
-    'unexpected SecurityError on a same-origin path must still throw'
-  );
-});
-
 test('media coverage only declares proven sinks; style.background stays uncovered without a broader monkey-patch', () => {
   assert.deepEqual(MEDIA_SINK_COVERAGE.supported, [
     'HTMLImageElement.prototype.src',
@@ -399,7 +296,7 @@ test('media coverage only declares proven sinks; style.background stays uncovere
 test('the latest Mantine preview batch adds 52 new official originals with source and package members', () => {
   const catalog = JSON.parse(readFileSync(join(root, 'candidate-catalog.json'), 'utf8'));
   const items = catalog.filter((x) => x.batch === 'collection-20261111-j');
-  assert.equal(items.length, 52);
+  assert.equal(items.length + deletedUnder('batches/mantine-20261111-j'), 52);
   const existing = new Set(['mantine-ui:authentication-flow', 'mantine-ui:contact-information-form', 'mantine-ui:responsive-mega-navigation']);
   for (const item of items) {
     assert.equal(item.source, 'Mantine UI');
@@ -444,48 +341,10 @@ test('hero-title official source imports @mantinex/dev-icons; a package.json tha
   assert.ok(direct.includes('@mantinex/dev-icons'));
 });
 
-test('dropzone compile graph keeps react-dropzone, attr-accept, and file-selector notices byte-for-byte at the real versions', () => {
-  const zip = join(root, 'batches/mantine-20261111-j/bundles/dropzone-button.zip');
-  const official = readZipText(zip, 'originals/DropzoneButton.tsx');
-  assert.match(official, /from '@mantine\/dropzone'/);
-  const lock = JSON.parse(readZipText(zip, 'dependency-lock.json'));
-  const graph = Object.fromEntries(lock.compileGraph.map((g) => [`${g.name}@${g.version}`, g]));
-  const third = readZipText(zip, 'THIRD-PARTY-LICENSES.md');
-  const batchThird = readFileSync(join(root, 'batches/mantine-20261111-j/THIRD-PARTY-LICENSES.md'), 'utf8');
-  const expected = {
-    'react-dropzone@20.1.2': {
-      sha: '7b93b62069ec28d00cc7cf3696b5d243ad9887517f8e709dce4811747f0e2dc2',
-      copyright: 'Copyright (c) 2018 Param Aggarwal',
-    },
-    'attr-accept@4.0.0': {
-      sha: 'd75a1dcd7216692931683668052a2801767bdd0ca19711633098ce87ebade863',
-      copyright: 'Copyright (c) 2015 Andrey Okonetchnikov',
-    },
-    'file-selector@5.0.1': {
-      sha: '01949dbb7502b2f1a424c53a043892db5e842bf6bb9201efab5d96ffeac15f1e',
-      copyright: 'Copyright (c) 2020 Roland Groza',
-    },
-  };
-  for (const [id, info] of Object.entries(expected)) {
-    assert.ok(graph[id], id + ' missing from compile graph derived from this zip metafile');
-    const [name, version] = id.startsWith('@')
-      ? [id.replace(/@[^@]+$/, (m) => '') || id.slice(0, id.lastIndexOf('@')), id.slice(id.lastIndexOf('@') + 1)]
-      : id.split('@');
-    const member = `licenses/${name.replaceAll('/', '__')}@${version}.txt`;
-    const bytes = readZipBytes(zip, member);
-    assert.equal(sha256(bytes), info.sha, member);
-    assert.ok(third.includes(info.copyright), info.copyright);
-    assert.ok(third.includes(bytes.toString('utf8').trim()));
-    assert.ok(batchThird.includes(info.copyright), 'batch notice missing ' + info.copyright);
-    assert.equal(graph[id].role, 'transitive');
-  }
-  assert.equal(JSON.parse(readZipText(zip, 'package.json')).dependencies['@mantine/dropzone'], '9.7.3');
-});
-
 test('every zip in the Mantine preview batch declares the direct packages from its own metafile and keeps that graph\'s license files', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'batches/mantine-20261111-j/manifest.json'), 'utf8'));
   assert.equal(manifest.itemCount, manifest.items.length);
-  assert.equal(manifest.items.length, 52);
+  assert.equal(manifest.items.length + deletedUnder('batches/mantine-20261111-j'), 52);
   assert.equal(manifest.packaging.sharedFixedLicenseList, false);
   assert.equal(manifest.packaging.perItemPackageJson, true);
   const seenDirect = new Set();
@@ -522,9 +381,9 @@ test('every zip in the Mantine preview batch declares the direct packages from i
     return pkg.dependencies['@mantine/dropzone'] === '9.7.3';
   });
   assert.deepEqual(withIcons.map((x) => x.id), ['mantine-ui:hero-title']);
-  assert.deepEqual(withDropzone.map((x) => x.id), ['mantine-ui:dropzone-button']);
+  assert.deepEqual(withDropzone.map((x) => x.id), ['mantine-ui:dropzone-button'].filter(isKept));
   assert.ok(seenDirect.has('@mantinex/dev-icons'));
-  assert.ok(seenDirect.has('@mantine/dropzone'));
+  assert.equal(seenDirect.has('@mantine/dropzone'), isKept('mantine-ui:dropzone-button'));
 });
 
 test('official notices cover tarball-missing and lowercase license files; scroll-bar 2.3.8 uses an official licensed-commit LICENSE for the same implementation; only four runtimes emit it; originals and runtimes stay byte-identical to the recorded protected member digests', () => {
@@ -599,7 +458,7 @@ test('official notices cover tarball-missing and lowercase license files; scroll
   assert.equal(klona.licenseOrigin.npmGitHead, '6ad153073b7529769010ddbde1938372e1702f5b');
 
   // bytesInOutput, not compile-graph membership, decides which items distribute this code.
-  const emitExpected = ['double-header', 'header-menu', 'header-search', 'header-simple'];
+  const emitExpected = ['double-header', 'header-menu', 'header-search', 'header-simple'].filter((slug) => isKept('mantine-ui:' + slug));
   const emitActual = [];
   for (const item of manifest.items) {
     const srcItem = JSON.parse(readZipText(join(root, item.bundle), 'SOURCE.json'));
@@ -675,9 +534,9 @@ test('union of 52 metafiles is 33 emitted packages and 3 read-only packages; fou
   }
   const emittedNames = [...emittedUnion.keys()].sort();
   const readOnly = [...readUnion].filter((name) => !emittedUnion.has(name) && name !== 'esbuild').sort();
-  assert.equal(emittedNames.length, 33);
+  assert.equal(emittedNames.length, 29); // 33 before the 2026-12-16 curation deletion
   assert.deepEqual(readOnly, ['detect-node-es', 'react-number-format', 'tabbable']);
-  assert.deepEqual(barEmitted.map((x) => x.slug), ['double-header', 'header-menu', 'header-search', 'header-simple']);
+  assert.deepEqual(barEmitted.map((x) => x.slug), ['double-header', 'header-menu', 'header-search', 'header-simple'].filter((slug) => isKept('mantine-ui:' + slug)));
   for (const row of barEmitted) {
     assert.equal(row.bytesInRuntimeJs, 2229, row.slug);
     assert.equal(row.bytesInRuntimeCss, 0, row.slug);
@@ -715,8 +574,9 @@ test('union of 52 metafiles is 33 emitted packages and 3 read-only packages; fou
     assert.equal(ver.enteredVerifiedInventory, false, rel);
     assert.equal(ver.realWebPCovers, 0, rel);
     assert.equal(ver.browserVisualQA, 'not_run', rel);
-    assert.deepEqual(ver.emittedPackageUnion, emittedNames, rel);
-    assert.deepEqual(ver.readButNeverEmittedPackageUnion, readOnly, rel);
+    // VERIFICATION.json is the pre-curation record of all 52 bundles; the kept bundles' unions must stay inside it.
+    assert.ok(emittedNames.every((name) => ver.emittedPackageUnion.includes(name)), rel);
+    assert.ok(readOnly.every((name) => ver.readButNeverEmittedPackageUnion.includes(name) || ver.emittedPackageUnion.includes(name)), rel);
     assert.match(ver.licenseCompleteAndUsableNote, /8ca9ba5ea52de03308fe8ced94f7b159a44d28ff/);
     assert.match(ver.licenseCompleteAndUsableNote, /not a full legal pass or a 500-goal completion/);
     assert.ok(ver.notClaimed.includes('goal complete because source-identity screening is >= 500'));
@@ -729,4 +589,49 @@ test('union of 52 metafiles is 33 emitted packages and 3 read-only packages; fou
   assert.match(indexReadme, /各 2229 字节/);
   assert.doesNotMatch(indexReadme, /都不能称为「许可齐全可用」/);
   assert.match(indexReadme, /不是全量法律通过或 500 合格/);
+});
+
+test('production bootstrap: prior CSS, named-property, and remote mapping fail; current tip passes', async () => {
+  const prior = await import(pathToFileURL(join(fixtures, 'preview-adapters/prior-preview-adapters.mjs')).href);
+  const oldBoot = prior.PREVIEW_ADAPTER_BOOTSTRAP;
+  const {ImageElement, context: oldContext, remote} = cssDeclarationFixture();
+  vm.runInContext(oldBoot, oldContext);
+  const oldImage = new ImageElement();
+  oldImage.src = 'assets/placeholder.jpg?w=200&h=200';
+  assert.equal(oldImage.src, 'blob:review42/placeholder', 'existing img.src+query bridge on the old tip must stay valid');
+  oldImage.style.backgroundImage = 'url("assets/placeholder.jpg")';
+  assert.equal(oldImage.style.backgroundImage, 'url("assets/placeholder.jpg")', 'old production IIFE does not remap CSS backgroundImage');
+  oldContext.localStorage.setItem('tabler-theme', 'dark');
+  assert.notEqual(oldContext.localStorage['tabler-theme'], 'dark', 'old memory Storage lacks named-property reads');
+  assert.equal(resolveAtlasAsset(remote, {'placeholder.jpg': 'blob:review42/placeholder'}), remote, 'resolver without aliases does not invent a mapping');
+
+  const fresh = cssDeclarationFixture();
+  vm.runInContext(PREVIEW_ADAPTER_BOOTSTRAP, fresh.context);
+  const image = new fresh.ImageElement();
+  image.src = 'assets/placeholder.jpg?w=200&h=200';
+  assert.equal(image.src, 'blob:review42/placeholder');
+  image.setAttribute('src', 'assets/second.jpg?size=2');
+  assert.equal(image.getAttribute('src'), 'blob:review42/second');
+  image.style.backgroundImage = 'url("assets/placeholder.jpg")';
+  assert.equal(image.style.backgroundImage, 'url("blob:review42/placeholder")');
+  image.style.setProperty('background-image', 'url("assets/second.jpg")');
+  assert.equal(image.style.backgroundImage, 'url("blob:review42/second")');
+  image.style.backgroundImage = `url("${fresh.remote}")`;
+  assert.equal(image.style.backgroundImage, 'url("blob:review42/placeholder")');
+  fresh.context.localStorage.setItem('tabler-theme', 'dark');
+  assert.equal(fresh.context.localStorage.getItem('tabler-theme'), 'dark');
+  assert.equal(fresh.context.localStorage['tabler-theme'], 'dark');
+
+  // The Tabler page that supplied the real currentValue reader was removed by the 2026-12-16 curation;
+  // the same named-property read is exercised directly through the bootstrap Storage.
+  assert.equal(vm.runInContext('localStorage["tabler-theme"] || "auto"', fresh.context), 'dark');
+  assert.throws(
+    () => fresh.context.history.pushState({}, '', 'about:srcdoc?theme=dark'),
+    (err) => err && err.name === 'SecurityError',
+    'production bootstrap must not swallow History SecurityError for arbitrary consumers'
+  );
+  image.style.background = 'url("assets/placeholder.jpg")';
+  assert.equal(image.style.background, 'url("assets/placeholder.jpg")', 'style.background shorthand is uncovered and must not be silently remapped');
+  image.style.setProperty('background', 'url("assets/second.jpg")');
+  assert.equal(image.style.background, 'url("assets/second.jpg")', "setProperty('background') shorthand is uncovered");
 });

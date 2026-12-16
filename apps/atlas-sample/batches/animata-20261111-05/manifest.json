@@ -1,7 +1,7 @@
 {
   "batch": "animata-20261111-05",
   "revision": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
-  "itemCount": 7,
+  "itemCount": 6,
   "items": [
     {
       "id": "animata:confirmation-message",
@@ -125,47 +125,6 @@
       "packageEntry": "src/entry.tsx",
       "packageOfficialComponent": "src/animata/list/flipping-cards.tsx",
       "packageOfficialStory": "src/animata/list/flipping-cards.stories.tsx"
-    },
-    {
-      "id": "animata:avatar-list",
-      "title": "头像列表",
-      "source": "Animata",
-      "license": "MIT",
-      "upstream": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/list/avatar-list.tsx",
-      "website": "https://animata.design",
-      "revision": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
-      "category": "展示与媒体",
-      "format": "组件与效果",
-      "kind": "组件",
-      "behavior": "查看头像列表（演示图为自有占位，不是原图复刻）",
-      "independenceNote": "官方完整组件 list/avatar-list，按官方入口对账此前未收；挂载官方 Primary story。",
-      "code": "batches/animata-20261111-05/originals/avatar-list.tsx",
-      "preview": "batches/animata-20261111-05/avatar-list.html",
-      "bundle": "batches/animata-20261111-05/bundles/avatar-list.zip",
-      "runtime": {
-        "assets": [
-          {
-            "key": "placeholder.jpg",
-            "path": "batches/animata-20261111-05/assets/placeholder.jpg",
-            "mime": "image/jpeg",
-            "bytes": 23858,
-            "sha256": "c8b94d7c7566e0951f251e24bd772a30a26d51122b0d99e57fa348168b3d34f2"
-          }
-        ]
-      },
-      "gaps": [
-        "源码级独立性初筛：完整可复用组件可以收录；只收该族一条完整官方示例，不收配色、尺寸或编号小改。跨源视觉去重尚未在真实浏览器核验，不能称为已核独立。",
-        "本地预览脚本只拦截链接与表单提交，不表示源界面既有交互已验收，也不表示后端业务成功",
-        "尚未在真实浏览器打开视觉与核心交互，也没有真实运行页封面",
-        "源码级不同点：官方完整组件 list/avatar-list，按官方目录对账此前未收。",
-        "使用已有 esbuild+Tailwind 配方，演示入口来自官方 Storybook Primary。未知第三方原图已换自有占位，不冒称视觉复刻。"
-      ],
-      "originalSha256": "ea56aa4c3cd2ea3a103ca2c75122aef37a4fd08b68d40852c9b512c380116fca",
-      "originalSize": 3393,
-      "batchDir": "animata-20261111-05",
-      "packageEntry": "src/entry.tsx",
-      "packageOfficialComponent": "src/animata/list/avatar-list.tsx",
-      "packageOfficialStory": "src/animata/list/avatar-list.stories.tsx"
     },
     {
       "id": "animata:photo-booth",

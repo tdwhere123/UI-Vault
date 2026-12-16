@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {deletedIds, isKept, deletedUnder} from './test-fixtures/curation/deleted.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -16,7 +17,7 @@ const sha=value=>createHash('sha256').update(value).digest('hex');
 const input=read('test-fixtures/curation/qualified-inventory-scopes.json');
 const fromBase=name=>JSON.parse(execFileSync('git',['show',`${input.base}:apps/atlas-sample/${name}`],{cwd:new URL('../../',ROOT),maxBuffer:32*1024*1024}));
 const items=read('items.json'),catalog=read('catalog.json'),candidates=read('candidate-catalog.json');
-const originalItems=fromBase('items.json'),originalCandidates=fromBase('candidate-catalog.json');
+const originalItems=fromBase('items.json').filter(x=>isKept(x.id)),originalCandidates=fromBase('candidate-catalog.json');
 const qualifiedIds=input.qualified.map(x=>x.id);
 
 test('only named qualified inventory entries are appended and the earlier inventory is untouched',()=>{

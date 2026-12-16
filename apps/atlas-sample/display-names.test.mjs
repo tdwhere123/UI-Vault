@@ -13,8 +13,9 @@ test('localization preserves original identities, assets and both-language searc
  assert.equal(JSON.stringify(x),before);for(const key of Object.keys(x).filter(k=>!['title','keywords'].includes(k)))assert.deepEqual(y[key],x[key]);
  assert.equal(y.originalTitle,x.title);assert.equal(resolveRoute(detailHash(y.id),[y]).id,x.id);
  }
- const x=raw.find(x=>x.id==='affectui:decision-inbox');const y=localizeItem(adaptCandidate(x));
- assert.equal(filterItems([y],{query:'decision-inbox'}).length,1);
+ // affectui:decision-inbox was removed by the 2026-12-16 curation; any kept English-titled candidate exercises the same path.
+ const x=raw.find(x=>x.batch&&x.preview&&/[a-z]/i.test(x.title)&&x.id==='cult:agent-suggest-card-stack');assert.ok(x);const y=localizeItem(adaptCandidate(x));
+ assert.equal(filterItems([y],{query:'agent-suggest-card-stack'}).length,1);
  assert.equal(filterItems([y],{query:y.title}).length,1);
  assert.equal(filterItems([y],{category:y.primaryCategory||y.category}).length,1);
 });

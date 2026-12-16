@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {deletedIds, isKept, deletedUnder} from './test-fixtures/curation/deleted.mjs';
 import {sanitizeLocalPaths} from '../../scripts/local-paths.mjs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
@@ -137,11 +138,11 @@ test('named limited-countable records are the authority for the verified new ind
   assert.equal(acc.covers, 0);
   assert.equal(acc.browserVisualQA, 0);
   assert.equal(acc.newCatalogConnects, 554);
-  assert.equal(acc.oldSourceReconnects, 22);
-  assert.equal(acc.duplicateOriginalExclusions, 1);
-  assert.equal(acc.novelSourceIdentityUpperBound, 531);
+  assert.equal(acc.oldSourceReconnects, 21);
+  assert.equal(acc.duplicateOriginalExclusions, 0);
+  assert.equal(acc.novelSourceIdentityUpperBound, 533);
   // Catalog record count is not the formal 40 or the identity upper bound.
-  assert.equal(acc.catalogRecordCount, 1281);
+  assert.equal(acc.catalogRecordCount, 520); // 1281 before the 2026-12-16 curation deletion
   for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS) assert.equal(ids.includes(id), true);
   for (const record of acc.verifiedNewIndependentRecords) {
     if (MANTINE_IDS.includes(record.id)) assert.equal(record.sourceCommit, SOURCE_COMMIT);
@@ -180,7 +181,7 @@ test('named limited-countable records are the authority for the verified new ind
   assert.doesNotMatch(footer.scope, /点击导航|社交目标成功|真实后台/);
   const catalog = JSON.parse(readFileSync(join(ROOT, 'candidate-catalog.json'), 'utf8'));
   const items = JSON.parse(readFileSync(join(ROOT, 'items.json'), 'utf8'));
-  assert.equal(items.length, 276);
+  assert.equal(items.length, 215);
   const itemIds = new Set(items.map((x) => x.id));
   for (const id of PREVIOUSLY_ACCEPTED_IDS) {
     const entry = catalog.find((x) => x.id === id);
@@ -223,7 +224,9 @@ test('accounting rejects duplicate, unknown, or count-mismatched acceptance reco
   // A copied Daisy record with a matching count is accepted: the parser does not reject unverified IDs.
   const pending = structuredClone(ledger);
   const extra = structuredClone(ledger.verifiedNewIndependentRecords[0]);
-  extra.id = 'daisyui:tabs';
+  const controlId = candidates.find((x) => x.id.startsWith('daisyui:') && !ledger.verifiedNewIndependentRecords.some((r) => r.id === x.id))?.id;
+  assert.ok(controlId, 'a kept non-ledger daisyUI catalog id is needed as the parser control');
+  extra.id = controlId;
   extra.scope = 'copied record used only as a parser control';
   pending.verifiedNewIndependentRecords.push(extra);
   pending.accounts.verifiedNewIndependentUIs = 41;
@@ -232,7 +235,7 @@ test('accounting rejects duplicate, unknown, or count-mismatched acceptance reco
   const productIds = ledger.verifiedNewIndependentRecords.map((r) => r.id);
   assert.equal(productIds.includes('daisyui:accordion'), true);
   assert.equal(productIds.includes('hyperui:application-modals'), true);
-  assert.equal(productIds.includes('daisyui:tabs'), false);
+  assert.equal(productIds.includes(controlId), false);
 });
 
 
@@ -283,10 +286,10 @@ test('public consumers current fields match the limited countable ledger', () =>
   assert.match(readme, /已核新增独立 UI 40/);
   assert.doesNotMatch(readme, /已核新增独立 UI 3/);
   assert.doesNotMatch(readme, /已核新增独立 UI 0/);
-  assert.match(readme, /已核库存现为 276/);
+  assert.match(readme, /已核库存现为 215/);
   assert.match(readme, /封面 0/);
   assert.match(readme, /真实浏览器整矩阵实测 0/);
-  assert.equal(manifest.items.length, 52);
+  assert.equal(manifest.items.length + deletedUnder('batches/mantine-20261111-j'), 52);
   for (const id of MANTINE_IDS) {
     const entry = catalog.find((x) => x.id === id);
     const man = manifest.items.find((x) => x.id === id);
@@ -316,7 +319,7 @@ test('public consumers current fields match the limited countable ledger', () =>
     assert.doesNotMatch(joined, /也不是已核独立/);
   }
   const otherManifest = manifest.items.filter((x) => !MANTINE_IDS.includes(x.id) && !CLASSIFIED_IDS.includes(x.id));
-  assert.equal(otherManifest.length, 18);
+  assert.equal(otherManifest.length + deletedUnder('batches/mantine-20261111-j'), 18);
   for (const item of otherManifest) {
     assert.match(item.gaps[0], /不能称为已核独立/);
   }
@@ -332,13 +335,14 @@ test('accepted runtime inputs remain the frozen source bytes', () => {
   }
   const liveManifest = JSON.parse(readFileSync(join(ROOT, 'batches/mantine-20261111-j/manifest.json'), 'utf8'));
   const frozenManifest = JSON.parse(gitBlob('1237bcea229b24f8e4edf983fffecda95b6d58e7', 'apps/atlas-sample/batches/mantine-20261111-j/manifest.json').toString('utf8'));
-  assert.equal(liveManifest.itemCount, 52);
+  assert.equal(liveManifest.itemCount + deletedUnder('batches/mantine-20261111-j'), 52);
   assert.equal(frozenManifest.itemCount, 52);
   const changed = [];
   const posterGapChanged = [];
   for (let i = 0; i < frozenManifest.items.length; i++) {
-    const live = liveManifest.items[i];
     const frozen = frozenManifest.items[i];
+    const live = liveManifest.items.find((x) => x.id === frozen.id);
+    if (deletedIds.has(frozen.id)) { assert.equal(live, undefined, frozen.id); continue; }
     if (MANTINE_IDS.includes(frozen.id)) {
       const { gaps: liveGaps, ...liveRest } = live;
       const { gaps: frozenGaps, ...frozenRest } = frozen;
@@ -358,7 +362,7 @@ test('accepted runtime inputs remain the frozen source bytes', () => {
     }
   }
   assert.deepEqual(changed.sort(), [...MANTINE_IDS].sort());
-  assert.deepEqual(posterGapChanged.sort(), [...POSTER_MANTINE_MANIFEST_IDS].sort());
+  assert.deepEqual(posterGapChanged.sort(), POSTER_MANTINE_MANIFEST_IDS.filter(isKept).sort());
 });
 
 test('page export projects the named limited-countable records and leaves covers and visual QA at zero', async () => {
@@ -370,9 +374,9 @@ test('page export projects the named limited-countable records and leaves covers
     assert.deepEqual(version.collectionAccounting.verifiedNewIndependentRecords.map((r) => r.id), EXPECTED_IDS);
     assert.equal(version.collectionAccounting.covers, 0);
     assert.equal(version.collectionAccounting.browserVisualQA, 0);
-    assert.equal(version.materials, 276);
-    assert.equal(version.posters, 276);
-    assert.notEqual(version.candidates, 276);
+    assert.equal(version.materials, 215);
+    assert.equal(version.posters, 215);
+    assert.notEqual(version.candidates, 215);
     const exportedLedger = JSON.parse(await readFile(join(out, 'COLLECTION-LEDGER.json'), 'utf8'));
     assert.deepEqual(exportedLedger.accounts, JSON.parse(readFileSync(join(ROOT, 'COLLECTION-LEDGER.json'), 'utf8')).accounts);
     const exportedReadme = await readFile(join(out, 'README.md'), 'utf8');
@@ -520,8 +524,15 @@ test('accepted DaisyUI and HyperUI previews compose through the live host adapte
     const live = readFileSync(join(REPO, rel));
     const baseline = Buffer.from(sanitizeLocalPaths(gitBlob(BASELINE_COMMIT, rel).toString('utf8')));
     const source = Buffer.from(sanitizeLocalPaths(gitBlob(E5, rel).toString('utf8')));
-    assert.deepEqual(live, baseline, rel);
-    assert.deepEqual(live, source, rel);
+    if (rel === 'apps/atlas-sample/curation-rules.mjs') {
+      // 2026-12-16 curation deletion: rules of removed entries were dropped; every kept rule stays byte-for-byte the frozen rule, in order.
+      const rules = (buf) => JSON.parse(buf.toString('utf8').replace(/^export default /, '').replace(/;?\s*$/, ''));
+      assert.deepEqual(rules(live), rules(baseline).filter((r) => isKept(r.id)), rel);
+      assert.deepEqual(rules(live), rules(source).filter((r) => isKept(r.id)), rel);
+      continue;
+    }
+    assert.ok(live.equals(baseline), rel + ' differs from the frozen baseline');
+    assert.ok(live.equals(source), rel + ' differs from the qualifying source');
   }
   for (const [rel, pick] of SHELL_PREVIEW_CONTRACT) {
     const live = pick(readFileSync(join(REPO, rel), 'utf8'));

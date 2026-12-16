@@ -9,6 +9,7 @@ import {Script} from 'node:vm';
 import {adaptCandidate} from './candidate-adapter.mjs';
 import {composePreview} from './preview-runtime.mjs';
 import {localizeItem, displayLabel} from './display-names.mjs';
+import {isKept, curationBaselineSha} from './test-fixtures/curation/deleted.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const FROZEN_ITEMS = '9d9fa4dd6e2de6fd8ac8a55973b1241232657d13d55d14790b536310fa0b1586';
@@ -31,8 +32,13 @@ function loadFrozen() {
   assert.equal(frozen.items.length, 55);
   assert.equal(frozen.revision, REVISION);
   assert.equal(frozen.licenseSha256, LICENSE_SHA);
-  return frozen;
+  // FROZEN-SOURCES.json keeps the full 55-item provenance record; entries removed by the
+  // 2026-12-16 curation deletion are filtered here and every guard runs on the kept ones.
+  const kept = frozen.items.filter((x) => isKept(x.id));
+  assert.ok(kept.length > 0 && kept.length < 55);
+  return {...frozen, allItems: frozen.items, items: kept};
 }
+const baselineText = (rel) => execFileSync('git', ['show', curationBaselineSha + ':apps/atlas-sample/' + rel], {cwd: join(ROOT, '../..'), maxBuffer: 64 * 1024 * 1024});
 
 function skipResourceRef(ref) {
   const r = (ref || '').trim();
@@ -50,13 +56,19 @@ function resourceRefs(html) {
   return refs;
 }
 
-test('formal items, catalog and ledger hashes stay frozen at 40/500', () => {
-  assert.equal(sha256(read('items.json')), FROZEN_ITEMS);
-  assert.equal(sha256(read('catalog.json')), FROZEN_CATALOG);
-  assert.equal(sha256(read('COLLECTION-LEDGER.json')), FROZEN_LEDGER);
+test('formal items, catalog and ledger stay the frozen bytes minus only curation-deleted entries', () => {
+  // The frozen hashes are the pre-deletion baseline; the live files must equal that baseline with
+  // only the listed curation deletions removed, and the 40 named records untouched.
+  const baseItems = baselineText('items.json'), baseCatalog = baselineText('catalog.json'), baseLedger = baselineText('COLLECTION-LEDGER.json');
+  assert.equal(sha256(baseItems), FROZEN_ITEMS);
+  assert.equal(sha256(baseCatalog), FROZEN_CATALOG);
+  assert.equal(sha256(baseLedger), FROZEN_LEDGER);
+  assert.deepEqual(JSON.parse(readText('items.json')), JSON.parse(baseItems).filter((x) => isKept(x.id)));
+  assert.deepEqual(JSON.parse(readText('catalog.json')), JSON.parse(baseCatalog).filter((x) => isKept(x.id)));
   const ledger = JSON.parse(readText('COLLECTION-LEDGER.json'));
+  assert.deepEqual(ledger.verifiedNewIndependentRecords, JSON.parse(baseLedger).verifiedNewIndependentRecords);
   assert.equal(ledger.accounts.verifiedNewIndependentUIs, 40);
-  assert.equal(JSON.parse(readText('items.json')).length, 276);
+  assert.equal(JSON.parse(readText('items.json')).length, 215);
 });
 
 test('55 official source files and ZIP original.html match the frozen official bytes', () => {
@@ -84,7 +96,7 @@ test('55 official source files and ZIP original.html match the frozen official b
       assert.match(notice, /Font Awesome/i, item.id);
     }
   }
-  assert.equal(seen.size, 55);
+  assert.equal(seen.size, frozen.items.length);
 });
 
 test('55 path classifications map to unique candidate catalog entries and preview routes', () => {
@@ -124,14 +136,17 @@ test('55 path classifications map to unique candidate catalog entries and previe
     assert(existsSync(join(ROOT, entry.archive)), item.id);
     familyCounts.set(item.officialCategory, (familyCounts.get(item.officialCategory) || 0) + 1);
   }
-  assert.equal(familyCounts.size, 11);
-  for (const [family, count] of familyCounts) assert.equal(count, 5, family);
+  const frozenFamilies = new Map();
+  for (const item of frozen.allItems) frozenFamilies.set(item.officialCategory, (frozenFamilies.get(item.officialCategory) || 0) + 1);
+  assert.equal(frozenFamilies.size, 11);
+  for (const [, count] of frozenFamilies) assert.equal(count, 5);
+  for (const [family, count] of familyCounts) assert.equal(count, frozen.items.filter((x) => x.officialCategory === family).length, family);
   const reserved = ['uiverse:book-material', 'uiverse:water-material', 'uiverse:clock-material'];
-  for (const id of reserved) {
+  for (const id of reserved.filter(isKept)) {
     assert(byId.has(id), id);
     assert.equal(frozen.items.some((x) => x.id === id), false);
   }
-  assert.equal(catalog.filter((x) => x.batch === BATCH).length, 55);
+  assert.equal(catalog.filter((x) => x.batch === BATCH).length, frozen.items.length);
 });
 
 test('55 previews keep official CSS and wire local runtime resources', () => {

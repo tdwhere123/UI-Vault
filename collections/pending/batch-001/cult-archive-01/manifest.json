@@ -43,61 +43,6 @@
       ]
     },
     {
-      "id": "cult:ai-instructions",
-      "title": "ai-instructions",
-      "description": "Manage and toggle AI instructions with a popover, search, and create-dialog",
-      "source": "Cult UI",
-      "revision": "d71b1428b811c2779d46ea41b7ef8c9f9c9991c2",
-      "license": "MIT",
-      "licenseFile": "LICENSE.md",
-      "upstream": "https://github.com/nolly-studio/cult-ui/tree/d71b1428b811c2779d46ea41b7ef8c9f9c9991c2",
-      "registryFiles": [
-        "registry/ai-instructions.json",
-        "registry/ai-instructions-demo.json"
-      ],
-      "sourceFiles": [
-        "source/registry/default/ui/ai-instructions.tsx",
-        "source/registry/default/example/ai-instructions-demo.tsx"
-      ],
-      "npmDependencies": [
-        "@hugeicons/core-free-icons",
-        "@hugeicons/react"
-      ],
-      "registryDependencies": [
-        "ai-instructions",
-        "button",
-        "command",
-        "dialog",
-        "hover-card",
-        "input",
-        "popover",
-        "textarea"
-      ],
-      "imports": [
-        "../ui/ai-instructions",
-        "@/components/ui/button",
-        "@/components/ui/command",
-        "@/components/ui/dialog",
-        "@/components/ui/hover-card",
-        "@/components/ui/input",
-        "@/components/ui/popover",
-        "@/components/ui/textarea",
-        "@/lib/utils",
-        "@hugeicons/core-free-icons",
-        "@hugeicons/react",
-        "react"
-      ],
-      "externalReferences": [],
-      "status": "待视觉验证",
-      "buildStatus": "not built; upstream archive only",
-      "accepted": false,
-      "deduplication": "One component family; onboarding and expandable wizard grouped. Cross-source visual/interaction duplication remains to be checked.",
-      "risk": [
-        "Remote media and logos not downloaded or licensed by assumption",
-        "Source registry metadata may omit imports; original project package+lock retained"
-      ]
-    },
-    {
       "id": "cult:analytics-chart",
       "title": "analytics-chart",
       "description": "Vercel-style gradient line chart with floating tooltip cards",

@@ -66,6 +66,9 @@ entries.push({id:'oat:kitchensink-dashboard',title:'Oat 组件全家桶仪表盘
 for(const r of sources.references){const m=pageMeta[r.website]||pageMeta[r.website.replace(/\/$/,'')]||null;entries.push({id:r.id,title:r.title,source:r.source,license:r.license,entryType:'reference',upstream:'',website:r.website,revision:'参考条目：未保存源码',category:r.category,format:'参考',kind:r.kind,description:r.designNotes[0],designNotes:r.designNotes,pageMeta:m&&{status:m.status,title:m.title,description:m.description,fetchedAt:m.fetchedAt},screenshot:{status:'pending',note:'公开页面截图待安排；未伪造图片。'},gaps:['参考条目：只记录公开页面信息与设计要点，标“推测”者未经视觉核实；不保存代码，不计入合格数。'],citations:r.citations.map(cite)})}
 const react=JSON.parse(await readFile(join(root,'tools/x-picks/react-entries.json'),'utf8'));
 for(const e of react.entries)entries.push({...e,citations:e.citations.map(cite)});
+// 2026-12-16 curation: entries listed in the deletion report stay deleted on rebuild (their generated batch files must not be re-added).
+const curationDeleted=new Set(JSON.parse(await readFile(join(root,'reports/curation-20261216/DELETED.json'),'utf8')).entries.map(e=>e.id));
+for(let i=entries.length-1;i>=0;i--)if(curationDeleted.has(entries[i].id))entries.splice(i,1);
 for(const e of entries){e.licenseStatus=e.licenseStatus||licenseStatusOf(e)}
 const sourceCitations=Object.fromEntries(Object.entries(sources.sourceCitations).map(([k,v])=>[k,v.map(cite)]));
 const isolated=[...sources.isolated,...react.isolated].map(x=>({...x,citation:{platform:'X',postUrl:postById.get(x.post).url,handle:postById.get(x.post).handle}}));

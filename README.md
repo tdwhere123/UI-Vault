@@ -14,9 +14,10 @@
 ## 内容
 
 - 主图鉴：`apps/atlas-sample/items.json`（已核库存）与 `candidate-catalog.json`（待测候选）。口径见 [apps/atlas-sample/README.md](apps/atlas-sample/README.md) 与 `COLLECTION-LEDGER.md`。
+- 质量门槛（2026-12-16 起）：只收“美观特别”的条目（动效、质感、新颖布局），普通基础组件不收。规则 `tools/curation/rules.json`，打分 `node tools/curation/score.mjs`；按此删除的条目逐项列在 [reports/curation-20261216/DELETED.md](reports/curation-20261216/DELETED.md)（删前基线 `a0ed1c0b`），统计见 [SUMMARY.md](reports/curation-20261216/SUMMARY.md)。
 - X 推荐批：`apps/atlas-sample/x-picks.json`，由 `tools/x-picks/build.mjs` 生成；逐项清单与按许可状态的计数见 [reports/x-picks-20261216/ITEMS.md](reports/x-picks-20261216/ITEMS.md)（脚本从逐项数据统计，不手写总数）。
   - 源码条目：上游原件、固定 SHA、LICENSE、构建后的站内预览、ZIP 下载和 X 原帖引用。
-  - React 源码条目（Radix Primitives、Vercel Labs UI、benday、React Bits、Master UI、Libraries.dev）：在仓库外临时目录按上游锁文件安装后，用 `tools/react-picks/build.mjs` 以 esbuild 打成单文件预览；这是本地构建产物，不是上游官方发布包。ZIP 内含 `originals/`、`entry.tsx`、`SOURCE.txt`、`THIRD-PARTY.md`（打进包的子依赖及其许可）。
+  - React 源码条目（现存 Vercel Labs UI、benday、React Bits、Libraries.dev、TentUI；Radix、Master UI、assistant-ui 等已随 2026-12-16 精选删除）：在仓库外临时目录按上游锁文件安装后，用 `tools/react-picks/build.mjs` 以 esbuild 打成单文件预览；这是本地构建产物，不是上游官方发布包。ZIP 内含 `originals/`、`entry.tsx`、`SOURCE.txt`、`THIRD-PARTY.md`（打进包的子依赖及其许可）。
   - 参考条目：只有展示站、拿不到公开源码的，保留链接与设计要点，不冒充源码。
   - 隔离项：写明原因（如预览包超过 700 KB 上限、域名停放、无许可证待定）。
 - 详情页显示来源、许可、许可状态、X 引用；列表可按 来源 / 形态 / 条目类型 / 许可状态 筛选，搜索多个关键词时先取全部命中，没有则列出部分命中并提示。

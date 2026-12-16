@@ -19,22 +19,9 @@ const zipNames=p=>execFileSync('python3',['-c','import sys,zipfile; print("\\n".
 const zipRead=(p,m)=>execFileSync('python3',['-c','import sys,zipfile; sys.stdout.write(zipfile.ZipFile(sys.argv[1]).read(sys.argv[2]).decode())',p,m],{encoding:'utf8'});
 
 test('every pick cites an X post whose saved text contains the quote verbatim',()=>{
- assert.ok(picks.entries.length>=30);
+ assert.ok(picks.entries.length>=10);
  const all=[...picks.entries.flatMap(x=>x.citations),...Object.values(picks.sourceCitations).flat()];
  for(const c of all){const id=c.postUrl.match(/status\/(\d+)$/)?.[1];const p=posts.get(id);assert.ok(p,'post saved '+c.postUrl);assert.equal(c.postUrl,p.url);assert.equal(c.handle,p.handle);assert.equal(c.postUrl.split('/')[3],c.handle.slice(1));assert.ok(c.quote.trim().length>0);assert.ok(p.text.includes(c.quote),'verbatim quote '+c.quote);assert.equal(c.quoteField,p.textField)}
-});
-test('source picks ship pinned MIT source, original, preview and ZIP that the runtime accepts',()=>{
- const source=picks.entries.filter(x=>x.entryType==='source'&&x.id.startsWith('oat:'));assert.ok(source.length>=20);
- for(const x of source){
-  assert.match(x.revision,/^[0-9a-f]{40}$/);assert.ok(x.upstream.includes('/blob/'+x.revision+'/'));assert.equal(x.license,'MIT');
-  for(const f of [x.preview,x.code,x.archive])assert.ok(existsSync(join(ROOT,f)),f);
-  const names=zipNames(join(ROOT,x.archive));for(const n of ['original.html','preview.html','runtime.css','runtime.js','LICENSE.txt','SOURCE.txt'])assert.ok(names.includes(n),x.id+' zip '+n);
-  assert.match(zipRead(join(ROOT,x.archive),'LICENSE.txt'),/^The MIT License/);
-  const item=adaptPick(x),runtime=runtimeFor(item),html=text(x.preview);
-  assert.doesNotMatch(html,/src="\/|\{\{|\{%/);
-  assert.doesNotThrow(()=>composePreview(html,text(runtime.css),text(runtime.js),runtime));
- }
- const original=text(source.find(x=>x.id==='oat:button').code);assert.match(original,/<button data-variant="secondary">Secondary<\/button>/);
 });
 test('reference picks never claim code, previews, downloads or screenshots',()=>{
  const refs=picks.entries.filter(x=>x.entryType==='reference');assert.ok(refs.length>0);
@@ -46,8 +33,8 @@ test('X推荐 view, type filter and multi-term search use citation fields',()=>{
  const cited=filterItems(items,{category:'X推荐'});assert.equal(cited.length,picks.entries.length);assert.ok(!cited.some(x=>x.id==='plain'));
  assert.ok(filterItems(items,{entryType:'reference'}).every(x=>x.entryType==='reference'));
  assert.ok(filterItems(items,{entryType:'source'}).some(x=>x.id==='plain'));
- assert.deepEqual(filterItems(items,{query:'@RoundtableSpace 按钮'}).map(x=>x.id),['oat:button']);
- assert.ok(filterItems(items,{query:'landing page inspiration done right'}).some(x=>x.id==='xref:land-book'));
+ assert.deepEqual(filterItems(items,{query:'@csaba_kissi 滑块'}).map(x=>x.id),['tentui:elastic-slider']);
+ assert.ok(filterItems(items,{query:'animated components standout websites'}).some(x=>x.id==='xref:aceternity-ui'));
  assert.deepEqual(filterItems(items,{query:'quokka zebra'}).map(x=>x.id),['plain']);
  assert.deepEqual(filterItems(items,{query:'zebra zzzz'}),[]);
  assert.deepEqual(queryTerms('  A  b '),['a','b']);
@@ -83,9 +70,9 @@ test('export guard rejects uncited picks, references claiming files and internal
  writeFileSync(join(d,'b/oat','p.html'),'see /home/box/x');await assert.rejects(validatePicks(d),/Internal path/);
 });
 
-test('built React/Master entries ship pinned originals, licenses, dependency notices and a runnable bundle',()=>{
- const built=picks.entries.filter(x=>x.entryType==='source'&&!x.id.startsWith('oat:'));assert.ok(built.length>=20);
- for(const lib of ['radix:','vercel-ui:','benday:','reactbits:','master-ui:','libdev:'])assert.ok(built.some(x=>x.id.startsWith(lib)),lib);
+test('built React entries ship pinned originals, licenses, dependency notices and a runnable bundle',()=>{
+ const built=picks.entries.filter(x=>x.entryType==='source'&&!x.id.startsWith('oat:'));assert.ok(built.length>=10);assert.equal(built.length,picks.entries.filter(x=>x.entryType==='source').length);
+ for(const lib of ['vercel-ui:','benday:','reactbits:','libdev:','tentui:'])assert.ok(built.some(x=>x.id.startsWith(lib)),lib);
  for(const x of built){
   assert.match(x.revision,/^[0-9a-f]{40}$/);assert.ok(x.upstream.includes('/blob/'+x.revision+'/'));
   const dir=x.preview.slice(0,x.preview.lastIndexOf('/'));const names=zipNames(join(ROOT,x.archive));
@@ -134,18 +121,9 @@ test('footer and about carry the personal-reference and takedown notice',()=>{
  const html=text('index.html');assert.match(html,/仅作个人参考/);assert.match(html,/github\.com\/tdwhere123\/UI-Vault\/issues/);assert.match(html,/不受本仓库 MIT 覆盖/);
 });
 
-test('assistant-ui and TentUI are source entries; assistant-ui preview is split into declared chunks each under 700KB',()=>{
- const aui=picks.entries.find(x=>x.id==='assistant-ui:local-thread');assert.ok(aui&&aui.entryType==='source');assert.deepEqual(aui.runtime.scripts,['runtime-part1.js','runtime.js']);
- const dir='batches/react-picks-20261216/assistant-ui-local-thread';const html=text(dir+'/index.html');assert.ok(html.indexOf('<script src="runtime-part1.js">')<html.indexOf('<script src="runtime.js">'));
- const joined=['runtime-part1.js','runtime.js'].map(n=>text(dir+'/'+n)).join('\n;\n');assert.ok(Buffer.byteLength(joined)>700*1024);new Script(joined);
+test('TentUI entries are cited source entries with an unclear license; isolated sites stay isolated',()=>{
  const tent=picks.entries.filter(x=>x.id.startsWith('tentui:'));assert.ok(tent.length>=3);assert.ok(tent.every(x=>x.entryType==='source'&&x.licenseStatus==='不明'&&x.citations.length));
  assert.ok(!picks.entries.some(x=>x.id==='xref:tentui'));assert.deepEqual(picks.isolated.map(i=>i.name),['jolyui.dev']);
-});
-test('Master UI demo images are inlined as data URIs and credited; license conclusion matches the pinned LICENSE texts',()=>{
- for(const id of ['master-ui-board','master-ui-messaging']){const html=text('batches/react-picks-20261216/'+id+'/index.html');assert.ok((html.match(/src="data:image\/webp;base64,/g)||[]).length>=5,id);assert.match(text('batches/react-picks-20261216/'+id+'/SOURCE.txt'),/inlined as data: URIs/);assert.ok(zipNames(join(ROOT,'batches/react-picks-20261216/'+id+'/bundle.zip')).includes('site/public/demo/CREDITS.md'))}
- const root=text('batches/react-picks-20261216/master-ui-board/LICENSE'),site=text('batches/react-picks-20261216/master-ui-board/site/LICENSE'),pkg=text('batches/react-picks-20261216/master-ui-board/packages/ui/LICENSE');
- assert.match(root,/outside site\/ are licensed\s+under the MIT License/);assert.match(site,/available under the MIT License/);assert.match(pkg,/MIT License/);
- assert.ok(picks.entries.filter(x=>x.id.startsWith('master-ui:')).every(x=>x.licenseStatus==='明确开源'&&/NOASSERTION/.test(x.licenseNote||'')));
 });
 test('listing cards get the recorded license: light catalog entries resolve to MIT sources, only entries without license data are 不明',async()=>{
  const cat=JSON.parse(text('catalog.json')),full=JSON.parse(text('items.json'));const byId=new Map(full.map(x=>[x.id,x.license]));
@@ -177,12 +155,6 @@ test('TentUI previews ship compiled Tailwind utilities, not the unprocessed @tai
  for(const s of ['tentui-animated-tabs','tentui-glass-toggle','tentui-elastic-slider']){const css=text('batches/react-picks-20261216/'+s+'/runtime.css');
   assert.doesNotMatch(css,/@tailwind\s/,s);assert.match(css,/@layer utilities/,s);assert.match(css, /\.flex\s*\{/,s);assert.match(css,/\.inline-flex\s*\{/,s);
   const zip=execFileSync('python3',['-c','import sys,zipfile; sys.stdout.write(zipfile.ZipFile(sys.argv[1]).read("runtime.css").decode())',join(ROOT,'batches/react-picks-20261216/'+s+'/bundle.zip')],{encoding:'utf8'});assert.doesNotMatch(zip,/@tailwind\s/,s+' zip')}
-});
-test('Master UI board and messaging preview files reference no /demo/ path; inlined images are valid WebP data URIs',()=>{
- for(const [d,n] of [['master-ui-board',14],['master-ui-messaging',5]]){const dir='batches/react-picks-20261216/'+d+'/';
-  for(const f of ['index.html','runtime.js','runtime.css'])assert.ok(!text(dir+f).includes('/demo/'),d+'/'+f);
-  const uris=[...text(dir+'index.html').matchAll(/src="data:image\/webp;base64,([^"]+)"/g)];assert.equal(uris.length,n,d);
-  for(const m of uris){const b=Buffer.from(m[1],'base64');assert.equal(b.subarray(0,4).toString(),'RIFF');assert.equal(b.subarray(8,12).toString(),'WEBP')}}
 });
 test('page declares an inline favicon so /favicon.ico is not requested',()=>{assert.match(text('index.html'),/<link rel="icon" href="data:image\/svg\+xml,/)});
 test('licenseStatus is derived from each record license text, never defaulted to open source',()=>{

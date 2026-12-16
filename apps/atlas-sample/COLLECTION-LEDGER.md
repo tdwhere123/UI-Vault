@@ -2,14 +2,16 @@
 
 记录时区：Asia/Taipei（UTC+8）。基线 `56d4a215487cf1ea3a07d1a50ae612d33e93cc3b`。工程 review 冻结 tip 为 `7be468859b88b31926148cf6f5775a75276f0ce6`。本文件在共因修复后更新，不把旧日志改名当作新绑定。
 
+> 2026-12-16 精选删除后重算（删前基线 `a0ed1c0b0a90f8a2ba9f1fb7c1111d237e7573b7`，清单 `reports/curation-20261216/DELETED.md`）：旧源补接 22→21，重复排除 1→0（两条条目已删除）。
+
 ## 四项计数
 
 | 分账 | 数量 | 说明 |
 | --- | ---: | --- |
 | 新增接站 | 554 | 本线写入 `candidate-catalog.json` 的新 ID，不等于新原件，更不是已核独立 UI |
-| 旧源补接 | 22 | 基线已有源码包仅补目录接站（Animata 10、Kokonut 4、Magic UI 2、Motion 5、HyperUI 1），不计本轮新增原件 |
-| 重复排除 | 1 | `oxbow:signin-password` 与 `oxbow:signin-magic-link` 字节相同，只保留一个原件身份；文件与目录条目均保留 |
-| 闭包缺口 / 新原件身份上限 | 531 | 554 − 22 − 1，仅为身份上限，不是已核独立或闭包合格数 |
+| 旧源补接 | 21 | 基线已有源码包仅补目录接站（Animata 10、Kokonut 4、Magic UI 2、Motion 5、HyperUI 1），不计本轮新增原件 |
+| 重复排除 | 0 | `oxbow:signin-password` 与 `oxbow:signin-magic-link` 字节相同，只保留一个原件身份；文件与目录条目均保留 |
+| 闭包缺口 / 新原件身份上限 | 533 | 554 − 21 − 0（554 为本线历史写入数，删除后无法逐条回溯），仅为身份上限，不是已核独立或闭包合格数 |
 
 已核新增独立 UI = 40，仅下列具名限定范围可计：
 
