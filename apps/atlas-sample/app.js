@@ -12,8 +12,9 @@ const svgIcon=name=>{const e=document.createElementNS('http://www.w3.org/2000/sv
 for(const e of document.querySelectorAll('[data-icon]'))e.append(svgIcon(e.dataset.icon));
 let items=await fetch('catalog.json').then(r=>{if(!r.ok)throw Error('素材目录加载失败');return r.json()}).then(a=>a.map(localizeItem));
 const collected=await fetch('candidate-catalog.json').then(r=>{if(!r.ok)throw Error('来源目录加载失败');return r.json()}).then(a=>a.filter(x=>x.preview).map(adaptCandidate).map(localizeItem));
-// The lightweight catalog.json omits license; fill it from items.json (same records) so cards and the license filter show the recorded license.
-try{const licenseById=new Map((await fetch('items.json').then(r=>r.ok?r.json():[])).map(x=>[x.id,x.license]));for(const x of items)if(x.license===undefined&&licenseById.get(x.id)!==undefined)x.license=licenseById.get(x.id)}catch{}
+// The lightweight catalog.json omits license, preview and runtime; fill both from items.json (same records) so cards and the license filter show the recorded license,
+// and poster cards of formal items can start their hover preview (which needs x.preview).
+try{const licenseById=new Map((await fetch('items.json').then(r=>r.ok?r.json():[])).map(x=>[x.id,x]));for(const x of items){const f=licenseById.get(x.id);if(!f)continue;if(x.license===undefined&&f.license!==undefined)x.license=f.license;if(x.preview===undefined&&f.preview!==undefined)x.preview=f.preview;if(x.runtime===undefined&&f.runtime!==undefined)x.runtime=f.runtime}}catch{}
 items.push(...collected.filter(x=>!items.some(y=>y.id===x.id)));
 const picks=loadPicks(await fetch('x-picks.json').then(r=>r.ok?r.json():null).catch(()=>null));
 const pickedItems=picks.entries.map(localizeItem);
@@ -36,10 +37,12 @@ const cardResize=globalThis.ResizeObserver?new ResizeObserver(entries=>{for(cons
 // document at a time through its own pool (no IntersectionObserver, so only the hovered card is ever visible to it);
 // released on leave; never under prefers-reduced-motion or on touch.
 const hoverPool=createPreviewPool({loader,maxActive:1,Observer:null});
-const hoverCapable=globalThis.matchMedia?.('(hover: hover) and (pointer: fine)'),reducedMotion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+// Gate on the event's own pointerType, not the hover/fine-pointer media query: that query describes the primary
+// pointer and is false on machines where a real mouse still hovers (touch-first laptops, remote desktops, headless).
+const reducedMotion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 let hoverTimer;
 function hoverPreview(card,preview,x){if(!x.thumbnail||!x.preview||!shouldAutoPreviewCard(x))return;
-card.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||!hoverCapable?.matches||reducedMotion?.matches)return;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>{if(!card.isConnected||document.hidden||!$('detail').hidden)return;let frame=preview.querySelector('iframe.card-hover-frame');if(!frame){frame=el('iframe',undefined,'card-hover-frame');frame.title=x.title+'动态预览';frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('allow',"autoplay 'none'; microphone 'none'; camera 'none'");frame.setAttribute('tabindex','-1');frame.setAttribute('aria-hidden','true');preview.classList.add('card-hover');preview.insertBefore(frame,preview.querySelector('.card-badges'));hoverPool.register(frame,x,preview)}preview.style.setProperty('--preview-scale',String((preview.clientWidth||340)/680));hoverPool.prefer(preview)},280)});
+card.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||reducedMotion?.matches)return;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>{if(!card.isConnected||document.hidden||!$('detail').hidden)return;let frame=preview.querySelector('iframe.card-hover-frame');if(!frame){frame=el('iframe',undefined,'card-hover-frame');frame.title=x.title+'动态预览';frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('allow',"autoplay 'none'; microphone 'none'; camera 'none'");frame.setAttribute('tabindex','-1');frame.setAttribute('aria-hidden','true');preview.classList.add('card-hover');preview.insertBefore(frame,preview.querySelector('.card-badges'));hoverPool.register(frame,x,preview)}preview.style.setProperty('--preview-scale',String((preview.clientWidth||340)/680));hoverPool.prefer(preview)},280)});
 card.addEventListener('pointerleave',()=>{clearTimeout(hoverTimer);hoverPool.prefer(null)})}
 function syncCardPreviews(){cardPool.suspend(document.hidden||!$('detail').hidden);hoverPool.suspend(document.hidden||!$('detail').hidden)}
 function clearCardPreviews(){clearTimeout(hoverTimer);hoverPool.clear();cardPool.clear();cardResize?.disconnect()}

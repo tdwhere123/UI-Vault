@@ -18,7 +18,9 @@ test('hover preview is lazy, sandboxed, mouse-only and skipped under reduced mot
  const fn=app.slice(app.indexOf('function hoverPreview('),app.indexOf('function syncCardPreviews('));
  assert.match(app,/createPreviewPool\(\{loader,maxActive:1,Observer:null\}\)/);
  assert.match(fn,/if\(!x\.thumbnail\|\|!x\.preview\|\|!shouldAutoPreviewCard\(x\)\)return/);
- assert.match(fn,/addEventListener\('pointerenter'/);assert.match(fn,/e\.pointerType!=='mouse'\|\|!hoverCapable\?\.matches\|\|reducedMotion\?\.matches/);
+ assert.match(fn,/addEventListener\('pointerenter'/);assert.match(fn,/e\.pointerType!=='mouse'\|\|reducedMotion\?\.matches/);
+ // A real mouse must not be blocked by the primary-pointer media query (false on touch-first/remote/headless machines).
+ assert.doesNotMatch(app,/hoverCapable|\(hover: hover\)|\(pointer: fine\)/);
  assert.match(fn,/setAttribute\('sandbox','allow-scripts'\)/);assert.doesNotMatch(fn,/allow-same-origin|allow-forms/);
  assert.match(fn,/addEventListener\('pointerleave',\(\)=>\{clearTimeout\(hoverTimer\);hoverPool\.prefer\(null\)\}\)/);
  assert.doesNotMatch(fn,/loader\.mount/);
@@ -33,4 +35,14 @@ test('detail stage shows the poster or a skeleton until the frame reports, witho
  const route=app.slice(app.indexOf('async function route(){'),app.indexOf("$('back').onclick"));assert.match(route,/setDemoPoster\(summary\)/);
  const frozen=app.slice(app.indexOf("if($('demo').dataset.preview===active.preview)return;"),app.indexOf('async function loadCode('));assert.doesNotMatch(frozen,/demo-poster|setDemoPoster/);
  assert.match(css,/#demo\[data-preview-state="?unverified"?\]~#demo-poster|#demo\[data-preview-state=unverified\]~#demo-poster|#demo\[data-preview-state="unverified"\] ~ #demo-poster/);
+});
+
+test('formal items get their preview path from items.json, since the light catalog.json omits it (hover preview needs x.preview)',()=>{
+ const catalog=JSON.parse(read('catalog.json')),full=JSON.parse(read('items.json'));
+ assert.ok(catalog.every(x=>x.preview===undefined),'catalog.json stays light');
+ assert.ok(full.every(x=>typeof x.preview==='string'&&x.preview),'every formal item records a preview');
+ assert.match(app,/if\(x\.preview===undefined&&f\.preview!==undefined\)x\.preview=f\.preview/);
+ // runtime too: without it featured items fall back to the shared featured-v1 runtime and the hover frame errors.
+ assert.match(app,/if\(x\.runtime===undefined&&f\.runtime!==undefined\)x\.runtime=f\.runtime/);assert.ok(JSON.parse(read('catalog.json')).every(x=>x.runtime===undefined));
+ assert.ok(app.indexOf('x.preview=f.preview')<app.indexOf('function render('),'preview is filled before the first render');
 });
