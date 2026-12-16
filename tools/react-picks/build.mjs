@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Bundle upstream React sources (installed from each upstream lockfile, outside this repo) into static site previews.
-// Usage: node tools/react-picks/build.mjs <react-build-root>
+// Usage: node tools/react-picks/build.mjs <react-build-root> [specs.json] [batch-dir-name] [entries-out.json]
+// Defaults rebuild the original react-picks-20261216 batch from tools/react-picks/specs.json.
 import {readFile,writeFile,mkdir,rm,copyFile,readdir,stat} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {join,resolve,dirname,relative,basename} from 'node:path';
@@ -9,9 +10,11 @@ import {splitBundle} from './split-bundle.mjs';
 import {execFileSync} from 'node:child_process';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const buildRoot=resolve(process.argv[2]||'');
-const specs=JSON.parse(await readFile(join(root,'tools/react-picks/specs.json'),'utf8'));
+const specs=JSON.parse(await readFile(process.argv[3]?resolve(process.argv[3]):join(root,'tools/react-picks/specs.json'),'utf8'));
+const batchName=process.argv[4]||'react-picks-20261216',entriesOut=process.argv[5]?resolve(process.argv[5]):join(root,'tools/x-picks/react-entries.json');
+if(!/^[a-z0-9-]+$/.test(batchName))throw Error('bad batch name');
 const esbuild=join(buildRoot,'ui/node_modules/.bin/esbuild');
-const outRoot=join(root,'apps/atlas-sample/batches/react-picks-20261216'),rel='batches/react-picks-20261216';
+const outRoot=join(root,'apps/atlas-sample/batches',batchName),rel='batches/'+batchName;
 await rm(outRoot,{recursive:true,force:true});await mkdir(outRoot,{recursive:true});
 const entries=[],isolated=[];
 function zip(target,files){execFileSync('python3',['-c',"import sys,json,zipfile\nfiles=json.loads(sys.stdin.read())\nwith zipfile.ZipFile(sys.argv[1],'w',zipfile.ZIP_DEFLATED) as z:\n  for name,path in files:\n    info=zipfile.ZipInfo(name,(2026,12,16,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o644<<16\n    z.writestr(info,open(path,'rb').read())",target],{input:JSON.stringify(files)})}
@@ -21,6 +24,7 @@ for(const s of specs.items){
  const lib=specs.libs[s.lib],repoDir=join(buildRoot,lib.dir),sha=execFileSync('git',['rev-parse','HEAD'],{cwd:repoDir,encoding:'utf8'}).trim();
  const slug=s.id.replace(':','-'),out=join(outRoot,slug);
  try{
+  if(s.customFile)s.custom=await readFile(join(root,s.customFile),'utf8');
   let srcFiles=s.files||[];
   for(const f of srcFiles)if(!existsSync(join(repoDir,f)))throw Error('missing upstream file '+f);
   let entryDir,entrySrc;
@@ -41,12 +45,15 @@ for(const s of specs.items){
   const depList=[...deps.values()].sort((a,b)=>a.name.localeCompare(b.name));
   const firstParty=Object.keys(m.inputs).filter(i=>!i.includes('node_modules')&&!i.includes('__uivault_entry')).map(i=>relative(repoDir,join(entryDir,i)));
   if(!s.files)srcFiles=firstParty.filter(f=>!f.startsWith('..'));
+  if(s.extraOriginals)srcFiles=[...new Set([...srcFiles,...s.extraOriginals])];
+  if(s.cssFromHtml){const h=await readFile(join(repoDir,s.cssFromHtml),'utf8');await writeFile(join(out,'runtime.css'),[...h.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n'));if(!srcFiles.includes(s.cssFromHtml))srcFiles.push(s.cssFromHtml)}
+  if(s.extraCss){const prev=existsSync(join(out,'runtime.css'))?await readFile(join(out,'runtime.css'),'utf8'):'';await writeFile(join(out,'runtime.css'),prev+(prev?'\n':'')+'/* UI Vault demo styles: '+s.extraCss+' */\n'+await readFile(join(root,s.extraCss),'utf8'))}
   for(const f of srcFiles){const d=join(out,'originals',f);await mkdir(dirname(d),{recursive:true});await copyFile(join(repoDir,f),d)}
   for(const l of [...lib.licenseFiles,...(s.assetLicenseFiles||[])]){await mkdir(dirname(join(out,l)),{recursive:true});await copyFile(join(repoDir,l),join(out,l))}
   await writeFile(join(out,'entry.tsx'),entrySrc);
-  const third='# 构建产物依赖许可（由 esbuild metafile 生成）\n\n上游 '+lib.repo+' @ '+sha+'，许可 '+lib.license+'（见 '+lib.licenseFiles.join(', ')+'）。\n\n## 打包进 runtime.js 的第三方包\n\n| 包 | 版本 | 许可（package.json） |\n|---|---|---|\n'+depList.map(d=>'| '+d.name+' | '+d.version+' | '+d.license+' |').join('\n')+'\n\n## 打包进的上游一方源码\n\n'+firstParty.map(f=>'- '+f).join('\n')+'\n';
+  const third='# 构建产物依赖许可（由 esbuild metafile 生成）\n\n上游 '+lib.repo+' @ '+sha+'，许可 '+lib.license+'（见 '+lib.licenseFiles.join(', ')+'）。\n\n## 打包进 runtime.js 的第三方包\n\n| 包 | 版本 | 许可（package.json） |\n|---|---|---|\n'+depList.map(d=>'| '+d.name+' | '+d.version+' | '+d.license+' |').join('\n')+(s.vendored?.length?'\n\n## 上游仓库自带的第三方文件（随上游一方源码打包）\n\n| 文件 | 项目 | 许可 |\n|---|---|---|\n'+s.vendored.map(v=>'| '+v.file+' | '+v.name+' | '+v.license+' |').join('\n'):'')+'\n\n## 打包进的上游一方源码\n\n'+firstParty.map(f=>'- '+f).join('\n')+'\n';
   await writeFile(join(out,'THIRD-PARTY.md'),third);
-  let bodyHtml=s.bodyFile?(await readFile(join(repoDir,s.bodyFile),'utf8')).trim():'<div id="root"'+(s.wrapStyle?' style="'+s.wrapStyle+'"':'')+'></div>';
+  let bodyHtml=s.body!==undefined?s.body:s.bodyFile?(await readFile(join(repoDir,s.bodyFile),'utf8')).trim():'<div id="root"'+(s.wrapStyle?' style="'+s.wrapStyle+'"':'')+'></div>';
   const inlined=[];const publicDir=s.publicDir?join(repoDir,s.publicDir):null;
   if(publicDir){const refs=[...new Set([...bodyHtml.matchAll(/(?:src|href)="(\/[^"\/][^"]*)"/g)].map(m=>m[1]))];
    for(const ref of refs){const file=join(publicDir,ref);if(!existsSync(file))throw Error('root-relative asset not found upstream: '+ref);const ext=ref.split('.').pop().toLowerCase();const mime={webp:'image/webp',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',svg:'image/svg+xml',gif:'image/gif',avif:'image/avif'}[ext];if(!mime)throw Error('unsupported asset '+ref);
@@ -61,8 +68,8 @@ for(const s of specs.items){
   const zipFiles=[['index.html',join(out,'index.html')],...(chunks||['runtime.js']).map(n=>[n,join(out,n)]),['runtime.css',join(out,'runtime.css')],['entry.tsx',join(out,'entry.tsx')],['THIRD-PARTY.md',join(out,'THIRD-PARTY.md')],['SOURCE.txt',join(out,'SOURCE.txt')],...lib.licenseFiles.map(l=>[l,join(out,l)]),...srcFiles.map(f=>['originals/'+f,join(out,'originals',f)]),...(s.assetLicenseFiles||[]).map(l=>[l,join(out,l)]),...inlined.map(f=>['originals/'+f,join(out,'originals',f)])];
   zip(join(out,'bundle.zip'),zipFiles);
   const code=srcFiles.find(f=>/\.(tsx|jsx)$/.test(f))||srcFiles[0];
-  entries.push({id:s.id,title:s.title,source:lib.source,license:lib.license,licenseStatus:lib.licenseStatus,...(lib.licenseNote?{licenseNote:lib.licenseNote}:{}),...(chunks?{runtime:{scripts:chunks}}:{ }),...(inlined.length?{inlinedAssets:inlined}:{}),entryType:'source',upstream:lib.repo+'/blob/'+sha+'/'+code,website:lib.repo,revision:sha,category:s.category,format:'组件与效果',kind:'组件',preview:rel+'/'+slug+'/index.html',code:rel+'/'+slug+'/originals/'+code,archive:rel+'/'+slug+'/bundle.zip',description:s.title+'：上游原样源码经其锁文件安装后用 esbuild 打包的站内可操作预览（'+depList.length+' 个第三方包随包，许可见 THIRD-PARTY.md）。',behavior:'运行上游组件的构建产物；'+(s.props&&s.props!=='{}'?'演示参数为本站填写。':'使用上游示例默认内容。'),gaps:['尚未做真实浏览器视觉与交互验收；不计入正式合格数。','构建为本站用 esbuild 单文件打包，非上游官方发布产物。'].concat(lib.licenseStatus==='受限'?['许可受限：'+lib.license+'，仅作个人参考，不得作为商品再售。']:[]).concat(s.note?[s.note]:[]),thirdParty:depList,citations:[lib.cite]});
- }catch(e){isolated.push({id:s.id,name:s.title,repo:lib.repo,license:lib.license,post:lib.cite.post,reason:'构建失败：'+String(e.stderr||e.message).replace(/\s+/g,' ').slice(0,300)})}
+  entries.push({id:s.id,title:s.title,source:lib.source,license:lib.license,licenseStatus:lib.licenseStatus,...(lib.licenseNote?{licenseNote:lib.licenseNote}:{}),...(chunks?{runtime:{scripts:chunks}}:{ }),...(inlined.length?{inlinedAssets:inlined}:{}),entryType:'source',upstream:lib.repo+'/blob/'+sha+'/'+code,website:lib.repo,revision:sha,category:s.category,format:'组件与效果',kind:'组件',preview:rel+'/'+slug+'/index.html',code:rel+'/'+slug+'/originals/'+code,archive:rel+'/'+slug+'/bundle.zip',description:s.title+'：上游原样源码经其锁文件安装后用 esbuild 打包的站内可操作预览（'+depList.length+' 个第三方包随包，许可见 THIRD-PARTY.md）。',behavior:'运行上游组件的构建产物；'+(s.props&&s.props!=='{}'?'演示参数为本站填写。':'使用上游示例默认内容。'),gaps:(specs.gapsBase||['尚未做真实浏览器视觉与交互验收；不计入正式合格数。','构建为本站用 esbuild 单文件打包，非上游官方发布产物。']).concat(lib.licenseStatus==='受限'?['许可受限：'+lib.license+'，仅作个人参考，不得作为商品再售。']:[]).concat(s.note?[s.note]:[]),thirdParty:depList,...(s.vendored?.length?{vendored:s.vendored}:{}),...(s.customFile?{demoSource:s.customFile}:{}),citations:s.cite?[s.cite]:[lib.cite]});
+ }catch(e){isolated.push({id:s.id,name:s.title,repo:lib.repo,license:lib.license,post:(s.cite||lib.cite).post,reason:'构建失败：'+String(e.stderr||e.message).replace(/\s+/g,' ').slice(0,300)})}
 }
-await writeFile(join(root,'tools/x-picks/react-entries.json'),JSON.stringify({entries,isolated},null,1)+'\n');
+await writeFile(entriesOut,JSON.stringify({entries,isolated},null,1)+'\n');
 console.log(JSON.stringify({built:entries.map(e=>e.id),isolated:isolated.map(i=>i.id+': '+i.reason.slice(0,160))},null,1));

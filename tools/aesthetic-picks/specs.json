@@ -1,0 +1,342 @@
+{
+ "gapsBase": [
+  "构建为本站用 esbuild 单文件打包，非上游官方发布产物。"
+ ],
+ "libs": {
+  "reactbits": {
+   "dir": "DavidHDev-react-bits",
+   "repo": "https://github.com/DavidHDev/react-bits",
+   "source": "React Bits",
+   "license": "MIT + Commons Clause",
+   "licenseStatus": "受限",
+   "licenseFiles": [
+    "LICENSE.md"
+   ],
+   "cite": {
+    "post": "2130145342028906831",
+    "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。"
+   }
+  },
+  "fluid": {
+   "dir": "../aesthetic-r9/src/PavelDoGreat-WebGL-Fluid-Simulation",
+   "repo": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+   "source": "WebGL Fluid Simulation",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2124865716721516648",
+    "quote": "WebGL Fluid → smoke and ink that really move"
+   }
+  },
+  "confetti": {
+   "dir": "../aesthetic-r9/src/catdad-canvas-confetti",
+   "repo": "https://github.com/catdad/canvas-confetti",
+   "source": "canvas-confetti",
+   "license": "ISC",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2126438593631596921",
+    "quote": "canvas-confetti - a confetti burst on every win"
+   }
+  },
+  "roughnotation": {
+   "dir": "../aesthetic-r9/src/rough-stuff-rough-notation",
+   "repo": "https://github.com/rough-stuff/rough-notation",
+   "source": "Rough Notation",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2126438593631596921",
+    "quote": "Rough Notation - hand-drawn circles and underlines that draw in"
+   }
+  },
+  "rough": {
+   "dir": "../aesthetic-r9/src/rough-stuff-rough",
+   "repo": "https://github.com/rough-stuff/rough",
+   "source": "Rough.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2124865716721516648",
+    "quote": "Rough.js → gives anything a hand-drawn feel"
+   }
+  },
+  "numberflow": {
+   "dir": "../aesthetic-r9/src/barvian-number-flow",
+   "repo": "https://github.com/barvian/number-flow",
+   "source": "NumberFlow",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE.md"
+   ],
+   "cite": {
+    "post": "2126438593631596921",
+    "quote": "NumberFlow - prices and stats that roll like a slot machine"
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "reactbits:silk",
+   "lib": "reactbits",
+   "title": "React Bits Silk 丝绸流光背景",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/Silk",
+   "module": "src/content/Backgrounds/Silk/Silk.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:iridescence",
+   "lib": "reactbits",
+   "title": "React Bits Iridescence 虹彩背景（随鼠标流动）",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/Iridescence",
+   "module": "src/content/Backgrounds/Iridescence/Iridescence.jsx",
+   "exportName": "default",
+   "props": "{mouseReact:true}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:threads",
+   "lib": "reactbits",
+   "title": "React Bits Threads 丝线波动背景",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/Threads",
+   "module": "src/content/Backgrounds/Threads/Threads.jsx",
+   "exportName": "default",
+   "props": "{enableMouseInteraction:true}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:liquidchrome",
+   "lib": "reactbits",
+   "title": "React Bits LiquidChrome 液态金属背景",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/LiquidChrome",
+   "module": "src/content/Backgrounds/LiquidChrome/LiquidChrome.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:balatro",
+   "lib": "reactbits",
+   "title": "React Bits Balatro 迷幻漩涡背景",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/Balatro",
+   "module": "src/content/Backgrounds/Balatro/Balatro.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:galaxy",
+   "lib": "reactbits",
+   "title": "React Bits Galaxy 星河背景",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/Galaxy",
+   "module": "src/content/Backgrounds/Galaxy/Galaxy.jsx",
+   "exportName": "default",
+   "props": "{mouseRepulsion:true}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:lightning",
+   "lib": "reactbits",
+   "title": "React Bits Lightning 闪电背景",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/Lightning",
+   "module": "src/content/Backgrounds/Lightning/Lightning.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:letterglitch",
+   "lib": "reactbits",
+   "title": "React Bits LetterGlitch 字符故障墙",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/LetterGlitch",
+   "module": "src/content/Backgrounds/LetterGlitch/LetterGlitch.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:liquidether",
+   "lib": "reactbits",
+   "title": "React Bits LiquidEther 液态以太（鼠标搅动流体）",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/LiquidEther",
+   "module": "src/content/Backgrounds/LiquidEther/LiquidEther.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:faultyterminal",
+   "lib": "reactbits",
+   "title": "React Bits FaultyTerminal 故障终端屏",
+   "category": "视觉与动效",
+   "dir": "src/content/Backgrounds/FaultyTerminal",
+   "module": "src/content/Backgrounds/FaultyTerminal/FaultyTerminal.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:fuzzytext",
+   "lib": "reactbits",
+   "title": "React Bits FuzzyText 毛边抖动文字",
+   "category": "视觉与动效",
+   "dir": "src/content/TextAnimations/FuzzyText",
+   "module": "src/content/TextAnimations/FuzzyText/FuzzyText.jsx",
+   "exportName": "default",
+   "props": "{children:'UI VAULT',color:'#ffffff'}",
+   "wrapStyle": "min-height:100vh;display:grid;place-items:center;background:#0b0b10;color:#fff;font-family:system-ui",
+   "extraCss": "tools/aesthetic-picks/demos/host-dark.css"
+  },
+  {
+   "id": "reactbits:glitchtext",
+   "lib": "reactbits",
+   "title": "React Bits GlitchText 故障错位文字",
+   "category": "视觉与动效",
+   "dir": "src/content/TextAnimations/GlitchText",
+   "module": "src/content/TextAnimations/GlitchText/GlitchText.jsx",
+   "exportName": "default",
+   "props": "{children:'GLITCH'}",
+   "wrapStyle": "min-height:100vh;display:grid;place-items:center;background:#0b0b10;color:#fff;font-family:system-ui"
+  },
+  {
+   "id": "reactbits:metaballs",
+   "lib": "reactbits",
+   "title": "React Bits MetaBalls 融球（跟随光标）",
+   "category": "视觉与动效",
+   "dir": "src/content/Animations/MetaBalls",
+   "module": "src/content/Animations/MetaBalls/MetaBalls.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "height:100vh;background:#07070b"
+  },
+  {
+   "id": "reactbits:electricborder",
+   "lib": "reactbits",
+   "title": "React Bits ElectricBorder 电流边框",
+   "category": "视觉与动效",
+   "dir": "src/content/Animations/ElectricBorder",
+   "module": "src/content/Animations/ElectricBorder/ElectricBorder.jsx",
+   "exportName": "default",
+   "props": "{children:<div style={{width:320,height:200,padding:28,boxSizing:'border-box',color:'#fff',fontFamily:'system-ui'}}><h3 style={{margin:0}}>Electric Border</h3><p style={{opacity:.7}}>SVG 噪声扰动的发光描边</p></div>}",
+   "wrapStyle": "min-height:100vh;display:grid;place-items:center;background:#0b0b10;color:#fff;font-family:system-ui"
+  },
+  {
+   "id": "reactbits:gooeynav",
+   "lib": "reactbits",
+   "title": "React Bits GooeyNav 黏液粒子导航",
+   "category": "导航与组织",
+   "dir": "src/content/Components/GooeyNav",
+   "module": "src/content/Components/GooeyNav/GooeyNav.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "min-height:100vh;display:grid;place-items:center;background:#0b0b10;color:#fff;font-family:system-ui"
+  },
+  {
+   "id": "reactbits:folder",
+   "lib": "reactbits",
+   "title": "React Bits Folder 展开文件夹",
+   "category": "展示与媒体",
+   "dir": "src/content/Components/Folder",
+   "module": "src/content/Components/Folder/Folder.jsx",
+   "exportName": "default",
+   "props": "{}",
+   "wrapStyle": "min-height:100vh;display:grid;place-items:center;background:#0b0b10;color:#fff;font-family:system-ui"
+  },
+  {
+   "id": "webgl-fluid:simulation",
+   "lib": "fluid",
+   "title": "WebGL 流体模拟（拖动搅出烟与墨）",
+   "category": "视觉与动效",
+   "entryDir": "",
+   "customFile": "tools/aesthetic-picks/demos/webgl-fluid.js",
+   "noReactMount": true,
+   "cssFromHtml": "index.html",
+   "body": "<canvas></canvas>\n<div class=\"promo\"><div class=\"promo-middle\"><div class=\"promo-content\"><div class=\"promo-header\"><span class=\"promo-close\">&times;</span></div><div class=\"promo-body\"><p>Try Fluid Simulation app!</p><div class=\"links-container\"><a class=\"link\" id=\"apple_link\"></a><a class=\"link\" id=\"google_link\"></a></div></div></div></div></div>",
+   "wrapStyle": "",
+   "vendored": [
+    {
+     "file": "dat.gui.min.js",
+     "name": "dat.GUI（Google Data Arts Team）",
+     "license": "Apache-2.0（文件头声明）"
+    }
+   ],
+   "note": "script.js 与 dat.gui.min.js 为上游原样文件；本站入口只补一个空的 ga() 以替代上游页面的 Google Analytics 脚本（预览不联网），并按上游 index.html 的 <body> 结构放置画布与（隐藏的）推广浮层，去掉了外链图片。上游的抖动纹理 LDR_LLL1_0.png 以相对路径加载，预览 CSP 只允许 data:/blob: 图片，因此该纹理不会加载。"
+  },
+  {
+   "id": "canvas-confetti:bursts",
+   "lib": "confetti",
+   "title": "canvas-confetti 彩纸礼花（烟花 / 星星 / 校旗）",
+   "category": "视觉与动效",
+   "entryDir": "src",
+   "customFile": "tools/aesthetic-picks/demos/confetti.js",
+   "noReactMount": true,
+   "body": "<main class=\"cc-stage\"><h1>canvas-confetti</h1><p>点按钮或在空白处点击，礼花从点击位置喷出。</p><div class=\"cc-row\"><button id=\"basic\" type=\"button\">Basic cannon</button><button id=\"fireworks\" type=\"button\">Fireworks</button><button id=\"stars\" type=\"button\">Stars</button><button id=\"pride\" type=\"button\">School pride</button><button id=\"emoji\" type=\"button\">Emoji 🦄</button></div><p id=\"status\" role=\"status\" aria-live=\"polite\"></p></main>",
+   "wrapStyle": "",
+   "extraCss": "tools/aesthetic-picks/demos/confetti.css",
+   "note": "演示按钮与配方取自上游 README 的示例写法，由本站写成 demo（tools/aesthetic-picks/demos/confetti.js）；src/confetti.js 为上游原样。"
+  },
+  {
+   "id": "rough-notation:annotations",
+   "lib": "roughnotation",
+   "title": "Rough Notation 手绘批注（下划线 / 圈 / 框 / 高亮）",
+   "category": "视觉与动效",
+   "entryDir": "src",
+   "customFile": "tools/aesthetic-picks/demos/rough-notation.js",
+   "noReactMount": true,
+   "body": "<article class=\"rn-page\"><h1>Rough Notation</h1><p>It draws a <span id=\"u\">hand-drawn underline</span>, a <span id=\"b\">sketchy box</span>, and can <span id=\"c\">circle</span> any word.</p><p>It can also <span id=\"h\">highlight a phrase</span>, <span id=\"s\">strike through</span> a mistake, mark something as <span id=\"x\">crossed off</span>, or wrap a <span id=\"k\">whole sentence in brackets</span>.</p><p><button id=\"replay\" type=\"button\">重新绘制</button> <small>把鼠标移到任一标注上会单独重画。</small></p></article>",
+   "wrapStyle": "",
+   "extraCss": "tools/aesthetic-picks/demos/rough-notation.css",
+   "note": "演示文字与按钮由本站撰写（tools/aesthetic-picks/demos/rough-notation.js）；src/ 下的 rough-notation 源码与 roughjs 依赖为上游原样/锁文件安装。"
+  },
+  {
+   "id": "roughjs:sketch-shapes",
+   "lib": "rough",
+   "title": "Rough.js 手绘草图画板（7 种填充）",
+   "category": "视觉与动效",
+   "entryDir": "src",
+   "customFile": "tools/aesthetic-picks/demos/roughjs.js",
+   "noReactMount": true,
+   "body": "<main class=\"rj-page\"><canvas id=\"board\" width=\"980\" height=\"600\" aria-label=\"Rough.js 手绘图形\"></canvas><div class=\"rj-controls\"><label>潦草度 <input id=\"roughness\" type=\"range\" min=\"0\" max=\"4\" step=\"0.1\" value=\"1.4\"></label><button id=\"reseed\" type=\"button\">重新抖动</button><span id=\"status\" role=\"status\" aria-live=\"polite\"></span></div></main>",
+   "wrapStyle": "",
+   "extraCss": "tools/aesthetic-picks/demos/roughjs.css",
+   "note": "画板内容与控件由本站撰写（tools/aesthetic-picks/demos/roughjs.js）；src/ 下的 Rough.js 源码为上游原样。"
+  },
+  {
+   "id": "number-flow:odometer",
+   "lib": "numberflow",
+   "title": "NumberFlow 数字滚动（价格 / 人数 / 百分比）",
+   "category": "数据与状态",
+   "entryDir": "packages/number-flow/src",
+   "customFile": "tools/aesthetic-picks/demos/number-flow.js",
+   "noReactMount": true,
+   "body": "<main class=\"nf-page\"><section class=\"nf-card\"><span class=\"nf-label\">Price</span><number-flow class=\"nf-num\"></number-flow></section><section class=\"nf-card\"><span class=\"nf-label\">Users</span><number-flow class=\"nf-num\"></number-flow></section><section class=\"nf-card\"><span class=\"nf-label\">Conversion</span><number-flow class=\"nf-num\"></number-flow></section><button id=\"shuffle\" type=\"button\">换一组数字</button></main>",
+   "wrapStyle": "",
+   "extraCss": "tools/aesthetic-picks/demos/number-flow.css",
+   "note": "三张数字卡与按钮由本站撰写（tools/aesthetic-picks/demos/number-flow.js），每 2.4 秒自动换数；packages/number-flow/src 为上游原样，依赖经上游 pnpm 锁文件安装。"
+  }
+ ]
+}

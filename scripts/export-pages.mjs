@@ -4,6 +4,7 @@ import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import {hasLocalPath} from './local-paths.mjs';
+import {findBrokenRelativeLinks} from './relative-links.mjs';
 import {collectionAccountingFrom} from '../apps/atlas-sample/collection-accounting.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export async function exportPages(output,basePath='/UI-Vault/') {
@@ -28,11 +29,14 @@ export async function exportPages(output,basePath='/UI-Vault/') {
   for(const x of candidates)if(x.preview)await lstat(join(output,x.preview));
   const picksSummary=await validatePicks(output);
   const leaks=await scanLocalPaths(output);if(leaks.length)throw Error('Internal path in published files: '+leaks.slice(0,5).join(', ')+(leaks.length>5?' …+'+(leaks.length-5):''));
+  const broken=await findBrokenRelativeLinks(output);if(broken.length)throw Error('Broken relative links in published pages: '+broken.slice(0,5).join(', ')+(broken.length>5?' …+'+(broken.length-5):''));
   const ledger=JSON.parse(await readFile(join(output,'COLLECTION-LEDGER.json'),'utf8'));
   const accounting=collectionAccountingFrom(candidates,ledger);
   if(accounting.oldSourceReconnects!==ledger.accounts.oldSourceReconnects||accounting.duplicateOriginalExclusions!==ledger.accounts.duplicateOriginalExclusions||accounting.novelSourceIdentityUpperBound!==ledger.accounts.novelSourceIdentityUpperBound||accounting.verifiedNewIndependentUIs!==ledger.accounts.verifiedNewIndependentUIs)throw Error('Export collection accounting does not match ledger');
   const version={candidates:candidates.length,unverifiedPreviews:candidates.filter(x=>x.preview).length,codeSha:sha,basePath,materials:items.length,posters,listPreviewMode:'poster-or-bounded-live',maxLiveCards:1,worktreeDirty,collectionAccounting:{newCatalogConnects:accounting.newCatalogConnects,oldSourceReconnects:accounting.oldSourceReconnects,duplicateOriginalExclusions:accounting.duplicateOriginalExclusions,novelSourceIdentityUpperBound:accounting.novelSourceIdentityUpperBound,verifiedNewIndependentUIs:accounting.verifiedNewIndependentUIs,verifiedNewIndependentRecords:accounting.verifiedNewIndependentRecords.map((r)=>({id:r.id,sourceCommit:r.sourceCommit,scope:r.scope,exclusions:r.exclusions})),covers:accounting.covers,browserVisualQA:accounting.browserVisualQA,note:'candidates and unverifiedPreviews are catalog record counts, not the new-original identity upper bound; verifiedNewIndependentUIs counts named limited-scope records only'}};
   version.xPicks=picksSummary;
+  const aes=ledger.aestheticFormalAcceptance;if(aes){const ids=new Set(candidates.map(x=>x.id));if(!Array.isArray(aes.records)||aes.records.length!==ledger.accounts.aestheticFormalAccepted||aes.records.some(r=>!ids.has(r.id)))throw Error('aesthetic formal acceptance does not match its records');version.formalAcceptance={standard:aes.standard,since:aes.since,accepted:aes.records.length,independentHumanReview:aes.independentHumanReview,report:aes.report,note:'formal count under the 2026-12-16 aesthetic standard: automated reproducible checks passed; independent human review not run'}}
+  version.brokenRelativeLinks=0;
   await writeFile(join(output,'version.json'),JSON.stringify(version,null,2)+'\n');
   await writeFile(join(output,'.nojekyll'),'');
   return version;

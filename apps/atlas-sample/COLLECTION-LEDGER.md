@@ -32,3 +32,7 @@
 - Tabler 不透明沙箱 `localStorage` 走单一内存降级适配，不加 `allow-same-origin`，不把平台判成功。
 - 实际编译依赖保存完整原许可证；字体/图/商标 Unknown 保留。
 - 21 个旧源补接批次补了与包/源码/运行绑定的真实 manifest。
+
+<!-- aesthetic-formal:start（由 tools/aesthetic-picks/assemble.mjs 生成）-->
+**正式口径（新，自 2026-12-16 起）**：按「美观特别」新门槛验收通过 21 条（React Bits 16、WebGL Fluid Simulation 1、canvas-confetti 1、Rough Notation 1、Rough.js 1、NumberFlow 1；许可 受限 16、明确开源 5），全部在候选目录批次 `aesthetic-x-20261216`，见 `reports/aesthetic-20261216/ACCEPTANCE.md`。旧口径 40 条已于 2026-12-16 21:16 删除，不并入。**独立人工验收尚未进行**，本口径只表示可复现自动检查通过。
+<!-- aesthetic-formal:end -->

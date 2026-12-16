@@ -39,3 +39,7 @@
 - 搜索支持多个关键词（空格或 + 分隔）：优先显示同时包含全部关键词的条目；没有时列出包含任一关键词的条目，命中词多的排前，并在搜索框下提示。
 - 筛选、分类、搜索和页码写在网址 hash 里，可直接分享；站内跳转和前进后退无需刷新即生效。
 - 列表卡片最多同时运行一个隔离预览；进入详情后才可交互。
+
+<!-- aesthetic-formal:start（由 tools/aesthetic-picks/assemble.mjs 生成）-->
+**正式口径（新，自 2026-12-16 起）**：按「美观特别」新门槛验收通过 21 条（React Bits 16、WebGL Fluid Simulation 1、canvas-confetti 1、Rough Notation 1、Rough.js 1、NumberFlow 1；许可 受限 16、明确开源 5），全部在候选目录批次 `aesthetic-x-20261216`，见 `reports/aesthetic-20261216/ACCEPTANCE.md`。旧口径 40 条已于 2026-12-16 21:16 删除，不并入。**独立人工验收尚未进行**，本口径只表示可复现自动检查通过。
+<!-- aesthetic-formal:end -->

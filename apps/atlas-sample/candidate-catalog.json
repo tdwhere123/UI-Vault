@@ -15274,5 +15274,1821 @@
     "runtime": {
       "assets": []
     }
+  },
+  {
+    "id": "reactbits:silk",
+    "title": "丝绸流光背景",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Backgrounds/Silk/Silk.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-silk/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-silk/originals/src/content/Backgrounds/Silk/Silk.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-silk/bundle.zip",
+    "description": "WebGL 着色器绘制的丝绸褶皱流光，缓慢起伏。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放；着色器参数为上游默认值。",
+    "styleTags": [
+      "光效",
+      "有机光晕"
+    ],
+    "interactionTags": [
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits Silk 丝绸流光背景",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-silk.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 11,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效/有机光晕",
+        "+4 动效/质感词 动效,webgl,光晕,光效"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:silk",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 11≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:iridescence",
+    "title": "随鼠标流动的虹彩背景",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Backgrounds/Iridescence/Iridescence.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-iridescence/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-iridescence/originals/src/content/Backgrounds/Iridescence/Iridescence.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-iridescence/bundle.zip",
+    "description": "虹彩着色器背景，随鼠标位置流动变色。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "移动鼠标，虹彩的流向随光标变化。",
+    "styleTags": [
+      "光效"
+    ],
+    "interactionTags": [
+      "光标跟随"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits Iridescence 虹彩背景（随鼠标流动）",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-iridescence.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效",
+        "+2 动效/质感词 动效,光效"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:iridescence",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:threads",
+    "title": "丝线波动背景",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Backgrounds/Threads/Threads.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-threads/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-threads/originals/src/content/Backgrounds/Threads/Threads.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-threads/bundle.zip",
+    "description": "数十条正弦丝线随时间波动，鼠标靠近时丝线被拨动。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "移动鼠标拨动丝线。",
+    "styleTags": [
+      "几何空间"
+    ],
+    "interactionTags": [
+      "光标跟随"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits Threads 丝线波动背景",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-threads.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 8,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 几何空间",
+        "+1 动效/质感词 动效"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:threads",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 8≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:liquidchrome",
+    "title": "液态金属背景",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Backgrounds/LiquidChrome/LiquidChrome.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-liquidchrome/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-liquidchrome/originals/src/content/Backgrounds/LiquidChrome/LiquidChrome.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-liquidchrome/bundle.zip",
+    "description": "液态金属质感的着色器背景，鼠标拂过产生涟漪。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "移动鼠标，金属表面随光标起伏。",
+    "styleTags": [
+      "光效",
+      "物理拟态"
+    ],
+    "interactionTags": [
+      "光标跟随"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits LiquidChrome 液态金属背景",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-liquidchrome.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 11,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效/物理拟态",
+        "+4 动效/质感词 动效,光效,拟态,物理"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:liquidchrome",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 11≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:balatro",
+    "title": "迷幻漩涡背景",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Backgrounds/Balatro/Balatro.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-balatro/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-balatro/originals/src/content/Backgrounds/Balatro/Balatro.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-balatro/bundle.zip",
+    "description": "迷幻漩涡着色器（致敬游戏 Balatro 的背景），色带随鼠标旋转。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "移动鼠标，漩涡随光标转动。",
+    "styleTags": [
+      "有机光晕",
+      "像素字符"
+    ],
+    "interactionTags": [
+      "光标跟随"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits Balatro 迷幻漩涡背景",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-balatro.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 11,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 有机光晕/像素字符",
+        "+4 动效/质感词 动效,光晕,像素,游戏"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:balatro",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 11≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:galaxy",
+    "title": "星河背景",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Backgrounds/Galaxy/Galaxy.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-galaxy/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-galaxy/originals/src/content/Backgrounds/Galaxy/Galaxy.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-galaxy/bundle.zip",
+    "description": "粒子星河着色器，星点闪烁、缓慢旋转，并被光标推开。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "移动鼠标，星点被光标排开。",
+    "styleTags": [
+      "光效",
+      "空间感"
+    ],
+    "interactionTags": [
+      "光标跟随"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits Galaxy 星河背景",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-galaxy.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 11,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效/空间感",
+        "+4 动效/质感词 动效,粒子,光效,闪烁"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:galaxy",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 11≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:lightning",
+    "title": "闪电背景",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Backgrounds/Lightning/Lightning.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-lightning/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-lightning/originals/src/content/Backgrounds/Lightning/Lightning.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-lightning/bundle.zip",
+    "description": "着色器生成的分叉闪电，持续闪烁。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放。",
+    "styleTags": [
+      "光效"
+    ],
+    "interactionTags": [
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits Lightning 闪电背景",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-lightning.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 10,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效",
+        "+3 动效/质感词 动效,光效,闪烁"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:lightning",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 10≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:letterglitch",
+    "title": "字符故障墙",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Backgrounds/LetterGlitch/LetterGlitch.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-letterglitch/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-letterglitch/originals/src/content/Backgrounds/LetterGlitch/LetterGlitch.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-letterglitch/bundle.zip",
+    "description": "整屏字符矩阵不断故障跳变，四周带暗角。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放。",
+    "styleTags": [
+      "像素字符"
+    ],
+    "interactionTags": [
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits LetterGlitch 字符故障墙",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-letterglitch.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 10,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 像素字符",
+        "+3 动效/质感词 动效,像素,glitch"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:letterglitch",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 10≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:liquidether",
+    "title": "鼠标搅动的液态以太",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Backgrounds/LiquidEther/LiquidEther.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-liquidether/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-liquidether/originals/src/content/Backgrounds/LiquidEther/LiquidEther.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-liquidether/bundle.zip",
+    "description": "基于流体求解的液态以太，鼠标移动搅动彩色流体。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "移动鼠标搅动流体；静止时自动漂移。",
+    "styleTags": [
+      "有机光晕",
+      "物理拟态"
+    ],
+    "interactionTags": [
+      "光标跟随"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits LiquidEther 液态以太（鼠标搅动流体）",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-liquidether.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 11,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 有机光晕/物理拟态",
+        "+4 动效/质感词 动效,光晕,拟态,物理"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:liquidether",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 11≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:faultyterminal",
+    "title": "故障终端屏",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Backgrounds/FaultyTerminal/FaultyTerminal.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-faultyterminal/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-faultyterminal/originals/src/content/Backgrounds/FaultyTerminal/FaultyTerminal.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-faultyterminal/bundle.zip",
+    "description": "复古 CRT 故障终端：扫描线、字符网格与噪点闪动。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放；鼠标会让字符网格产生扰动。",
+    "styleTags": [
+      "像素字符"
+    ],
+    "interactionTags": [
+      "光标跟随"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits FaultyTerminal 故障终端屏 retro 复古",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-faultyterminal.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 11,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 像素字符",
+        "+4 动效/质感词 动效,像素,复古,retro"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:faultyterminal",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 11≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:fuzzytext",
+    "title": "毛边抖动文字",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/TextAnimations/FuzzyText/FuzzyText.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "文字动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-fuzzytext/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-fuzzytext/originals/src/content/TextAnimations/FuzzyText/FuzzyText.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-fuzzytext/bundle.zip",
+    "description": "Canvas 逐行扰动的毛边抖动文字，悬停时抖动加剧。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "把鼠标移到文字上，抖动加剧。",
+    "styleTags": [
+      "像素字符"
+    ],
+    "interactionTags": [
+      "悬停"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits FuzzyText 毛边抖动文字",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-fuzzytext.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 10,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 像素字符",
+        "+3 动效/质感词 动效,canvas,像素"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:fuzzytext",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 10≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:glitchtext",
+    "title": "故障错位文字",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/TextAnimations/GlitchText/GlitchText.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "文字动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-glitchtext/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-glitchtext/originals/src/content/TextAnimations/GlitchText/GlitchText.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-glitchtext/bundle.zip",
+    "description": "RGB 分离的故障错位文字动画。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放。",
+    "styleTags": [
+      "像素字符"
+    ],
+    "interactionTags": [
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits GlitchText 故障错位文字",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-glitchtext.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 11,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 像素字符",
+        "+4 动效/质感词 动效,动画,像素,glitch"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:glitchtext",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 11≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:metaballs",
+    "title": "跟随光标的融球",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Animations/MetaBalls/MetaBalls.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261216/reactbits-metaballs/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-metaballs/originals/src/content/Animations/MetaBalls/MetaBalls.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-metaballs/bundle.zip",
+    "description": "WebGL 融球彼此吸附融合，其中一个球跟随光标。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "移动鼠标带动跟随球。",
+    "styleTags": [
+      "有机光晕"
+    ],
+    "interactionTags": [
+      "光标跟随"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits MetaBalls 融球（跟随光标）",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-metaballs.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 10,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 有机光晕",
+        "+3 动效/质感词 动效,webgl,光晕"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:metaballs",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 10≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:electricborder",
+    "title": "电流边框",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Animations/ElectricBorder/ElectricBorder.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "交互组件",
+    "preview": "batches/aesthetic-x-20261216/reactbits-electricborder/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-electricborder/originals/src/content/Animations/ElectricBorder/ElectricBorder.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-electricborder/bundle.zip",
+    "description": "SVG 噪声扰动的电流发光描边，沿卡片边缘持续游走。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放。",
+    "styleTags": [
+      "光效"
+    ],
+    "interactionTags": [
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "React Bits React Bits ElectricBorder 电流边框",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-electricborder.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 10,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效",
+        "+3 动效/质感词 动效,光效,发光"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:electricborder",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 10≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:gooeynav",
+    "title": "黏液粒子导航",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Components/GooeyNav/GooeyNav.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "导航与组织",
+    "format": "组件与效果",
+    "kind": "交互组件",
+    "preview": "batches/aesthetic-x-20261216/reactbits-gooeynav/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-gooeynav/originals/src/content/Components/GooeyNav/GooeyNav.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-gooeynav/bundle.zip",
+    "description": "点击导航项时迸出粒子，选中块以黏液滤镜过渡。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "点击任一导航项，看粒子迸发与黏液过渡。",
+    "styleTags": [
+      "有机光晕"
+    ],
+    "interactionTags": [
+      "点击"
+    ],
+    "purposeTags": [
+      "导航与组织"
+    ],
+    "keywords": "React Bits React Bits GooeyNav 黏液粒子导航 particle 粒子",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-gooeynav.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 风格标签 有机光晕",
+        "+4 动效/质感词 粒子,particle,光晕,粒"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:gooeynav",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "reactbits:folder",
+    "title": "展开文件夹",
+    "source": "React Bits",
+    "license": "MIT + Commons Clause",
+    "licenseStatus": "受限",
+    "entryType": "source",
+    "upstream": "https://github.com/DavidHDev/react-bits/blob/59448805081e58b811181878cbf90924fd4bfa74/src/content/Components/Folder/Folder.jsx",
+    "website": "https://github.com/DavidHDev/react-bits",
+    "revision": "59448805081e58b811181878cbf90924fd4bfa74",
+    "batch": "aesthetic-x-20261216",
+    "category": "展示与媒体",
+    "format": "组件与效果",
+    "kind": "交互组件",
+    "preview": "batches/aesthetic-x-20261216/reactbits-folder/index.html",
+    "code": "batches/aesthetic-x-20261216/reactbits-folder/originals/src/content/Components/Folder/Folder.jsx",
+    "archive": "batches/aesthetic-x-20261216/reactbits-folder/bundle.zip",
+    "description": "拟物文件夹，点击后纸张卡片弹出展开。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "点击文件夹打开或合上。",
+    "styleTags": [
+      "物理拟态",
+      "空间感"
+    ],
+    "interactionTags": [
+      "点击"
+    ],
+    "purposeTags": [
+      "展示与媒体"
+    ],
+    "keywords": "React Bits React Bits Folder 展开文件夹",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "许可受限：MIT + Commons Clause，仅作个人参考，不得作为商品再售。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。",
+      "许可受限：MIT + Commons Clause，可免费使用与改作，不得作为商品再售；ZIP 内附上游 LICENSE。"
+    ],
+    "thirdParty": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.26.0",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/zhouluobo/status/2130145342028906831",
+        "handle": "@zhouluobo",
+        "authorName": "zhouluobo",
+        "postedAt": "2026-12-08T03:40:00.000Z",
+        "quote": "动效和交互组件特别全，每个都给了 JS/TS 加 CSS/Tailwind 四种版本。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--reactbits-folder.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 8,
+      "threshold": 2,
+      "reasons": [
+        "+3 展示型来源 React Bits",
+        "+2 风格标签 物理拟态/空间感",
+        "+3 动效/质感词 拟态,纸张,物理"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "reactbits:folder",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 8≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "webgl-fluid:simulation",
+    "title": "拖动搅出烟与墨的流体模拟",
+    "source": "WebGL Fluid Simulation",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/a2d292931f19d9b3b9f564e23e6c32729d2121c3/dat.gui.min.js",
+    "website": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+    "revision": "a2d292931f19d9b3b9f564e23e6c32729d2121c3",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "动效库演示",
+    "preview": "batches/aesthetic-x-20261216/webgl-fluid-simulation/index.html",
+    "code": "batches/aesthetic-x-20261216/webgl-fluid-simulation/originals/dat.gui.min.js",
+    "archive": "batches/aesthetic-x-20261216/webgl-fluid-simulation/bundle.zip",
+    "description": "实时 WebGL 流体：拖动鼠标搅出烟雾与墨迹，带辉光与调参面板。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "按住鼠标拖动搅动流体；右上角面板可调参数。",
+    "styleTags": [
+      "光效",
+      "物理拟态"
+    ],
+    "interactionTags": [
+      "拖拽"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "WebGL Fluid Simulation WebGL 流体模拟（拖动搅出烟与墨） physics 物理",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "script.js 与 dat.gui.min.js 为上游原样文件；本站入口只补一个空的 ga() 以替代上游页面的 Google Analytics 脚本（预览不联网），并按上游 index.html 的 <body> 结构放置画布与（隐藏的）推广浮层，去掉了外链图片。上游的抖动纹理 LDR_LLL1_0.png 以相对路径加载，预览 CSP 只允许 data:/blob: 图片，因此该纹理不会加载。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "vendored": [
+      {
+        "file": "dat.gui.min.js",
+        "name": "dat.GUI（Google Data Arts Team）",
+        "license": "Apache-2.0（文件头声明）"
+      }
+    ],
+    "demoSource": "tools/aesthetic-picks/demos/webgl-fluid.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/0xsoul/status/2124865716721516648",
+        "handle": "@0xsoul",
+        "authorName": "soul",
+        "postedAt": "2026-11-23T14:00:39.000Z",
+        "quote": "WebGL Fluid → smoke and ink that really move",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--webgl-fluid-simulation.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效/物理拟态",
+        "+4 动效/质感词 动效,webgl,光效,拟态"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "webgl-fluid:simulation",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "canvas-confetti:bursts",
+    "title": "彩纸礼花（烟花、星星、校旗）",
+    "source": "canvas-confetti",
+    "license": "ISC",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/catdad/canvas-confetti/blob/20eebad51dde793070c373d594099a7ed8d96e22/src/confetti.js",
+    "website": "https://github.com/catdad/canvas-confetti",
+    "revision": "20eebad51dde793070c373d594099a7ed8d96e22",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "动效库演示",
+    "preview": "batches/aesthetic-x-20261216/canvas-confetti-bursts/index.html",
+    "code": "batches/aesthetic-x-20261216/canvas-confetti-bursts/originals/src/confetti.js",
+    "archive": "batches/aesthetic-x-20261216/canvas-confetti-bursts/bundle.zip",
+    "description": "Canvas 彩纸礼花：烟花、星星、校旗与 emoji 礼花，点击空白处从点击位置喷发。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "点上方五种礼花，或在空白处点击。",
+    "styleTags": [
+      "光效"
+    ],
+    "interactionTags": [
+      "点击"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "canvas-confetti canvas-confetti 彩纸礼花（烟花 / 星星 / 校旗） particle 粒子",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "演示按钮与配方取自上游 README 的示例写法，由本站写成 demo（tools/aesthetic-picks/demos/confetti.js）；src/confetti.js 为上游原样。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "demoSource": "tools/aesthetic-picks/demos/confetti.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/cryptowluha/status/2126438593631596921",
+        "handle": "@cryptowluha",
+        "authorName": "wluha",
+        "postedAt": "2026-11-27T22:10:42.000Z",
+        "quote": "canvas-confetti - a confetti burst on every win",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--canvas-confetti-bursts.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效",
+        "+4 动效/质感词 动效,粒子,particle,canvas"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "canvas-confetti:bursts",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "rough-notation:annotations",
+    "title": "手绘批注（下划线、圈、框、高亮）",
+    "source": "Rough Notation",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/rough-stuff/rough-notation/blob/668ba82ac89c903d6f59c9351b9b85855da9882c/src/model.ts",
+    "website": "https://github.com/rough-stuff/rough-notation",
+    "revision": "668ba82ac89c903d6f59c9351b9b85855da9882c",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "动效库演示",
+    "preview": "batches/aesthetic-x-20261216/rough-notation-annotations/index.html",
+    "code": "batches/aesthetic-x-20261216/rough-notation-annotations/originals/src/model.ts",
+    "archive": "batches/aesthetic-x-20261216/rough-notation-annotations/bundle.zip",
+    "description": "手绘下划线、圈、框、高亮依次“画”在文字上的动画。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开后依次画出 7 种标注；悬停任一标注单独重画，或点「重新绘制」。",
+    "styleTags": [
+      "纸张手绘"
+    ],
+    "interactionTags": [
+      "悬停",
+      "点击"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Rough Notation Rough Notation 手绘批注（下划线 / 圈 / 框 / 高亮）",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "演示文字与按钮由本站撰写（tools/aesthetic-picks/demos/rough-notation.js）；src/ 下的 rough-notation 源码与 roughjs 依赖为上游原样/锁文件安装。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [
+      {
+        "name": "path-data-parser",
+        "version": "0.1.0",
+        "license": "MIT"
+      },
+      {
+        "name": "roughjs",
+        "version": "4.3.1",
+        "license": "MIT"
+      }
+    ],
+    "demoSource": "tools/aesthetic-picks/demos/rough-notation.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/cryptowluha/status/2126438593631596921",
+        "handle": "@cryptowluha",
+        "authorName": "wluha",
+        "postedAt": "2026-11-27T22:10:42.000Z",
+        "quote": "Rough Notation - hand-drawn circles and underlines that draw in",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--rough-notation-annotations.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 纸张手绘",
+        "+4 动效/质感词 动效,动画,手绘,纸张"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "rough-notation:annotations",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "roughjs:sketch-shapes",
+    "title": "手绘草图画板（七种填充）",
+    "source": "Rough.js",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/rough-stuff/rough/blob/56a2762171b1294d643501e8d14f120db6b27bd7/src/fillers/scan-line-hachure.ts",
+    "website": "https://github.com/rough-stuff/rough",
+    "revision": "56a2762171b1294d643501e8d14f120db6b27bd7",
+    "batch": "aesthetic-x-20261216",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "动效库演示",
+    "preview": "batches/aesthetic-x-20261216/roughjs-sketch-shapes/index.html",
+    "code": "batches/aesthetic-x-20261216/roughjs-sketch-shapes/originals/src/fillers/scan-line-hachure.ts",
+    "archive": "batches/aesthetic-x-20261216/roughjs-sketch-shapes/bundle.zip",
+    "description": "手绘草图风格的 Canvas 图形，7 种填充，可调潦草度并重新抖动。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "拖动「潦草度」滑杆，或点画板重新抖动。",
+    "styleTags": [
+      "纸张手绘"
+    ],
+    "interactionTags": [
+      "点击"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Rough.js Rough.js 手绘草图画板（7 种填充） canvas",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "画板内容与控件由本站撰写（tools/aesthetic-picks/demos/roughjs.js）；src/ 下的 Rough.js 源码为上游原样。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [
+      {
+        "name": "hachure-fill",
+        "version": "0.5.2",
+        "license": "MIT"
+      },
+      {
+        "name": "path-data-parser",
+        "version": "0.1.0",
+        "license": "MIT"
+      },
+      {
+        "name": "points-on-curve",
+        "version": "0.2.0",
+        "license": "MIT"
+      },
+      {
+        "name": "points-on-path",
+        "version": "0.2.1",
+        "license": "MIT"
+      }
+    ],
+    "demoSource": "tools/aesthetic-picks/demos/roughjs.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/0xsoul/status/2124865716721516648",
+        "handle": "@0xsoul",
+        "authorName": "soul",
+        "postedAt": "2026-11-23T14:00:39.000Z",
+        "quote": "Rough.js → gives anything a hand-drawn feel",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--roughjs-sketch-shapes.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 纸张手绘",
+        "+4 动效/质感词 动效,canvas,手绘,纸张"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "roughjs:sketch-shapes",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "number-flow:odometer",
+    "title": "数字滚动（价格、人数、百分比）",
+    "source": "NumberFlow",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/packages/number-flow/src/util/dom.ts",
+    "website": "https://github.com/barvian/number-flow",
+    "revision": "c5906cf35c86583e756a6b91e043291c10b416e0",
+    "batch": "aesthetic-x-20261216",
+    "category": "数据与状态",
+    "format": "组件与效果",
+    "kind": "动效库演示",
+    "preview": "batches/aesthetic-x-20261216/number-flow-odometer/index.html",
+    "code": "batches/aesthetic-x-20261216/number-flow-odometer/originals/packages/number-flow/src/util/dom.ts",
+    "archive": "batches/aesthetic-x-20261216/number-flow-odometer/bundle.zip",
+    "description": "数字逐位滚动的动画（像老虎机滚轮），自动格式化货币、缩写与百分比。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "每 2.4 秒自动换数；也可点「换一组数字」。",
+    "styleTags": [],
+    "interactionTags": [
+      "自动播放",
+      "点击"
+    ],
+    "purposeTags": [
+      "数据与状态"
+    ],
+    "keywords": "NumberFlow NumberFlow 数字滚动（价格 / 人数 / 百分比） animation 动画",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261216/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "三张数字卡与按钮由本站撰写（tools/aesthetic-picks/demos/number-flow.js），每 2.4 秒自动换数；packages/number-flow/src 为上游原样，依赖经上游 pnpm 锁文件安装。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [
+      {
+        "name": "esm-env",
+        "version": "1.1.4",
+        "license": "MIT"
+      }
+    ],
+    "demoSource": "tools/aesthetic-picks/demos/number-flow.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/cryptowluha/status/2126438593631596921",
+        "handle": "@cryptowluha",
+        "authorName": "wluha",
+        "postedAt": "2026-11-27T22:10:42.000Z",
+        "quote": "NumberFlow - prices and stats that roll like a slot machine",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--number-flow-odometer.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 4,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+3 动效/质感词 动效,动画,animat"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261216/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "number-flow:odometer",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 4≥2，并通过 reports/aesthetic-20261216/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
   }
 ]
