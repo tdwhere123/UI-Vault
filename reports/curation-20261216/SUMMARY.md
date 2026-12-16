@@ -1,0 +1,164 @@
+# 质量门槛结果（生成）
+
+- 总数 1474，精选 536，正式合格但判为普通、待拍板 40，删除 898
+
+## 正式合格条目（40 条 ledger）中判为普通的
+
+- mantine-ui:actions-grid 操作网格卡片：得分 -2（门槛 2）：-2 组件库/模板来源 Mantine UI
+- mantine-ui:card-gradient 渐变边框卡片：得分 0（门槛 2）：-2 组件库/模板来源 Mantine UI；+2 动效/质感词 渐变,gradient
+- mantine-ui:cookies-banner 网站跟踪提示条：得分 -3（门槛 2）：-2 组件库/模板来源 Mantine UI；-1 基础组件词 按钮
+- mantine-ui:features-grid 单色图标功能介绍：得分 -2（门槛 2）：-2 组件库/模板来源 Mantine UI
+- mantine-ui:features-images 图像图标功能介绍：得分 -2（门槛 2）：-2 组件库/模板来源 Mantine UI
+- mantine-ui:features-title 带标题的功能介绍：得分 -2（门槛 2）：-2 组件库/模板来源 Mantine UI
+- mantine-ui:footer-centered 居中链接页脚：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 页脚,footer
+- mantine-ui:header-menu 带菜单的页头：得分 -2（门槛 2）：-2 组件库/模板来源 Mantine UI
+- mantine-ui:header-simple 简易页头：得分 -2（门槛 2）：-2 组件库/模板来源 Mantine UI
+- mantine-ui:hero-title 渐变标题主视觉区：得分 -1（门槛 2）：-2 组件库/模板来源 Mantine UI；+1 动效/质感词 渐变
+- mantine-ui:navbar-minimal 带提示的精简导航：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 tooltip,navbar
+- mantine-ui:navbar-segmented 分段控件导航：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 navbar,列表
+- mantine-ui:nothing-found-background 背景式 404 页面：得分 -2（门槛 2）：-2 组件库/模板来源 Mantine UI
+- mantine-ui:progress-card 进度卡片：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 进度条,progress
+- mantine-ui:authentication-title 带标题的登录表单：得分 -5（门槛 2）：-2 组件库/模板来源 Mantine UI；-3 基础组件词 表单,登录,注册
+- mantine-ui:contact-us 联系我们表单：得分 -3（门槛 2）：-2 组件库/模板来源 Mantine UI；-1 基础组件词 表单
+- mantine-ui:forgot-password 忘记密码表单：得分 -3（门槛 2）：-2 组件库/模板来源 Mantine UI；-1 基础组件词 表单
+- mantine-ui:get-in-touch-simple 简易留言表单：得分 -3（门槛 2）：-2 组件库/模板来源 Mantine UI；-1 基础组件词 表单
+- mantine-ui:stats-card 带进度的统计卡：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 统计卡,stats
+- mantine-ui:stats-controls 带控件的统计：得分 -3（门槛 2）：-2 组件库/模板来源 Mantine UI；-1 基础组件词 stats
+- mantine-ui:stats-grid 统计网格：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 统计卡,stats
+- mantine-ui:stats-group 分组统计：得分 -3（门槛 2）：-2 组件库/模板来源 Mantine UI；-1 基础组件词 stats
+- mantine-ui:stats-ring 环形进度统计：得分 -3（门槛 2）：-2 组件库/模板来源 Mantine UI；-1 基础组件词 stats
+- mantine-ui:stats-ring-card 环形进度统计卡：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 统计卡,stats
+- mantine-ui:stats-segments 分段统计：得分 -3（门槛 2）：-2 组件库/模板来源 Mantine UI；-1 基础组件词 stats
+- mantine-ui:switches-card 开关设置卡片：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 开关,设置
+- mantine-ui:dnd-list 可拖放列表：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 列表,list
+- mantine-ui:dnd-table 可拖放表格：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 表格,table
+- mantine-ui:table-of-contents-floating 浮动目录指示：得分 -3（门槛 2）：-2 组件库/模板来源 Mantine UI；-1 基础组件词 table
+- mantine-ui:table-reviews 带进度的评价表：得分 -3（门槛 2）：-2 组件库/模板来源 Mantine UI；-1 基础组件词 table
+- mantine-ui:table-scroll-area 固定表头表格：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 表格,table
+- hyperui:marketing-footers 站点页脚：得分 -4（门槛 2）：-2 组件库/模板来源 HyperUI；-2 基础组件词 页脚,footer
+- hyperui:application-stats 应用指标卡：得分 -3（门槛 2）：-2 组件库/模板来源 HyperUI；-1 基础组件词 stats
+- hyperui:application-empty-states 空状态提示：得分 -2（门槛 2）：-2 组件库/模板来源 HyperUI
+- daisyui:steps 步骤条：得分 -2（门槛 2）：-2 组件库/模板来源 daisyUI
+- hyperui:application-modals 对话框：得分 -4（门槛 2）：-2 组件库/模板来源 HyperUI；-2 基础组件词 modal,对话框
+- daisyui:accordion 问答手风琴：得分 -5（门槛 2）：-2 组件库/模板来源 daisyUI；-3 基础组件词 radio,手风琴,accordion
+- mantine-ui:double-navbar 双栏导航：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 navbar,后台
+- mantine-ui:footer-links 多栏链接页脚：得分 -4（门槛 2）：-2 组件库/模板来源 Mantine UI；-2 基础组件词 页脚,footer
+- mantine-ui:table-sort 可搜索排序表格：得分 -5（门槛 2）：-2 组件库/模板来源 Mantine UI；-3 基础组件词 表格,table,后台
+
+## 精选按来源
+
+- Kokonut UI：97
+- Animata：77
+- Looseleaf：39
+- Magic UI：38
+- Cult UI：29
+- Bencho：27
+- Uiverse Galaxy：23
+- SmoothUI：14
+- AI Canvas free library：12
+- Motion Primitives：10
+- Eldora UI：9
+- Matthew Blode Experiments：8
+- Motion Core：8
+- Fancy Components：7
+- Solid Glass：6
+- React Flow：5
+- Vercel Labs UI：5
+- React Bits：5
+- Cuicui：4
+- ElevenLabs UI：4
+- react-spring official demos：3
+- Orb UI：3
+- SpatialBoard：3
+- TentUI：3
+- UI Layouts：2
+- Beautiful UI：2
+- plop-ui：2
+- fluidkit：2
+- daisyUI：2
+- Libraries.dev：2
+- LekoArts：1
+- AI Canvas：1
+- Thinking Orbs：1
+- Meta AstryX：1
+- pqoqubbw / lucide-animated.com：1
+- WinBox：1
+- Mind Elixir：1
+- D3 Sankey：1
+- Shiki Magic Move：1
+- D3 Geo：1
+- Driver.js：1
+- Verlet.js：1
+- Mafs：1
+- Zdog：1
+- Apache ECharts：1
+- Paper.js：1
+- xterm.js：1
+- impress.js：1
+- Code Hike：1
+- Excalidraw：1
+- Pannellum：1
+- OpenSeadragon：1
+- speedscope：1
+- WGo.js：1
+- puck：1
+- ChatUI：1
+- reveal.js：1
+- Vanta：1
+- React Three CSG：1
+- Proton：1
+- Looper：1
+- meniscus-liquid-nav：1
+- skeuos-css：1
+- sketchbook-ui：1
+- wired-elements：1
+- 8bitcn-ui：1
+- 98.css：1
+- 7.css：1
+- TextCharacterAnimations：1
+- Neobrutalism Components：1
+- m4tt72 Terminal：1
+- Hugo Paper：1
+- LaTeX.css：1
+- Matter Tools：1
+- Meny：1
+- WebAudio TinySynth：1
+- oriDomi：1
+- Paperlab：1
+- augmented-ui：1
+- NES.css：1
+- BOOTSTRA.386：1
+- WaveDrom Editor：1
+- Piskel：1
+- css-doodle：1
+- siriwave：1
+- bubbly-bg：1
+- system.css：1
+- obnoxious.css：1
+- papercss：1
+- DoodleCSS：1
+- tufte-css：1
+- chart.xkcd：1
+- PSone.css：1
+- Nutshell：1
+- LOOPY：1
+- FieldPlay：1
+- vivus：1
+- OnScrollTypographyAnimations：1
+- Poline：1
+- Hanzi Writer：1
+- Tone.js：1
+- pizzicato：1
+- react-motion：1
+- three.js：1
+- Learn Git Branching：1
+- TensorFlow Playground：1
+- momentum-slider：1
+- iro.js：1
+- svg-filter-editor：1
+- Git History：1
+- Code Surfer：1
+- CindyJS：1
+- Aceternity UI：1
+- motionin.design：1
+- benday：1

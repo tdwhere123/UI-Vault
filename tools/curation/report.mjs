@@ -1,0 +1,22 @@
+// Generate reports/curation-20261216/ from scores + delete plan. Usage: node tools/curation/report.mjs <scores.json> <plan.json> <baselineSha>
+import fs from 'node:fs';import path from 'node:path';
+const ROOT=path.resolve(new URL('../..',import.meta.url).pathname),OUT=path.join(ROOT,'reports/curation-20261216');
+const [sf,pf,sha]=process.argv.slice(2);const rows=JSON.parse(fs.readFileSync(sf,'utf8')),plan=JSON.parse(fs.readFileSync(pf,'utf8'));
+const rules=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/curation/rules.json'),'utf8'));
+const A='apps/atlas-sample/',json=f=>JSON.parse(fs.readFileSync(path.join(ROOT,A,f),'utf8'));
+const raw=new Map();for(const x of [...json('items.json'),...json('candidate-catalog.json'),...json('x-picks.json').entries])if(!raw.has(x.id))raw.set(x.id,x);
+const SITE='https://tdwhere123.github.io/UI-Vault/#/item/',GH='https://github.com/tdwhere123/UI-Vault/blob/'+sha+'/';
+const reason=r=>(r.override?'人工修正：'+r.override+'；':'')+'得分 '+r.score+'（门槛 '+rules.threshold+'）：'+(r.reasons.join('；')||'无加分项');
+const srcLink=r=>{const x=raw.get(r.id);const p=x?.preview||x?.code||x?.upstream;return p?(/^https?:/.test(p)?p:GH+A+p):null};
+const unitsOf=new Map();
+fs.mkdirSync(OUT,{recursive:true});
+const del=rows.filter(r=>!r.keep).map(r=>({id:r.id,title:r.title,source:r.source,category:r.category,score:r.score,reason:reason(r),sourceAtBaseline:srcLink(r),upstream:raw.get(r.id)?.upstream||null}));
+fs.writeFileSync(path.join(OUT,'DELETED.json'),JSON.stringify({baselineSha:sha,restore:'git checkout '+sha+' -- <path>',count:del.length,entries:del,removedPaths:plan.units},null,1)+'\n');
+fs.writeFileSync(path.join(OUT,'scores.json'),JSON.stringify(rows.map(r=>({id:r.id,title:r.title,source:r.source,category:r.category,score:r.score,keep:r.keep,hold:r.hold,reasons:r.reasons,override:r.override||null})),null,1)+'\n');
+const count=(a,f)=>{const m={};for(const x of a)m[f(x)]=(m[f(x)]||0)+1;return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const kept=rows.filter(r=>r.keep&&!r.hold),hold=rows.filter(r=>r.hold);
+let md='# 删除清单（2026-12-16 美观特别门槛）\n\n由 tools/curation/score.mjs + tools/curation/rules.json 生成，数字全部来自 scores.json。\n\n- 删除前基线：'+sha+'（找回：git checkout '+sha+' -- <路径>）\n- 打分总数 '+rows.length+'；保留 '+(kept.length+hold.length)+'（其中精选 '+kept.length+'、正式合格待拍板 '+hold.length+'）；删除 '+del.length+'\n- 删除路径单元 '+plan.units.length+' 个（整批目录 '+plan.fullBatches.length+' 个），见 DELETED.json 的 removedPaths\n\n## 按来源\n\n| 来源 | 删除 |\n|---|---|\n'+count(del,x=>x.source).map(([s,n])=>'| '+s+' | '+n+' |').join('\n')+'\n\n## 逐项\n\n| ID | 来源 | 标题 | 理由 |\n|---|---|---|---|\n'+del.map(d=>'| '+d.id+' | '+d.source+' | '+d.title+' | '+d.reason.replace(/\|/g,'/')+' |').join('\n')+'\n';
+fs.writeFileSync(path.join(OUT,'DELETED.md'),md);
+let s='# 质量门槛结果（生成）\n\n- 总数 '+rows.length+'，精选 '+kept.length+'，正式合格但判为普通、待拍板 '+hold.length+'，删除 '+del.length+'\n\n## 正式合格条目（40 条 ledger）中判为普通的\n\n'+hold.map(r=>'- '+r.id+' '+r.title+'：'+reason(r)).join('\n')+'\n\n## 精选按来源\n\n'+count(kept,x=>x.source).map(([a,n])=>'- '+a+'：'+n).join('\n')+'\n';
+fs.writeFileSync(path.join(OUT,'SUMMARY.md'),s);
+console.log('kept',kept.length,'hold',hold.length,'deleted',del.length);

@@ -1,0 +1,399 @@
+{
+ "version": "2026-12-16",
+ "threshold": 2,
+ "doc": "美观特别门槛：只收视觉出彩、交互有特点（动效、质感、新颖布局）的条目；普通基础组件（按钮组、表单默认样式、文档示例、后台模板零件、静态图标集）不收。分数=来源档位+风格标签+类别+关键词加分-基础组件词扣分；>=threshold 为精选（保留），否则判为普通（删除）。overrides 为人工抽查修正，必须写理由。",
+ "sourceTier": {
+  "showcase": {
+   "score": 3,
+   "sources": [
+    "Magic UI",
+    "Animata",
+    "Kokonut UI",
+    "Looseleaf",
+    "Uiverse Galaxy",
+    "Cult UI",
+    "SmoothUI",
+    "Motion Primitives",
+    "Eldora UI",
+    "Fancy Components",
+    "Solid Glass",
+    "Motion Core",
+    "Matthew Blode Experiments",
+    "React Bits",
+    "Cuicui",
+    "AI Canvas free library",
+    "AI Canvas",
+    "Thinking Orbs",
+    "Bencho",
+    "Vanta",
+    "three.js",
+    "Aceternity UI",
+    "react-spring official demos",
+    "Orb UI",
+    "SpatialBoard",
+    "fluidkit",
+    "plop-ui",
+    "Beautiful UI",
+    "TentUI",
+    "Vercel Labs UI",
+    "ElevenLabs UI"
+   ]
+  },
+  "template": {
+   "score": -2,
+   "sources": [
+    "Tabler",
+    "Flowbite",
+    "Meraki UI",
+    "Mamba UI",
+    "Tailwind Starter Kit",
+    "Tailblocks",
+    "AdminLTE",
+    "Windmill Dashboard",
+    "Mantine UI",
+    "HyperUI",
+    "daisyUI",
+    "Oat UI",
+    "Oxbow UI",
+    "Notus Tailwind JS",
+    "Flowbite Admin Dashboard",
+    "Tremor Blocks",
+    "Shadcn Admin",
+    "Meta AstryX",
+    "AstryX",
+    "assistant-ui Elements",
+    "Radix UI Primitives",
+    "Coss UI",
+    "Master UI",
+    "Tailark",
+    "Kibo",
+    "Prompt Kit",
+    "CopilotKit",
+    "Tambo",
+    "Affect UI",
+    "UI Layouts",
+    "Agent Elements",
+    "shadcn/ui",
+    "Tailwind Nextjs Starter Blog"
+   ]
+  }
+ },
+ "singletonSourceBonus": {
+  "maxEntries": 3,
+  "score": 1,
+  "note": "同来源只有 1-3 条的独立项目，只加 1 分：功能型工具（编辑器、表格、检索台）还需要动效/质感词才过线"
+ },
+ "iconSeries": {
+  "score": -4,
+  "note": "静态图标集：无动效或交互"
+ },
+ "referenceWithoutPreview": {
+  "score": -3,
+  "note": "参考条目无站内预览和截图，无法展示视觉"
+ },
+ "categoryBonus": {
+  "视觉与动效": 2
+ },
+ "styleTagBonus": {
+  "tags": [
+   "纸张手绘",
+   "物理拟态",
+   "几何空间",
+   "光效",
+   "像素字符",
+   "玻璃质感",
+   "有机光晕",
+   "空间感"
+  ],
+  "score": 2
+ },
+ "styleTagPenalty": {
+  "tags": [
+   "克制产品风格"
+  ],
+  "score": -1
+ },
+ "motionWords": {
+  "perHit": 1,
+  "max": 4,
+  "words": [
+   "动效",
+   "动画",
+   "animat",
+   "motion",
+   "粒子",
+   "particle",
+   "3d",
+   "三维",
+   "webgl",
+   "shader",
+   "canvas",
+   "光晕",
+   "光效",
+   "glow",
+   "流光",
+   "渐变",
+   "gradient",
+   "玻璃",
+   "glass",
+   "拟态",
+   "手绘",
+   "纸张",
+   "像素",
+   "pixel",
+   "复古",
+   "retro",
+   "拖拽",
+   "drag",
+   "物理",
+   "physics",
+   "弹簧",
+   "spring",
+   "弹性",
+   "磁吸",
+   "magnetic",
+   "视差",
+   "parallax",
+   "翻页",
+   "flip",
+   "变形",
+   "morph",
+   "打字机",
+   "typewriter",
+   "波形",
+   "wave",
+   "orbit",
+   "轨道",
+   "星空",
+   "噪点",
+   "noise",
+   "synth",
+   "合成器",
+   "游戏",
+   "game",
+   "终端",
+   "terminal",
+   "白板",
+   "whiteboard",
+   "绘图",
+   "ripple",
+   "涟漪",
+   "marquee",
+   "跑马灯",
+   "confetti",
+   "彩带",
+   "liquid",
+   "液态",
+   "霓虹",
+   "neon",
+   "模拟",
+   "simulat",
+   "光束",
+   "beam",
+   "发光",
+   "闪烁",
+   "shimmer",
+   "倾斜",
+   "tilt",
+   "3D",
+   "打印",
+   "飞入",
+   "弹跳",
+   "bounce",
+   "滚动驱动",
+   "scroll-driven",
+   "音频",
+   "audio",
+   "可视化",
+   "粒",
+   "火焰",
+   "烟花",
+   "球体",
+   "sphere",
+   "全息",
+   "glitch",
+   "故障风"
+  ]
+ },
+ "basicWords": {
+  "perHit": -1,
+  "max": -3,
+  "words": [
+   "按钮",
+   "button",
+   "表单",
+   "form",
+   "输入框",
+   "input",
+   "表格",
+   "table",
+   "分页",
+   "pagination",
+   "面包屑",
+   "breadcrumb",
+   "徽标",
+   "badge",
+   "下拉",
+   "dropdown",
+   "select",
+   "复选",
+   "checkbox",
+   "单选",
+   "radio",
+   "开关",
+   "toggle",
+   "标签页",
+   "tabs",
+   "警告",
+   "alert",
+   "提示框",
+   "tooltip",
+   "页脚",
+   "footer",
+   "导航栏",
+   "navbar",
+   "登录",
+   "login",
+   "sign in",
+   "注册",
+   "统计卡",
+   "stats",
+   "定价",
+   "pricing",
+   "文档示例",
+   "faq",
+   "手风琴",
+   "accordion",
+   "modal",
+   "对话框",
+   "avatar",
+   "头像",
+   "spinner",
+   "骨架",
+   "skeleton",
+   "进度条",
+   "progress",
+   "后台",
+   "dashboard",
+   "admin",
+   "设置",
+   "settings",
+   "列表",
+   "list"
+  ]
+ },
+ "overrides": {
+  "kokonut:tear-button": {
+   "keep": true,
+   "reason": "撕开按钮的拉扯动效，不是普通按钮"
+  },
+  "kokonut:hold-button": {
+   "keep": true,
+   "reason": "长按蓄力填充动效"
+  },
+  "uilayout:terminal-intro-sequence": {
+   "keep": true,
+   "reason": "终端启动序列动画"
+  },
+  "daisyui:text-rotate": {
+   "keep": true,
+   "reason": "轮换文字动效"
+  },
+  "astryx:canvas-editor": {
+   "keep": true,
+   "reason": "空间画布编辑，布局新颖"
+  },
+  "shiki-magic-move:code-evolution": {
+   "keep": true,
+   "reason": "代码逐步形变动画"
+  },
+  "mafs:bezier-construction": {
+   "keep": true,
+   "reason": "可拖动的曲线构造，交互有特点"
+  },
+  "latexcss:scholarly-article": {
+   "keep": true,
+   "reason": "学术书页排版质感"
+  },
+  "neobrutalism:orbital-star-landing": {
+   "keep": true,
+   "reason": "粗描边新粗野主义视觉"
+  },
+  "papercss:paper-disclosure-notes": {
+   "keep": true,
+   "reason": "纸面质感"
+  },
+  "tuftecss:margin-note-essay": {
+   "keep": true,
+   "reason": "旁注式长文版式"
+  },
+  "poline:spatial-palette-picker": {
+   "keep": true,
+   "reason": "空间锚点配色交互"
+  },
+  "svgfilter:node-material-editor": {
+   "keep": true,
+   "reason": "节点式材质编辑，视觉特别"
+  },
+  "codesurfer:code-walkthrough-deck": {
+   "keep": true,
+   "reason": "代码逐步讲解动画"
+  },
+  "nutshell:expandable-explanation-essay": {
+   "keep": true,
+   "reason": "段内层叠展开交互新颖"
+  },
+  "tfplayground:decision-boundary-training": {
+   "keep": true,
+   "reason": "训练动画与决策边界可视化"
+  },
+  "wired:handdrawn-combo": {
+   "keep": true,
+   "reason": "草绘手绘风控件"
+  },
+  "eldora:pricing-02": {
+   "keep": false,
+   "reason": "普通三档定价表"
+  },
+  "aicanvas:new-project-modal": {
+   "keep": false,
+   "reason": "普通表单弹窗"
+  },
+  "skeuos:tactile-controls": {
+   "keep": true,
+   "reason": "触感阴影拟物控件"
+  },
+  "doodlecss:handdrawn-form-sheet": {
+   "keep": true,
+   "reason": "手绘表单纸"
+  },
+  "psone:console-control-scene": {
+   "keep": true,
+   "reason": "复古主机立体控件"
+  },
+  "systemcss:monochrome-control-language": {
+   "keep": true,
+   "reason": "早期桌面单色控件，复古质感"
+  },
+  "codehike:official-scrollycoding": {
+   "keep": true,
+   "reason": "滚动驱动的代码讲解"
+  },
+  "githistory:file-version-time-travel": {
+   "keep": true,
+   "reason": "代码历史动画漫游"
+  },
+  "hugo-paper:paper-reading-site": {
+   "keep": true,
+   "reason": "纸感阅读页"
+  },
+  "libdev:thinking-orbs": {
+   "keep": true,
+   "reason": "思考指示球动效"
+  }
+ },
+ "protectedLedger": {
+  "file": "apps/atlas-sample/COLLECTION-LEDGER.json",
+  "note": "40 条正式合格条目：即使判为普通也不删，标 hold 等阿黄拍板"
+ }
+}

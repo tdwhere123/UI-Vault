@@ -12,3 +12,7 @@
 - 新条目须附图片、细分依赖及完整源码包。不要因数量目标降低设计质量或保留重复、空白、缺图、不可播放演示。
 
 发布前：`npm run build`，导出检查，真实桌面/手机抽样与新增条目逐项验收。CI完成后核线上 `version.json`，未确认上线就不报告已交付。
+
+## 质量门槛（2026-12-16）
+
+只收「美观特别」的条目，判定规则与脚本见 tools/x-picks/COLLECTING.md、tools/curation/rules.json、tools/curation/score.mjs。
