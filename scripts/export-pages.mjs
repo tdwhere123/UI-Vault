@@ -13,7 +13,7 @@ export async function exportPages(output,basePath='/UI-Vault/') {
   const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
   const worktreeDirty=!!execFileSync('git',['status','--porcelain','--untracked-files=no'],{cwd:root,encoding:'utf8'}).trim();
   const source=join(root,'apps/atlas-sample');
-  const files=['index.html','app.js','atlas-model.mjs','preview-runtime.mjs','preview-media.mjs','preview-adapters.mjs','collection-accounting.mjs','COLLECTION-LEDGER.json','COLLECTION-LEDGER.md','style.css','items.json','catalog.json','shell-icons.mjs','README.md','LICENSES.md','candidates.html','candidates.js','candidates.css','candidate-catalog.json','candidate-adapter.mjs','display-names.mjs','curation-policy.mjs','curation-rules.mjs','legacy-featured-candidates.mjs'];
+  const files=['index.html','app.js','atlas-model.mjs','preview-runtime.mjs','preview-media.mjs','preview-adapters.mjs','collection-accounting.mjs','COLLECTION-LEDGER.json','COLLECTION-LEDGER.md','style.css','items.json','catalog.json','shell-icons.mjs','README.md','LICENSES.md','candidates.html','candidates.js','candidates.css','candidate-catalog.json','candidate-adapter.mjs','display-names.mjs','curation-policy.mjs','curation-rules.mjs','legacy-featured-candidates.mjs','x-picks.json','x-picks.mjs'];
   async function copy(relative){const s=join(source,relative),d=join(output,relative),info=await lstat(s);if(info.isSymbolicLink())throw Error('Symlinks not permitted');if(info.isDirectory()){await mkdir(d);for(const child of await readdir(s))await copy(relative+'/'+child)}else if(info.isFile())await copyFile(s,d);else throw Error('Unsupported input');}
   for(const name of [...files,'assets','previews','originals','bundles','featured','thumbnails','licenses'])await copy(name);
   if((await readdir(source)).includes('batches'))await copy('batches');
@@ -25,13 +25,34 @@ export async function exportPages(output,basePath='/UI-Vault/') {
   for(const x of items){if(!/^thumbnails\/[a-zA-Z0-9_-]+\.webp$/.test(x.thumbnail))throw Error('Invalid poster path');await lstat(join(output,x.thumbnail));}
   const candidates=JSON.parse(await readFile(join(output,'candidate-catalog.json'),'utf8'));
   for(const x of candidates)if(x.preview)await lstat(join(output,x.preview));
+  const picksSummary=await validatePicks(output);
   const ledger=JSON.parse(await readFile(join(output,'COLLECTION-LEDGER.json'),'utf8'));
   const accounting=collectionAccountingFrom(candidates,ledger);
   if(accounting.oldSourceReconnects!==ledger.accounts.oldSourceReconnects||accounting.duplicateOriginalExclusions!==ledger.accounts.duplicateOriginalExclusions||accounting.novelSourceIdentityUpperBound!==ledger.accounts.novelSourceIdentityUpperBound||accounting.verifiedNewIndependentUIs!==ledger.accounts.verifiedNewIndependentUIs)throw Error('Export collection accounting does not match ledger');
   const version={candidates:candidates.length,unverifiedPreviews:candidates.filter(x=>x.preview).length,codeSha:sha,basePath,materials:items.length,posters,listPreviewMode:'poster-or-bounded-live',maxLiveCards:1,worktreeDirty,collectionAccounting:{newCatalogConnects:accounting.newCatalogConnects,oldSourceReconnects:accounting.oldSourceReconnects,duplicateOriginalExclusions:accounting.duplicateOriginalExclusions,novelSourceIdentityUpperBound:accounting.novelSourceIdentityUpperBound,verifiedNewIndependentUIs:accounting.verifiedNewIndependentUIs,verifiedNewIndependentRecords:accounting.verifiedNewIndependentRecords.map((r)=>({id:r.id,sourceCommit:r.sourceCommit,scope:r.scope,exclusions:r.exclusions})),covers:accounting.covers,browserVisualQA:accounting.browserVisualQA,note:'candidates and unverifiedPreviews are catalog record counts, not the new-original identity upper bound; verifiedNewIndependentUIs counts named limited-scope records only'}};
+  version.xPicks=picksSummary;
   await writeFile(join(output,'version.json'),JSON.stringify(version,null,2)+'\n');
   await writeFile(join(output,'.nojekyll'),'');
   return version;
+}
+const LOCAL_PATH=/\/workspace\/|\/home\/box|\/cursor\/stores|notion\.so|app\.notion\.com/;
+/** X-cited picks: every entry cites a post; source entries ship real files; references ship none; no internal paths. */
+export async function validatePicks(output){
+  const text=await readFile(join(output,'x-picks.json'),'utf8');
+  if(LOCAL_PATH.test(text))throw Error('x-picks.json contains an internal path or index link');
+  const data=JSON.parse(text);const ids=new Set();
+  for(const x of data.entries){
+    if(ids.has(x.id))throw Error('Duplicate pick '+x.id);ids.add(x.id);
+    if(!Array.isArray(x.citations)||!x.citations.length)throw Error('Pick without citation '+x.id);
+    for(const c of x.citations)if(!/^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/\d+$/.test(c.postUrl)||!/^@[A-Za-z0-9_]+$/.test(c.handle)||typeof c.quote!=='string'||!c.quote.trim())throw Error('Invalid citation '+x.id);
+    if(x.entryType==='source'){for(const value of [x.preview,x.code,x.archive]){if(typeof value!=='string'||value.includes('..')||value.startsWith('/')||value.includes(':'))throw Error('Invalid pick path '+x.id);await lstat(join(output,value))}if(!/^[0-9a-f]{40}$/.test(x.revision))throw Error('Source pick needs a pinned revision '+x.id)}
+    else if(x.entryType==='reference'){if(x.preview||x.code||x.archive||x.thumbnail)throw Error('Reference pick must not claim files '+x.id)}
+    else throw Error('Unknown pick type '+x.id);
+  }
+  const batches=[...new Set(data.entries.filter(x=>x.entryType==='source').map(x=>x.preview.split('/').slice(0,2).join('/')))];
+  async function scan(dir){for(const name of await readdir(join(output,dir))){const rel=dir+'/'+name,info=await lstat(join(output,rel));if(info.isDirectory())await scan(rel);else if(/\.(?:html|css|js|json|md|txt)$/.test(name)&&LOCAL_PATH.test(await readFile(join(output,rel),'utf8')))throw Error('Internal path in published pick file '+rel)}}
+  for(const b of batches)await scan(b);
+  return {entries:data.entries.length,source:data.entries.filter(x=>x.entryType==='source').length,reference:data.entries.filter(x=>x.entryType==='reference').length,batches,note:'X-cited candidates; none visually or interactively accepted'};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const [output,basePath]=process.argv.slice(2);if(!output)throw Error('Usage: node scripts/export-pages.mjs OUTPUT [BASE_PATH]');console.log(await exportPages(output,basePath));

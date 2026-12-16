@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oat · 文件上传区</title>
+<link rel="stylesheet" href="runtime.css">
+</head>
+<body>
+<main style="max-width:880px;margin:0 auto;padding:24px;display:grid;gap:28px">
+<section>
+<h6 style="margin:0 0 12px;opacity:.6">Upload</h6>
+<ot-upload>
+  <div data-field class="vstack">
+    <input type="file" name="attachments" multiple hidden />
+    <strong>Attachments</strong>
+
+    <button type="button" class="ghost" aria-label="Choose files">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4-4 4" /><path d="M20 16v4H4v-4" /></svg>
+    </button>
+
+    <div data-files>
+      <small data-hint>Drop files here or click to choose</small>
+    </div>
+  </div>
+</ot-upload>
+</section>
+</main>
+<script src="runtime.js"></script>
+</body>
+</html>

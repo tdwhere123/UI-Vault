@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oat · 可折叠侧边栏布局</title>
+<link rel="stylesheet" href="runtime.css">
+</head>
+<body>
+<main style="max-width:880px;margin:0 auto;padding:24px;display:grid;gap:28px">
+<section>
+<h6 style="margin:0 0 12px;opacity:.6">Sidebar</h6>
+<div data-sidebar-layout>
+  <aside data-sidebar>
+    <nav>
+      <ul>
+        <li><a href="#sidebar" aria-current="page">Home</a></li>
+        <li><a href="#sidebar">Users</a></li>
+        <li>
+          <details open>
+            <summary>Settings</summary>
+            <ul>
+              <li><a href="#sidebar">General</a></li>
+              <li><a href="#sidebar">Security</a></li>
+              <li><a href="#sidebar">Billing</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+    <footer>
+      <button class="outline small" style="width: 100%;">Logout</button>
+    </footer>
+  </aside>
+  <main>
+    <div style="padding: var(--space-3)">Main content area. Scrolls with the page body.</div>
+  </main>
+</div>
+</section>
+</main>
+<script src="runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oat · 标签页切换</title>
+<link rel="stylesheet" href="runtime.css">
+</head>
+<body>
+<main style="max-width:880px;margin:0 auto;padding:24px;display:grid;gap:28px">
+<section>
+<h6 style="margin:0 0 12px;opacity:.6">Tabs</h6>
+<ot-tabs data-anchor="tab-settings">
+  <div role="tablist">
+    <button role="tab">Account</button>
+    <button role="tab" id="password">Password</button>
+    <button role="tab" id="notifications">Notifications</button>
+  </div>
+  <div role="tabpanel">
+    <h3>Account Settings</h3>
+    <p>Manage your account information here. This tab doesn't have an anchor id.</p>
+  </div>
+  <div role="tabpanel">
+    <h3>Password Settings</h3>
+    <p>Change your password here. This tab change's the URL's anchor.</p>
+  </div>
+  <div role="tabpanel">
+    <h3>Notification Settings</h3>
+    <p>Configure your notification preferences. This tab change's the URL's anchor.</p>
+  </div>
+</ot-tabs>
+</section>
+</main>
+<script src="runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync,mkdtempSync,writeFileSync,mkdirSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {dirname,join} from 'node:path';
+import {adaptPick,attachSourceCitations,loadPicks} from './x-picks.mjs';
+import {filterItems,browseHash,parseBrowseHash,publicEvidence,queryTerms,entryTypeOf} from './atlas-model.mjs';
+import {composePreview,runtimeFor} from './preview-runtime.mjs';
+import {validatePicks} from '../../scripts/export-pages.mjs';
+const ROOT=dirname(fileURLToPath(import.meta.url));
+const text=rel=>readFileSync(join(ROOT,rel),'utf8');
+const picks=JSON.parse(text('x-picks.json'));
+const posts=new Map(JSON.parse(readFileSync(join(ROOT,'../../reports/x-picks-20261216/x-posts.json'),'utf8')).posts.map(p=>[p.id,p]));
+const zipNames=p=>execFileSync('python3',['-c','import sys,zipfile; print("\\n".join(zipfile.ZipFile(sys.argv[1]).namelist()))',p],{encoding:'utf8'}).split('\n').filter(Boolean);
+const zipRead=(p,m)=>execFileSync('python3',['-c','import sys,zipfile; sys.stdout.write(zipfile.ZipFile(sys.argv[1]).read(sys.argv[2]).decode())',p,m],{encoding:'utf8'});
+
+test('every pick cites an X post whose saved text contains the quote verbatim',()=>{
+ assert.ok(picks.entries.length>=30);
+ const all=[...picks.entries.flatMap(x=>x.citations),...Object.values(picks.sourceCitations).flat()];
+ for(const c of all){const id=c.postUrl.match(/status\/(\d+)$/)?.[1];const p=posts.get(id);assert.ok(p,'post saved '+c.postUrl);assert.equal(c.postUrl,p.url);assert.equal(c.handle,p.handle);assert.equal(c.postUrl.split('/')[3],c.handle.slice(1));assert.ok(c.quote.trim().length>0);assert.ok(p.text.includes(c.quote),'verbatim quote '+c.quote);assert.equal(c.quoteField,p.textField)}
+});
+test('source picks ship pinned MIT source, original, preview and ZIP that the runtime accepts',()=>{
+ const source=picks.entries.filter(x=>x.entryType==='source');assert.ok(source.length>=20);
+ for(const x of source){
+  assert.match(x.revision,/^[0-9a-f]{40}$/);assert.ok(x.upstream.includes('/blob/'+x.revision+'/'));assert.equal(x.license,'MIT');
+  for(const f of [x.preview,x.code,x.archive])assert.ok(existsSync(join(ROOT,f)),f);
+  const names=zipNames(join(ROOT,x.archive));for(const n of ['original.html','preview.html','runtime.css','runtime.js','LICENSE.txt','SOURCE.txt'])assert.ok(names.includes(n),x.id+' zip '+n);
+  assert.match(zipRead(join(ROOT,x.archive),'LICENSE.txt'),/^The MIT License/);
+  const item=adaptPick(x),runtime=runtimeFor(item),html=text(x.preview);
+  assert.doesNotMatch(html,/src="\/|\{\{|\{%/);
+  assert.doesNotThrow(()=>composePreview(html,text(runtime.css),text(runtime.js),runtime));
+ }
+ const original=text(source.find(x=>x.id==='oat:button').code);assert.match(original,/<button data-variant="secondary">Secondary<\/button>/);
+});
+test('reference picks never claim code, previews, downloads or screenshots',()=>{
+ const refs=picks.entries.filter(x=>x.entryType==='reference');assert.ok(refs.length>0);
+ for(const x of refs){assert.ok(!x.preview&&!x.code&&!x.archive&&!x.thumbnail);assert.equal(x.screenshot.status,'pending');assert.ok(x.designNotes.length>0);const a=adaptPick(x);assert.equal(a.preview,'');assert.equal(a.bundle,'');assert.equal(a.runtime,null);assert.equal(a.format,'参考');assert.equal(entryTypeOf(a),'reference')}
+ for(const x of refs)for(const n of x.designNotes)if(/推测/.test(n))assert.match(n,/^推测/);
+});
+test('X推荐 view, type filter and multi-term search use citation fields',()=>{
+ const items=[...loadPicks(picks).entries,{id:'plain',title:'Plain card',category:'展示与媒体',source:'Other',description:'zebra quokka'}];
+ const cited=filterItems(items,{category:'X推荐'});assert.equal(cited.length,picks.entries.length);assert.ok(!cited.some(x=>x.id==='plain'));
+ assert.ok(filterItems(items,{entryType:'reference'}).every(x=>x.entryType==='reference'));
+ assert.ok(filterItems(items,{entryType:'source'}).some(x=>x.id==='plain'));
+ assert.deepEqual(filterItems(items,{query:'@RoundtableSpace 按钮'}).map(x=>x.id),['oat:button']);
+ assert.ok(filterItems(items,{query:'landing page inspiration done right'}).some(x=>x.id==='xref:land-book'));
+ assert.deepEqual(filterItems(items,{query:'quokka zebra'}).map(x=>x.id),['plain']);
+ assert.deepEqual(filterItems(items,{query:'zebra zzzz'}),[]);
+ assert.deepEqual(queryTerms('  A  b '),['a','b']);
+});
+test('library-level citations attach only by exact source name and are not duplicated',()=>{
+ const c=picks.sourceCitations['daisyUI'][0];
+ const out=attachSourceCitations([{id:'a',source:'daisyUI'},{id:'b',source:'daisyUI Pro'},{id:'c',source:'daisyUI',citations:[c]}],picks.sourceCitations);
+ assert.equal(out[0].citations.length,1);assert.equal(out[1].citations,undefined);assert.equal(out[2].citations.length,1);
+});
+test('browse state round-trips through the hash and rejects bad pages',()=>{
+ const s={category:'X推荐',query:'hero 动效',source:'Oat UI',format:'组件与效果',entryType:'source',tag:'光效',page:3};
+ assert.deepEqual(parseBrowseHash(browseHash(s)),s);
+ assert.equal(browseHash({page:1}),'#/browse');assert.deepEqual(parseBrowseHash('#/browse?p=0&p=x'),{});
+ assert.equal(parseBrowseHash('#/item/oat%3Abutton'),null);assert.equal(parseBrowseHash(''),null);
+});
+test('public page masks machine-local evidence paths',()=>{
+ assert.match(publicEvidence('/workspace/ui-vault/x/REVIEW.md'),/不在公开站显示/);assert.equal(publicEvidence('batches/oat-20261216/README.md'),'batches/oat-20261216/README.md');
+ const app=text('app.js');assert.match(app,/box\.append\(el\('p',publicEvidence\(path\)\)\)/);
+});
+test('page shell exposes type filter, review-state group, citations and reference panel',()=>{
+ const html=text('index.html'),app=text('app.js');
+ for(const id of ['entry-type','review-states','citations','reference-panel'])assert.match(html,new RegExp('id="'+id+'"'));
+ assert.match(app,/fetch\('x-picks\.json'\)/);assert.match(app,/navButton\(c,i,'review-states'\)/);assert.match(app,/\['X推荐','arrow-up-right'\]/);assert.match(app,/history\.replaceState\(null,'',lastBrowse\)/);
+});
+test('export guard rejects uncited picks, references claiming files and internal paths',async()=>{
+ const make=data=>{const d=mkdtempSync(join(tmpdir(),'picks-'));writeFileSync(join(d,'x-picks.json'),JSON.stringify(data));return d};
+ const cite={postUrl:'https://x.com/a_b/status/1',handle:'@a_b',quote:'q'};
+ await assert.rejects(validatePicks(make({entries:[{id:'r',entryType:'reference',citations:[]}]})),/without citation/);
+ await assert.rejects(validatePicks(make({entries:[{id:'r',entryType:'reference',preview:'x.html',citations:[cite]}]})),/must not claim/);
+ await assert.rejects(validatePicks(make({entries:[{id:'r',entryType:'reference',note:'/workspace/x',citations:[cite]}]})),/internal path/);
+ const d=make({entries:[{id:'s',entryType:'source',preview:'b/oat/p.html',code:'b/oat/o.html',archive:'b/oat/z.zip',revision:'a'.repeat(40),citations:[cite]}]});mkdirSync(join(d,'b/oat'),{recursive:true});for(const f of ['p.html','o.html','z.zip'])writeFileSync(join(d,'b/oat',f),'ok');
+ assert.deepEqual((await validatePicks(d)).batches,['b/oat']);
+ writeFileSync(join(d,'b/oat','p.html'),'see /home/box/x');await assert.rejects(validatePicks(d),/Internal path/);
+});

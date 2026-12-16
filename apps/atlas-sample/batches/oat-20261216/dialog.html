@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oat · 原生模态对话框</title>
+<link rel="stylesheet" href="runtime.css">
+</head>
+<body>
+<main style="max-width:880px;margin:0 auto;padding:24px;display:grid;gap:28px">
+<section>
+<h6 style="margin:0 0 12px;opacity:.6">Dialog</h6>
+<button commandfor="demo-dialog" command="show-modal">Open dialog</button>
+<dialog id="demo-dialog" closedby="any">
+  <form method="dialog">
+    <header>
+      <h3>Title</h3>
+      <p>This is a dialog description.</p>
+    </header>
+    <div>
+      <p>Dialog content goes here. You can put any HTML inside.</p>
+      <p>Click outside or press Escape to close.</p>
+    </div>
+    <footer>
+      <button type="button" commandfor="demo-dialog" command="close" class="outline">Cancel</button>
+      <button value="confirm">Confirm</button>
+    </footer>
+  </form>
+</dialog>
+</section>
+<section>
+<h6 style="margin:0 0 12px;opacity:.6">With form fields</h6>
+<button commandfor="demo-dialog-form" command="show-modal">Open form dialog</button>
+<dialog id="demo-dialog-form">
+  <form method="dialog">
+    <header>
+      <h3>Edit form</h3>
+    </header>
+    <div class="vstack">
+      <label>Name <input name="name" required></label>
+      <label>Email <input name="email" type="email"></label>
+    </div>
+    <footer>
+      <button type="button" commandfor="demo-dialog-form" command="close" class="outline">Cancel</button>
+      <button value="save">Save</button>
+    </footer>
+  </form>
+</dialog>
+</section>
+</main>
+<script src="runtime.js"></script>
+</body>
+</html>

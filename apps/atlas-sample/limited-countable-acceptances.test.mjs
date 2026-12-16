@@ -460,8 +460,12 @@ const HOST_UNCHANGED_FROM_QUALIFYING_SOURCE_TO_BASELINE = [
   'apps/atlas-sample/display-names.mjs',
   'apps/atlas-sample/curation-policy.mjs',
   'apps/atlas-sample/curation-rules.mjs',
-  'apps/atlas-sample/app.js',
-  'apps/atlas-sample/index.html',
+];
+// 2026-12-16: the gallery shell (app.js/index.html) gained X citations, a type filter and hash browse state.
+// The shell is no longer byte-frozen; the preview mount path and the sandboxed preview frame must stay identical.
+const SHELL_PREVIEW_CONTRACT = [
+  ['apps/atlas-sample/app.js', (s) => s.slice(s.indexOf("if($('demo').dataset.preview===active.preview)return;"), s.indexOf('async function loadCode('))],
+  ['apps/atlas-sample/index.html', (s) => s.match(/<iframe id="demo"[^>]*><\/iframe>/)[0]],
 ];
 
 test('ledger retains the earlier frozen records and appends unique scoped qualifications without duplication', () => {
@@ -516,6 +520,12 @@ test('accepted DaisyUI and HyperUI previews compose through the live host adapte
     const source = gitBlob(E5, rel);
     assert.deepEqual(live, baseline, rel);
     assert.deepEqual(live, source, rel);
+  }
+  for (const [rel, pick] of SHELL_PREVIEW_CONTRACT) {
+    const live = pick(readFileSync(join(REPO, rel), 'utf8'));
+    assert.ok(live.length > 40, rel);
+    assert.equal(live, pick(gitBlob(BASELINE_COMMIT, rel).toString('utf8')), rel);
+    assert.equal(live, pick(gitBlob(E5, rel).toString('utf8')), rel);
   }
   const liveCandidatesJs = readFileSync(join(ROOT, 'candidates.js'), 'utf8');
   const baselineCandidatesJs = gitBlob(BASELINE_COMMIT, 'apps/atlas-sample/candidates.js').toString('utf8');

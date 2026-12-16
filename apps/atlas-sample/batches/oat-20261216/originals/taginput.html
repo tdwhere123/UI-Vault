@@ -1,0 +1,14 @@
+<!-- TagInput -->
+<ot-taginput value="apple, mango">
+  <input placeholder="Add tags ..." maxlength="15" />
+</ot-taginput>
+
+<ot-taginput value="apple, mango" disabled>
+  <input placeholder="Disabled taginput ..." maxlength="15" />
+</ot-taginput>
+
+<!-- Autocomplete -->
+<ot-taginput id="taginput-demo">
+  <input list="fruit-list" placeholder="Type a fruit name" oninput="tagInputAutoComplete(this)">
+  <datalist id="fruit-list"></datalist>
+</ot-taginput>
