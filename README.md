@@ -14,7 +14,7 @@
 ## 内容
 
 - 主图鉴：`apps/atlas-sample/items.json`（已核库存）与 `candidate-catalog.json`（待测候选）。口径见 [apps/atlas-sample/README.md](apps/atlas-sample/README.md) 与 `COLLECTION-LEDGER.md`。
-- 质量门槛（2026-12-16 起）：只收“美观特别”的条目（动效、质感、新颖布局），普通基础组件不收。规则 `tools/curation/rules.json`，打分 `node tools/curation/score.mjs`；按此删除的条目逐项列在 [reports/curation-20261216/DELETED.md](reports/curation-20261216/DELETED.md)（删前基线 `a0ed1c0b`），统计见 [SUMMARY.md](reports/curation-20261216/SUMMARY.md)。
+- 质量门槛（2026-12-16 起）：只收“美观特别”的条目（动效、质感、新颖布局），普通基础组件不收。规则 `tools/curation/rules.json`，打分 `node tools/curation/score.mjs`；按此删除的条目逐项列在 [reports/curation-20261216/DELETED.md](reports/curation-20261216/DELETED.md)（删前基线 `a0ed1c0b`），统计见 [SUMMARY.md](reports/curation-20261216/SUMMARY.md)。随后阿黄 12-16 21:16 决定按「美观特别」标准删除普通的正式条目：此前暂留的 40 条（已核库存内 35 条、候选 5 条）一并删除，清单见 [DELETED-formal.md](reports/curation-20261216/DELETED-formal.md)（删前基线 `135fdc10`）。
 - X 推荐批：`apps/atlas-sample/x-picks.json`，由 `tools/x-picks/build.mjs` 生成；逐项清单与按许可状态的计数见 [reports/x-picks-20261216/ITEMS.md](reports/x-picks-20261216/ITEMS.md)（脚本从逐项数据统计，不手写总数）。
   - 源码条目：上游原件、固定 SHA、LICENSE、构建后的站内预览、ZIP 下载和 X 原帖引用。
   - React 源码条目（现存 Vercel Labs UI、benday、React Bits、Libraries.dev、TentUI；Radix、Master UI、assistant-ui 等已随 2026-12-16 精选删除）：在仓库外临时目录按上游锁文件安装后，用 `tools/react-picks/build.mjs` 以 esbuild 打成单文件预览；这是本地构建产物，不是上游官方发布包。ZIP 内含 `originals/`、`entry.tsx`、`SOURCE.txt`、`THIRD-PARTY.md`（打进包的子依赖及其许可）。

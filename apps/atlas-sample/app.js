@@ -54,6 +54,8 @@ function menu(open){document.body.classList.toggle('menu-open',open);$('scrim').
 $('menu-toggle').onclick=()=>menu(!document.body.classList.contains('menu-open'));$('scrim').onclick=()=>menu(false);
 function navButton(c,icon,target){const b=el('button');b.dataset.category=c;b.append(svgIcon(icon),el('span',viewLabel(c)||'全部素材'));b.onclick=()=>{category=c;page=1;menu(false);if(active){savedScroll=0;returnFocus=null;location.hash=''}render()};$(target).append(b)}
 for(const [c,i] of [['精选','sparkles'],['','layout-grid'],['Agent工作流','bot'],['图标系列','shapes'],['基础组件','panels-top-left']])navButton(c,i,'collections');
+// A collection whose entries are all gone (e.g. 基础组件 after the 2026-12-16 formal deletion) leaves the navigation instead of opening an empty page.
+const emptyCollections=new Set();for(const b of [...$('collections').querySelectorAll('[data-category]')]){const c=b.dataset.category;if(c&&c!=='精选'&&filterItems(items,{category:c}).length===0){emptyCollections.add(c);b.remove()}}
 // Review states are curation bookkeeping, not collections; they get their own labelled group.
 for(const [c,i] of [['待复核','search'],['已审页面','panels-top-left'],['已审组件','layout-grid'],['交互实验','wand-sparkles']])navButton(c,i,'review-states');for(const [c,i]of purposes)navButton(c,i,'categories');
 for(const s of [...new Set(items.map(x=>x.source))].sort())$('source').append(el('option',s));
@@ -78,7 +80,7 @@ let lastBrowse='';
 function browseState(){return {category:category===''?'all':category,query:$('search').value,source:$('source').value,format:$('kind').value,entryType:$('entry-type').value,licenseStatus:$('license-status').value,tag,page}}
 function syncBrowseHash(){if(!$('detail').hidden||location.hash.startsWith('#/item/'))return;lastBrowse=browseHash(browseState());if(location.hash!==lastBrowse)history.replaceState(null,'',lastBrowse)}
 function applyBrowseState(state){if(!state)return false;// The former X推荐 view is retired: old links land on the full collection (cited entries live in their purpose categories).
-if(state.category!==undefined)category=state.category==='all'||state.category==='X推荐'?'':state.category;$('search').value=state.query||'';for(const [id,key] of [['source','source'],['kind','format'],['entry-type','entryType'],['license-status','licenseStatus']]){const v=state[key]||'';$(id).value=[...$(id).options].some(o=>o.value===v)?v:''}tag=tags.includes(state.tag)?state.tag:'';page=state.page||1;return true}
+if(state.category!==undefined)category=state.category==='all'||state.category==='X推荐'||emptyCollections.has(state.category)?'':state.category;$('search').value=state.query||'';for(const [id,key] of [['source','source'],['kind','format'],['entry-type','entryType'],['license-status','licenseStatus']]){const v=state[key]||'';$(id).value=[...$(id).options].some(o=>o.value===v)?v:''}tag=tags.includes(state.tag)?state.tag:'';page=state.page||1;return true}
 function renderPagination(data){
  const pagination=$('pagination');pagination.replaceChildren();pagination.hidden=data.pages<=1;if(data.pages<=1)return;
  pagination.setAttribute('aria-label','素材分页');

@@ -52,11 +52,7 @@ test('fancy elastic-line stroke is visible without pathLength 0 intro', () => {
   assert.match(next, /stroke:"#171717",strokeWidth:Math\.max\(o,2\)/);
 });
 
-const KNOWN_NATIVE_SUBMIT_GAPS = [
-  'systemcss:monochrome-control-language',
-  'uiverse:cards-0xnihilism-average-mole-62',
-  'uiverse:cards-0xnihilism-nasty-husky-13',
-];
+const KNOWN_NATIVE_SUBMIT_GAPS = [];
 
 // Generic guard retargeted after the 2026-12-16 curation deleted the formity/resume/pdfjs/ai-elements samples:
 // the preview iframe is sandboxed with allow-scripts only (no allow-forms), so every kept preview that ships a
@@ -86,7 +82,7 @@ test('kept previews with a submit control handle submit in script under the allo
     const dir = item.preview.slice(0, item.preview.lastIndexOf('/') + 1);
     const scripts = [runtime?.js, ...(runtime?.scripts || []).map((n) => dir + n), dir + 'runtime.js'].filter((p) => p && p.endsWith('.js') && existsSync(at(p)));
     const code = [html, ...scripts.map((p) => readFileSync(at(p), 'utf8'))].join('\n');
-    const handled = /addEventListener\(\s*[\w$.]*\s*,?\s*["']submit["']|on\(\s*[\w$.]+\s*,\s*["']submit["']|\bonsubmit\s*=/.test(code);
+    const handled = /addEventListener\(\s*[\w$.]*\s*,?\s*["']submit["']|\blisten\(\s*[^,()]+,\s*["']submit["']|on\(\s*[\w$.]+\s*,\s*["']submit["']|\bonsubmit\s*=/.test(code);
     if (!handled) offenders.push(item.id);
     checked.push(item.id);
   }
@@ -94,4 +90,18 @@ test('kept previews with a submit control handle submit in script under the allo
   // Known pre-existing gaps found when this guard was generalised (submit is inert in the sandbox; listed in
   // docs/CURATION.md). The list is exact so no new preview can join it silently.
   assert.deepEqual(offenders.sort(), KNOWN_NATIVE_SUBMIT_GAPS);
+});
+
+// The three previews whose submit used to do nothing now answer in script with a visible status; sandbox stays allow-scripts only.
+test('formerly inert submit previews show a visible status and the known-gap list is empty', () => {
+  assert.deepEqual(KNOWN_NATIVE_SUBMIT_GAPS, []);
+  for (const rel of ['batches/system-controls-01/runtime.js', 'batches/uiverse-galaxy-20261112/runtime.js']) {
+    const js = readFileSync(new URL(rel, import.meta.url), 'utf8');
+    assert.match(js, /preventDefault\(\)/, rel);
+    assert.match(js, /atlas-submit-status/, rel);
+    assert.match(js, /role','status'/, rel);
+  }
+  const sys = readFileSync(new URL('batches/system-controls-01/runtime.js', import.meta.url), 'utf8');
+  assert.match(sys, /label!=='Submit'/);
+  assert.doesNotMatch(readFileSync(new URL('index.html', import.meta.url), 'utf8'), /allow-forms/);
 });

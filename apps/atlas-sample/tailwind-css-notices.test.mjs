@@ -49,7 +49,13 @@ const RETARGETED_ZIPS = [
   'batches/hyperui-20261111/bundles/application-empty-states.zip',
   'batches/daisyui-20261111/bundles/steps.zip',
 ];
-const ZIPS = keptPaths([...new Set([...ALL_ZIPS, ...RETARGETED_ZIPS])]);
+// After the formal deletion no earlier notice package remains; the kept daisyUI downloads received the same
+// official Tailwind text + CSS-hash notice, so the notice guard moves to them.
+const FORMAL_RETARGETED_ZIPS = [
+  'batches/daisyui-20261111/bundles/hover-3d.zip',
+  'batches/daisyui-20261111/bundles/text-rotate.zip',
+];
+const ZIPS = [...keptPaths([...new Set([...ALL_ZIPS, ...RETARGETED_ZIPS])]), ...FORMAL_RETARGETED_ZIPS];
 
 function sha256(buf) {
   return createHash('sha256').update(buf).digest('hex');
@@ -65,6 +71,13 @@ sys.stdout.buffer.write(z.read(sys.argv[2]))
   if (r.status !== 0) {
     throw new Error(`zip member ${absPath}:${name} failed: ${r.stderr}`);
   }
+  return r.stdout;
+}
+
+function zipBufferMember(buf, name) {
+  const py = "import sys, zipfile\nsys.stdout.buffer.write(zipfile.ZipFile(__import__('io').BytesIO(sys.stdin.buffer.read())).read(sys.argv[1]))\n";
+  const r = spawnSync('python3', ['-c', py, name], { input: buf, maxBuffer: 32 * 1024 * 1024 });
+  if (r.status !== 0) throw new Error('zip buffer member ' + name + ' failed: ' + r.stderr);
   return r.stdout;
 }
 
@@ -89,7 +102,7 @@ test('tree authority is official Tailwind v4.3.3 LICENSE bytes', async () => {
 });
 
 test('download packages retain CSS-bound official license notices', () => {
-  assert.ok(ZIPS.length >= 3, 'the notice guard must still cover several kept download packages');
+  assert.ok(ZIPS.length >= 2, 'the notice guard must still cover several kept download packages');
   for (const rel of ZIPS) {
     const abs = join(ROOT, rel);
     const css = zipMember(abs, 'runtime.css');
@@ -120,7 +133,7 @@ test('published license notes bind official Tailwind text to the online CSS dist
     assert.match(section, new RegExp(digest), rel);
     assert.match(section, new RegExp(`\\]\\(${rel.replaceAll('.', '\\.')}\\)`), rel);
   }
-  assert.ok(ONLINE_CSS.length >= 2);
+  assert.ok(ONLINE_CSS.length >= 1);
   for (const rel of ALL_ONLINE_CSS.filter((r) => !ONLINE_CSS.includes(r))) {
     assert.equal(section.includes('](' + rel + ')'), false, 'removed ' + rel + ' must not stay linked');
   }
@@ -182,33 +195,36 @@ function gitShowBaseline(rel) {
 }
 
 test('reviewed HyperUI and DaisyUI download packages add official Tailwind license members without licensing Chart or Popper', () => {
-  assert.ok(REVIEWED_NOTICE_PACKAGES.length >= 3);
-  for (const item of REVIEWED_NOTICE_PACKAGES) {
-    const live = readFileSync(join(ROOT, item.rel));
-    const frozen = gitShowBaseline(`apps/atlas-sample/${item.rel}`);
-    assert.equal(sha256(frozen), item.originalSha256, `${item.id} baseline original`);
-    assert.equal(sha256(live), item.candidateSha256, `${item.id} must be the reviewed package bytes`);
-    assert.notEqual(sha256(live), item.originalSha256, `${item.id} must differ from the baseline package`);
-    const abs = join(ROOT, item.rel);
+  // Earlier reviewed packages were all deleted; the kept daisyUI downloads now carry the same notice members.
+  assert.equal(REVIEWED_NOTICE_PACKAGES.length, 0);
+  for (const rel of FORMAL_RETARGETED_ZIPS) {
+    const abs = join(ROOT, rel);
     const namesPy = 'import sys, zipfile, json; print(json.dumps(zipfile.ZipFile(sys.argv[1]).namelist()))';
     const namesRun = spawnSync('python3', ['-c', namesPy, abs], { encoding: 'utf8' });
     assert.equal(namesRun.status, 0, namesRun.stderr);
     const names = JSON.parse(namesRun.stdout);
-    assert.equal(names.includes('licenses/tailwindcss-v4.3.3/LICENSE.txt'), true, item.id);
-    assert.equal(names.includes('TAILWIND-CSS-NOTICE.md'), true, item.id);
-    assert.equal(sha256(zipMember(abs, 'licenses/tailwindcss-v4.3.3/LICENSE.txt')), AUTHORITY_SHA, item.id);
+    assert.equal(names.includes('licenses/tailwindcss-v4.3.3/LICENSE.txt'), true, rel);
+    assert.equal(names.includes('TAILWIND-CSS-NOTICE.md'), true, rel);
+    assert.equal(sha256(zipMember(abs, 'licenses/tailwindcss-v4.3.3/LICENSE.txt')), AUTHORITY_SHA, rel);
     const notice = zipMember(abs, 'TAILWIND-CSS-NOTICE.md').toString('utf8');
-    assert.match(notice, new RegExp(item.cssSha256), item.id);
-    assert.match(notice, new RegExp(AUTHORITY_SHA), item.id);
+    assert.match(notice, new RegExp(sha256(zipMember(abs, 'runtime.css'))), rel);
+    assert.match(notice, new RegExp(AUTHORITY_SHA), rel);
+    assert.match(notice, /Copyright \(c\) Tailwind Labs, Inc\./);
     assert.doesNotMatch(notice, /this notice licenses Popper|this notice licenses Chart/i);
+    // Members that existed before the notice was added stay byte-identical to the pre-deletion baseline.
+    const before = execFileSync('git', ['show', '135fdc1013f48f15440d4874dd9e983fcc950057:apps/atlas-sample/' + rel], { cwd: ATLAS_REPO, maxBuffer: 32 * 1024 * 1024 });
+    for (const member of ['original.html', 'preview.html', 'runtime.css', 'runtime.js', 'LICENSE.txt']) {
+      assert.deepEqual(zipMember(abs, member), zipBufferMember(before, member), rel + ' ' + member);
+    }
   }
 });
-
 test('public license notes name every kept reviewed HyperUI and DaisyUI package and drop removed ones', () => {
   const licenses = readFileSync(join(ROOT, 'LICENSES.md'), 'utf8');
   for (const item of ALL_REVIEWED_NOTICE_PACKAGES) {
-    assert.equal(licenses.includes(item.rel), !isRemovedPath(item.rel), item.rel);
+    assert.equal(isRemovedPath(item.rel), true, item.rel);
+    assert.equal(licenses.includes(item.rel), false, item.rel);
   }
+  for (const rel of FORMAL_RETARGETED_ZIPS) assert.equal(licenses.includes(rel), true, rel);
   const listFeatures = 'batches/flowbite-20261111/bundles/list-features.zip';
   if (!isRemovedPath(listFeatures)) {
     assert.ok(licenses.includes(listFeatures));

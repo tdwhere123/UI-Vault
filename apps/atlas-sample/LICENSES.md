@@ -9,7 +9,7 @@
 - **Kokonut UI**：官方 MIT 原文与构建依赖通知保存在各批次的源码 ZIP 内，条目提供准确下载链接。
 - **Bencho**：官方 MIT、第三方通知与构建依赖信息保存在各批次源码 ZIP 内。原件与本地演示包装分开。
 - **Animata**：官方MIT与所需依赖许可位于各批次源码包。演示中的本地SVG替换、系统字体及尺寸适配均独立说明。
-- **HyperUI**：20 件保留基础素材遵循 [MIT](originals/HYPERUI-LICENSE.txt)。2026-11-11 待测预览批的 MIT 原文见 [`batches/hyperui-20261111/LICENSE.txt`](batches/hyperui-20261111/LICENSE.txt)，Chart.js 4.5.1 许可在对应源码包内；该批尚未计入已核库存。
+- **HyperUI**：早期保留的基础素材遵循 [MIT](originals/HYPERUI-LICENSE.txt)。2026-11-11 待测预览批的 HyperUI 条目已随 2026-12-16 精选删除及正式普通条目删除（`reports/curation-20261216/DELETED-formal.md`）全部移除，该批目录不再发布。
 - **IBM Plex Mono**：本地字体遵循 [SIL OFL 1.1](featured/IBM-Plex-Mono-OFL.txt)。
 - **React、Motion 及其他打包依赖**：版本、锁文件、许可通知在对应源码包中。源码下载不包含 node_modules，也不等于无需安装构建工具。
 
@@ -29,10 +29,9 @@ Remix Icon当前官方许可限制独立图标集合的再分发，未纳入本�
 
 - **daisyUI**：MIT 原文见 [`batches/daisyui-20261111/LICENSE.txt`](batches/daisyui-20261111/LICENSE.txt)。预览取自官方文档完整示例 HTML，样式经官方 `packages/daisyui` 库构建产物与已有 Tailwind 编译。远程演示图已换自有占位，不冒称视觉复刻。待测预览批不计入已核库存。
 
-- **Tailwind CSS v4.3.3**：上述 HyperUI、daisyUI 预览实际在线分发的编译 CSS 适用 [官方 MIT 全文](licenses/tailwindcss-v4.3.3/LICENSE.txt)（Copyright (c) Tailwind Labs, Inc.；SHA256 `60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985`，1071 字节）。编译器短 banner 不是这份全文通知。具名绑定如下两组在线样式（Flowbite 在线样式随 2026-12-16 精选删除）：
-  - HyperUI 在线 CSS [`batches/hyperui-20261111/runtime.css`](batches/hyperui-20261111/runtime.css)，SHA256 `97e0a9ac533a2fe8853abf5d41e943354142485d0590606712966750ad484a0a`（43708 字节）。
+- **Tailwind CSS v4.3.3**：上述 daisyUI 预览实际在线分发的编译 CSS 适用 [官方 MIT 全文](licenses/tailwindcss-v4.3.3/LICENSE.txt)（Copyright (c) Tailwind Labs, Inc.；SHA256 `60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985`，1071 字节）。编译器短 banner 不是这份全文通知。具名绑定如下在线样式（Flowbite 在线样式随 2026-12-16 精选删除，HyperUI 在线样式随正式普通条目删除）：
   - daisyUI 在线 CSS [`batches/daisyui-20261111/runtime.css`](batches/daisyui-20261111/runtime.css)，SHA256 `d05b5c0fe8e8a71d3f91c3b60a733cf45d964156b44f2416b9d32d8d79b79927`（133360 字节）。
-  下载包内另有同一权威全文与所含 CSS hash 的绑定通知。本轮另在下列 4 个源码包内写入同一权威全文与该包 `runtime.css` hash 的绑定通知：`batches/hyperui-20261111/bundles/marketing-footers.zip`、`batches/hyperui-20261111/bundles/application-stats.zip`、`batches/hyperui-20261111/bundles/application-empty-states.zip`、`batches/daisyui-20261111/bundles/steps.zip`。（原列 7 个，另 3 个与 Flowbite 包已随 2026-12-16 精选删除，见 `reports/curation-20261216/DELETED.md`。）这不授权或关闭图像、Chart.js、Logo 或其他素材缺口。本条目只覆盖所绑定的 Tailwind 生成 CSS，不授权或关闭任何第三方 JavaScript。
+  下载包内另有同一权威全文与所含 CSS hash 的绑定通知。2026-12-16 正式普通条目删除后，原先带该通知的 HyperUI 与 daisyUI 源码包均已移除；为使保留的 daisyUI 下载包继续带同一通知，已在 `batches/daisyui-20261111/bundles/hover-3d.zip`、`batches/daisyui-20261111/bundles/text-rotate.zip` 内写入同一权威全文与该包 `runtime.css` hash 的绑定通知（原有成员字节不变）。此前删除记录见 `reports/curation-20261216/DELETED.md` 与 `DELETED-formal.md`。这不授权或关闭图像、Chart.js、Logo 或其他素材缺口。本条目只覆盖所绑定的 Tailwind 生成 CSS，不授权或关闭任何第三方 JavaScript。
 
 - **Kokonut UI（本线扩收）**：MIT 原文见各 `batches/kokonut-20261111-*/LICENSE.txt` 与对应源码包；官方修订 `a16d64c0d99ab5c6304ebcb88860d8d8bf201fd0`。预览用已有 Vite 配方编译官方默认导出组件。`vaul`、`@radix-ui/react-dropdown-menu` 等构建依赖许可在源码包 `third-party-licenses/`。Unsplash 等未知第三方原图不随包再分发，预览已换自有占位，不冒称视觉复刻；originals/ 保留官方源文件。此前已编译但未入目录的 `card-field` / 焦散/墨水/垂幕背景仍按 2026-11-08 既有源码包接站。Kokonut UI Pro 未收录。
 - **Animata（本线扩收）**：MIT 原文见各 `batches/animata-20261111-*/LICENSE.md` 与既有 `animata-0*` 源码包；官方修订 `25c27e5a874c60a56dcc1609df3b2c4f5f8456f8`。演示入口来自官方 Storybook Primary。未知第三方原图已换自有占位，不冒称视觉复刻。因缺少可闭合本地依赖而未收入的条目（如 `video-chat` 的公共照片模块路径、部分商标图）未凑数收录。

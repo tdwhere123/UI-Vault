@@ -138,7 +138,7 @@ test('round 5 shell: X picks UI retired, shadcn-derived compiled CSS, gallery ca
  const html=text('index.html'),app=text('app.js'),css=text('style.css');
  for(const id of ['hero-stats','xpicks-banner','xpicks-summary'])assert.doesNotMatch(html,new RegExp('id="'+id+'"'));
  assert.doesNotMatch(app,/citation-badge|hero-stats|xpicks|stat\(dl/);assert.doesNotMatch(app,/nav-count/);
- assert.match(app,/state\.category==='all'\|\|state\.category==='X推荐'\?'':state\.category/);
+ assert.match(app,/state\.category==='all'\|\|state\.category==='X推荐'\|\|emptyCollections\.has\(state\.category\)\?'':state\.category/);
  const listing=app.slice(app.indexOf('function render('),app.indexOf('function renderPagination'));
  assert.match(listing,/body\.append\(el\('h2',x\.title\),el\('span',x\.source,'card-source'\)\)/);assert.match(listing,/preview\.append\(badges\)/);assert.match(app,/query-term-count/);
  assert.match(html,/<div class="tabs-list" role="tablist"/);assert.match(html,/<h1>开源界面，连同源码一起收好。<\/h1>/);

@@ -66,9 +66,9 @@ test('formal items, catalog and ledger stay the frozen bytes minus only curation
   assert.deepEqual(JSON.parse(readText('items.json')), JSON.parse(baseItems).filter((x) => isKept(x.id)));
   assert.deepEqual(JSON.parse(readText('catalog.json')), JSON.parse(baseCatalog).filter((x) => isKept(x.id)));
   const ledger = JSON.parse(readText('COLLECTION-LEDGER.json'));
-  assert.deepEqual(ledger.verifiedNewIndependentRecords, JSON.parse(baseLedger).verifiedNewIndependentRecords);
-  assert.equal(ledger.accounts.verifiedNewIndependentUIs, 40);
-  assert.equal(JSON.parse(readText('items.json')).length, 215);
+  assert.deepEqual(ledger.verifiedNewIndependentRecords, JSON.parse(baseLedger).verifiedNewIndependentRecords.filter((r) => isKept(r.id)));
+  assert.equal(ledger.accounts.verifiedNewIndependentUIs, ledger.verifiedNewIndependentRecords.length);
+  assert.equal(JSON.parse(readText('items.json')).length, JSON.parse(baseItems).filter((x) => isKept(x.id)).length);
 });
 
 test('55 official source files and ZIP original.html match the frozen official bytes', () => {

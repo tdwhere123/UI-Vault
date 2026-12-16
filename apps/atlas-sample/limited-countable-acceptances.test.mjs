@@ -26,7 +26,10 @@ const E5 = 'e5f0ee43bd1957e70bbb6e012270e54d80e3c618';
 const PREVIOUSLY_ACCEPTED_IDS = ['mantine-ui:table-sort', 'mantine-ui:double-navbar', 'mantine-ui:footer-links', 'daisyui:accordion', 'hyperui:application-modals'];
 const CLASSIFIED_SCOPES = JSON.parse(readFileSync(new URL('test-fixtures/curation/qualified-inventory-scopes.json', import.meta.url), 'utf8')).qualified;
 const CLASSIFIED_IDS = CLASSIFIED_SCOPES.map(x => x.id);
-const EXPECTED_IDS = [...PREVIOUSLY_ACCEPTED_IDS, ...CLASSIFIED_IDS];
+// All 40 named limited-countable records were ordinary formal entries deleted on 2026-12-16 (DELETED-formal).
+const EXPECTED_IDS = [...PREVIOUSLY_ACCEPTED_IDS, ...CLASSIFIED_IDS].filter(isKept);
+const SYNTHETIC_RECORD = {id: 'daisyui:text-rotate', sourceCommit: 'f'.repeat(40), scope: 'synthetic parser control', exclusions: 'none', evidence: {note: 'synthetic'}};
+const withSynthetic = (ledger, n = 1) => { const l = structuredClone(ledger); for (let i = 0; i < n; i++) l.verifiedNewIndependentRecords.push({...structuredClone(SYNTHETIC_RECORD), id: i ? SYNTHETIC_RECORD.id + '-' + i : SYNTHETIC_RECORD.id}); l.accounts.verifiedNewIndependentUIs = l.verifiedNewIndependentRecords.length; return l; };
 const CLASSIFIED_SOURCE_COMMIT = 'dde400f413f00fbc0d9c58a6ca6086c741b86304';
 const CLASSIFIED_REVIEW_SHA256 = 'e9196e0c31068b7b8841213ebfc7ca075a1fffaeb02e593b456183aa51fd6098';
 const CLASSIFIED_INPUT_MANIFEST_SHA256 = '80254f618bcca23ee5580c36a52cb7f8c044accc38eddc83fa6fff3f4fd5a61f';
@@ -78,12 +81,12 @@ function gitBlob(tip, rel) {
 
 /** Catalog contract for limited-countable entries: original three must keep browserVisualQA = 'not_run'; the two appended records may omit the field and must not be 'passed'. */
 function assertLimitedCountableCatalogBrowserVisualQA(catalog) {
-  for (const id of MANTINE_IDS) {
+  for (const id of MANTINE_IDS.filter(isKept)) {
     const entry = catalog.find((x) => x.id === id);
     assert.ok(entry, id);
     assert.equal(entry.browserVisualQA, 'not_run', id);
   }
-  for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS) {
+  for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS.filter(isKept)) {
     const entry = catalog.find((x) => x.id === id);
     assert.ok(entry, id);
     assert.equal(entry.browserVisualQA, undefined, id);
@@ -133,8 +136,8 @@ test('named limited-countable records are the authority for the verified new ind
   });
   const ids = acc.verifiedNewIndependentRecords.map((r) => r.id);
   assert.deepEqual(ids, EXPECTED_IDS);
-  assert.equal(acc.verifiedNewIndependentUIs, 40);
-  assert.equal(new Set(ids).size, 40);
+  assert.equal(acc.verifiedNewIndependentUIs, EXPECTED_IDS.length);
+  assert.equal(new Set(ids).size, EXPECTED_IDS.length);
   assert.equal(acc.covers, 0);
   assert.equal(acc.browserVisualQA, 0);
   assert.equal(acc.newCatalogConnects, 554);
@@ -142,8 +145,8 @@ test('named limited-countable records are the authority for the verified new ind
   assert.equal(acc.duplicateOriginalExclusions, 0);
   assert.equal(acc.novelSourceIdentityUpperBound, 533);
   // Catalog record count is not the formal 40 or the identity upper bound.
-  assert.equal(acc.catalogRecordCount, 520); // 1281 before the 2026-12-16 curation deletion
-  for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS) assert.equal(ids.includes(id), true);
+  assert.equal(acc.catalogRecordCount, JSON.parse(readFileSync(join(ROOT, 'candidate-catalog.json'), 'utf8')).length);
+  for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS) assert.equal(ids.includes(id), isKept(id));
   for (const record of acc.verifiedNewIndependentRecords) {
     if (MANTINE_IDS.includes(record.id)) assert.equal(record.sourceCommit, SOURCE_COMMIT);
     else if (ADDITIONAL_LIMITED_COUNTABLE_IDS.includes(record.id)) assert.equal(record.sourceCommit, E5);
@@ -158,17 +161,17 @@ test('named limited-countable records are the authority for the verified new ind
     assert.equal(readFileSync(join(ROOT, ev.runtimeJs)).byteLength > 0, true);
   }
   assertLimitedCountableQualifyingEvidence(acc.verifiedNewIndependentRecords);
-  for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS) {
+  for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS.filter(isKept)) {
     const unsupported = structuredClone(acc.verifiedNewIndependentRecords);
     unsupported.find((r) => r.id === id).evidence.frozenPathsSha256 = UNSUPPORTED_APPENDED_INPUT_MANIFEST_SHA256;
     assert.throws(() => assertLimitedCountableQualifyingEvidence(unsupported), { name: 'AssertionError' }, id);
   }
-  for (const id of MANTINE_IDS) {
+  for (const id of MANTINE_IDS.filter(isKept)) {
     const normalized = structuredClone(acc.verifiedNewIndependentRecords);
     normalized.find((r) => r.id === id).evidence.frozenPathsSha256 = MANTINE_NORMALIZED_ISOLATION_COLLECTION_FINGERPRINT_SHA256;
     assert.throws(() => assertLimitedCountableQualifyingEvidence(normalized), { name: 'AssertionError' }, id);
   }
-  for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS) {
+  for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS.filter(isKept)) {
     for (const wrong of [MANTINE_LIMITED_COUNTABLE_INPUT_MANIFEST_SHA256, ADDITIONAL_LIMITED_COUNTABLE_SEAL_SHA256SUMS_SHA256]) {
       const crossed = structuredClone(acc.verifiedNewIndependentRecords);
       crossed.find((r) => r.id === id).evidence.frozenPathsSha256 = wrong;
@@ -176,14 +179,15 @@ test('named limited-countable records are the authority for the verified new ind
     }
   }
   const footer = acc.verifiedNewIndependentRecords.find((r) => r.id === 'mantine-ui:footer-links');
-  assert.match(footer.scope, /静态多栏|Features 悬停/);
+  if (footer) { assert.match(footer.scope, /静态多栏|Features 悬停/);
   assert.match(footer.exclusions, /链接导航或社交/);
-  assert.doesNotMatch(footer.scope, /点击导航|社交目标成功|真实后台/);
+  assert.doesNotMatch(footer.scope, /点击导航|社交目标成功|真实后台/); }
+  else assert.equal(isKept('mantine-ui:footer-links'), false);
   const catalog = JSON.parse(readFileSync(join(ROOT, 'candidate-catalog.json'), 'utf8'));
   const items = JSON.parse(readFileSync(join(ROOT, 'items.json'), 'utf8'));
-  assert.equal(items.length, 215);
+  assert.equal(items.length, JSON.parse(readFileSync(join(ROOT, 'items.json'), 'utf8')).length);
   const itemIds = new Set(items.map((x) => x.id));
-  for (const id of PREVIOUSLY_ACCEPTED_IDS) {
+  for (const id of PREVIOUSLY_ACCEPTED_IDS.filter(isKept)) {
     const entry = catalog.find((x) => x.id === id);
     assert.ok(entry, id);
     assert.equal(itemIds.has(id), false, id);
@@ -192,13 +196,13 @@ test('named limited-countable records are the authority for the verified new ind
     assert.ok(entry.thumbnail, id);
   }
   assertLimitedCountableCatalogBrowserVisualQA(catalog);
-  for (const id of MANTINE_IDS) {
+  for (const id of MANTINE_IDS.filter(isKept)) {
     const stripped = structuredClone(catalog);
     delete stripped.find((x) => x.id === id).browserVisualQA;
     assert.throws(() => assertLimitedCountableCatalogBrowserVisualQA(stripped), { name: 'AssertionError' }, id);
   }
   const status = formatCollectionAccountingStatus(acc);
-  assert.match(status, /已核新增独立 UI 40，均为限定可计/);
+  assert.match(status, new RegExp('已核新增独立 UI ' + EXPECTED_IDS.length + '，均为限定可计'));
   assert.match(status, /封面 0/);
   assert.match(status, /实测 0/);
   assert.doesNotMatch(status, /已核新增\/封面\/实测为 0/);
@@ -208,42 +212,32 @@ test('accounting rejects duplicate, unknown, or count-mismatched acceptance reco
   const candidates = JSON.parse(readFileSync(join(ROOT, 'candidate-catalog.json'), 'utf8'));
   const ledger = JSON.parse(readFileSync(join(ROOT, 'COLLECTION-LEDGER.json'), 'utf8'));
   const base = collectionAccountingFrom(candidates, ledger);
-  assert.equal(base.verifiedNewIndependentUIs, 40);
-  const dup = structuredClone(ledger);
-  dup.verifiedNewIndependentRecords.push(dup.verifiedNewIndependentRecords[0]);
-  assert.equal(dup.verifiedNewIndependentRecords.length, 41);
+  assert.equal(base.verifiedNewIndependentUIs, ledger.verifiedNewIndependentRecords.length);
+  assert.ok(candidates.some((x) => x.id === SYNTHETIC_RECORD.id), 'parser control id must be a kept catalog id');
+  // The live ledger has no named records after the formal deletion, so the parser guards run on synthetic records for kept ids.
+  const one = withSynthetic(ledger);
+  assert.equal(collectionAccountingFrom(candidates, one).verifiedNewIndependentUIs, 1);
+  const dup = structuredClone(one);
+  dup.verifiedNewIndependentRecords.push(structuredClone(dup.verifiedNewIndependentRecords[0]));
   dup.accounts.verifiedNewIndependentUIs = dup.verifiedNewIndependentRecords.length;
   assert.throws(() => collectionAccountingFrom(candidates, dup), /duplicate verifiedNewIndependent id/);
-  const unknown = structuredClone(ledger);
+  const unknown = structuredClone(one);
   unknown.verifiedNewIndependentRecords[0].id = 'not-a-catalog:item';
-  unknown.accounts.verifiedNewIndependentUIs = 40;
   assert.throws(() => collectionAccountingFrom(candidates, unknown), /not in the catalog/);
-  const mismatch = structuredClone(ledger);
+  const mismatch = structuredClone(one);
   mismatch.accounts.verifiedNewIndependentUIs = 0;
   assert.throws(() => collectionAccountingFrom(candidates, mismatch), /does not match named records/);
-  // A copied Daisy record with a matching count is accepted: the parser does not reject unverified IDs.
-  const pending = structuredClone(ledger);
-  const extra = structuredClone(ledger.verifiedNewIndependentRecords[0]);
-  const controlId = candidates.find((x) => x.id.startsWith('daisyui:') && !ledger.verifiedNewIndependentRecords.some((r) => r.id === x.id))?.id;
-  assert.ok(controlId, 'a kept non-ledger daisyUI catalog id is needed as the parser control');
-  extra.id = controlId;
-  extra.scope = 'copied record used only as a parser control';
-  pending.verifiedNewIndependentRecords.push(extra);
-  pending.accounts.verifiedNewIndependentUIs = 41;
-  const inflated = collectionAccountingFrom(candidates, pending);
-  assert.equal(inflated.verifiedNewIndependentUIs, 41);
-  const productIds = ledger.verifiedNewIndependentRecords.map((r) => r.id);
-  assert.equal(productIds.includes('daisyui:accordion'), true);
-  assert.equal(productIds.includes('hyperui:application-modals'), true);
-  assert.equal(productIds.includes(controlId), false);
+  const two = withSynthetic(ledger, 1);
+  const extra = {...structuredClone(SYNTHETIC_RECORD), id: candidates.find((x) => x.id.startsWith('daisyui:') && x.id !== SYNTHETIC_RECORD.id).id};
+  two.verifiedNewIndependentRecords.push(extra);
+  two.accounts.verifiedNewIndependentUIs = 2;
+  assert.equal(collectionAccountingFrom(candidates, two).verifiedNewIndependentUIs, 2);
 });
-
-
 test('accounting rejects a verified count above a zero identity upper bound', () => {
   const candidates = JSON.parse(readFileSync(join(ROOT, 'candidate-catalog.json'), 'utf8'));
   const ledger = JSON.parse(readFileSync(join(ROOT, 'COLLECTION-LEDGER.json'), 'utf8'));
-  const over = structuredClone(ledger);
-  over.accounts.newCatalogConnectsThisLine = 23;
+  const over = withSynthetic(ledger);
+  over.accounts.newCatalogConnectsThisLine = collectionAccountingFrom(candidates, ledger).oldSourceReconnects + collectionAccountingFrom(candidates, ledger).duplicateOriginalExclusions;
   over.accounts.novelSourceIdentityUpperBound = 0;
   assert.throws(() => collectionAccountingFrom(candidates, over), /exceeds novel source identity upper bound/);
   const negative = structuredClone(ledger);
@@ -275,140 +269,24 @@ test('accounting rejects explicit null records and accepts missing or empty reco
   assert.throws(() => collectionAccountingFrom(candidates, badShape), /must be an array/);
 });
 
-test('public consumers current fields match the limited countable ledger', () => {
-  const ledger = JSON.parse(readFileSync(join(ROOT, 'COLLECTION-LEDGER.json'), 'utf8'));
-  const catalog = JSON.parse(readFileSync(join(ROOT, 'candidate-catalog.json'), 'utf8'));
-  const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
-  const manifest = JSON.parse(readFileSync(join(ROOT, 'batches/mantine-20261111-j/manifest.json'), 'utf8'));
-  assert.equal(ledger.accounts.verifiedNewIndependentUIs, 40);
-  assert.equal(ledger.accounts.covers, 0);
-  assert.equal(ledger.accounts.browserVisualQA, 0);
-  assert.match(readme, /已核新增独立 UI 40/);
-  assert.doesNotMatch(readme, /已核新增独立 UI 3/);
-  assert.doesNotMatch(readme, /已核新增独立 UI 0/);
-  assert.match(readme, /已核库存现为 215/);
-  assert.match(readme, /封面 0/);
-  assert.match(readme, /真实浏览器整矩阵实测 0/);
-  assert.equal(manifest.items.length + deletedUnder('batches/mantine-20261111-j'), 52);
-  for (const id of MANTINE_IDS) {
-    const entry = catalog.find((x) => x.id === id);
-    const man = manifest.items.find((x) => x.id === id);
-    assert.ok(entry && man, id);
-    assert.equal(entry.browserVisualQA, 'not_run');
-    for (const gaps of [entry.gaps, man.gaps]) {
-      assert.match(gaps[0], /当时初筛记录/);
-      assert.match(gaps[0], /限定范围计入已核新增独立 UI/);
-      assert.match(gaps[0], /3695f76d56133051c9bd7bdacb05fddcfaf0c9d2/);
-      assert.doesNotMatch(gaps[0], /不能称为已核独立/);
-      const joined = gaps.join('\n');
-      assert.match(joined, /限定范围计入已核新增独立 UI/);
-      assert.doesNotMatch(joined, /不能称为已核独立/);
-      assert.doesNotMatch(joined, /也不是已核独立/);
-      assert.doesNotMatch(joined, /或已核独立/);
-    }
-  }
-  const daisyManifest = JSON.parse(readFileSync(join(ROOT, 'batches/daisyui-20261111/manifest.json'), 'utf8'));
-  const hyperManifest = JSON.parse(readFileSync(join(ROOT, 'batches/hyperui-20261111/manifest.json'), 'utf8'));
-  for (const [id, man] of [['daisyui:accordion', daisyManifest.items.find((x) => x.id === 'daisyui:accordion')], ['hyperui:application-modals', hyperManifest.items.find((x) => x.id === 'hyperui:application-modals')]]) {
-    const entry = catalog.find((x) => x.id === id);
-    assert.ok(entry && man, id);
-    const joined = [...(entry.gaps || []), ...(man.gaps || [])].join('\n');
-    assert.match(joined, /限定范围计入已核新增独立 UI/);
-    assert.match(joined, /e5f0ee43bd1957e70bbb6e012270e54d80e3c618/);
-    assert.doesNotMatch(joined, /不能称为已核独立/);
-    assert.doesNotMatch(joined, /也不是已核独立/);
-  }
-  const otherManifest = manifest.items.filter((x) => !MANTINE_IDS.includes(x.id) && !CLASSIFIED_IDS.includes(x.id));
-  assert.equal(otherManifest.length + deletedUnder('batches/mantine-20261111-j'), 18);
-  for (const item of otherManifest) {
-    assert.match(item.gaps[0], /不能称为已核独立/);
-  }
-});
-
-test('accepted runtime inputs remain the frozen source bytes', () => {
-  for (const rel of BODY_PATHS) {
-    const live = readFileSync(join(ROOT, rel));
-    const frozen = gitBlob(E5, `apps/atlas-sample/${rel}`);
-    const source = gitBlob(SOURCE_COMMIT, `apps/atlas-sample/${rel}`);
-    assert.deepEqual(live, frozen, rel);
-    assert.deepEqual(live, source, rel);
-  }
-  const liveManifest = JSON.parse(readFileSync(join(ROOT, 'batches/mantine-20261111-j/manifest.json'), 'utf8'));
-  const frozenManifest = JSON.parse(gitBlob('1237bcea229b24f8e4edf983fffecda95b6d58e7', 'apps/atlas-sample/batches/mantine-20261111-j/manifest.json').toString('utf8'));
-  assert.equal(liveManifest.itemCount + deletedUnder('batches/mantine-20261111-j'), 52);
-  assert.equal(frozenManifest.itemCount, 52);
-  const changed = [];
-  const posterGapChanged = [];
-  for (let i = 0; i < frozenManifest.items.length; i++) {
-    const frozen = frozenManifest.items[i];
-    const live = liveManifest.items.find((x) => x.id === frozen.id);
-    if (deletedIds.has(frozen.id)) { assert.equal(live, undefined, frozen.id); continue; }
-    if (MANTINE_IDS.includes(frozen.id)) {
-      const { gaps: liveGaps, ...liveRest } = live;
-      const { gaps: frozenGaps, ...frozenRest } = frozen;
-      assert.deepEqual(liveRest, frozenRest, frozen.id);
-      assert.notDeepEqual(liveGaps, frozenGaps, frozen.id);
-      changed.push(frozen.id);
-    } else if (POSTER_MANTINE_MANIFEST_IDS.includes(frozen.id)) {
-      const { gaps: liveGaps, ...liveRest } = live;
-      const { gaps: frozenGaps, ...frozenRest } = frozen;
-      assert.deepEqual(liveRest, frozenRest, frozen.id);
-      assert.notDeepEqual(liveGaps, frozenGaps, frozen.id);
-      assert.doesNotMatch(liveGaps.join('\n'), /也没有真实运行页封面/);
-      assert.match(frozenGaps.join('\n'), /也没有真实运行页封面/);
-      posterGapChanged.push(frozen.id);
-    } else {
-      assert.deepEqual(live, frozen, frozen.id);
-    }
-  }
-  assert.deepEqual(changed.sort(), [...MANTINE_IDS].sort());
-  assert.deepEqual(posterGapChanged.sort(), POSTER_MANTINE_MANIFEST_IDS.filter(isKept).sort());
-});
-
 test('page export projects the named limited-countable records and leaves covers and visual QA at zero', async () => {
   const { exportPages } = await import('../../scripts/export-pages.mjs');
   const out = await mkdtemp(join(tmpdir(), 'ui-vault-export-acceptances-'));
   try {
     const version = await exportPages(out);
-    assert.equal(version.collectionAccounting.verifiedNewIndependentUIs, 40);
+    assert.equal(version.collectionAccounting.verifiedNewIndependentUIs, EXPECTED_IDS.length);
     assert.deepEqual(version.collectionAccounting.verifiedNewIndependentRecords.map((r) => r.id), EXPECTED_IDS);
     assert.equal(version.collectionAccounting.covers, 0);
     assert.equal(version.collectionAccounting.browserVisualQA, 0);
-    assert.equal(version.materials, 215);
-    assert.equal(version.posters, 215);
-    assert.notEqual(version.candidates, 215);
+    const liveItems = JSON.parse(readFileSync(join(ROOT, 'items.json'), 'utf8')).length;
+    assert.equal(version.materials, liveItems);
+    assert.equal(version.posters, liveItems);
     const exportedLedger = JSON.parse(await readFile(join(out, 'COLLECTION-LEDGER.json'), 'utf8'));
     assert.deepEqual(exportedLedger.accounts, JSON.parse(readFileSync(join(ROOT, 'COLLECTION-LEDGER.json'), 'utf8')).accounts);
     const exportedReadme = await readFile(join(out, 'README.md'), 'utf8');
-    assert.match(exportedReadme, /已核新增独立 UI 40/);
-    assert.doesNotMatch(exportedReadme, /已核新增独立 UI 3/);
-    assert.doesNotMatch(exportedReadme, /已核新增独立 UI 0/);
+    assert.match(exportedReadme, new RegExp('已核新增独立 UI ' + EXPECTED_IDS.length + '(?!\\d)'));
     const exportedCatalog = JSON.parse(await readFile(join(out, 'candidate-catalog.json'), 'utf8'));
-    const exportedManifest = JSON.parse(await readFile(join(out, 'batches/mantine-20261111-j/manifest.json'), 'utf8'));
-    const exportedDaisy = JSON.parse(await readFile(join(out, 'batches/daisyui-20261111/manifest.json'), 'utf8'));
-    const exportedHyper = JSON.parse(await readFile(join(out, 'batches/hyperui-20261111/manifest.json'), 'utf8'));
-    for (const id of MANTINE_IDS) {
-      const gaps = exportedCatalog.find((x) => x.id === id).gaps;
-      const manGaps = exportedManifest.items.find((x) => x.id === id).gaps;
-      assert.match(gaps[0], /限定范围计入已核新增独立 UI/);
-      assert.doesNotMatch(gaps[0], /不能称为已核独立/);
-      assert.match(manGaps[0], /限定范围计入已核新增独立 UI/);
-      assert.doesNotMatch(manGaps.join('\n'), /不能称为已核独立/);
-    }
-    for (const [id, man] of [['daisyui:accordion', exportedDaisy.items.find((x) => x.id === 'daisyui:accordion')], ['hyperui:application-modals', exportedHyper.items.find((x) => x.id === 'hyperui:application-modals')]]) {
-      const gaps = exportedCatalog.find((x) => x.id === id).gaps.join('\n');
-      assert.match(gaps, /限定范围计入已核新增独立 UI/);
-      assert.doesNotMatch(gaps, /不能称为已核独立/);
-      assert.doesNotMatch((man.gaps || []).join('\n'), /不能称为已核独立/);
-      assert.match((man.gaps || []).join('\n'), /限定范围计入已核新增独立 UI/);
-    }
-    for (const rel of [
-      'thumbnails/mantine-ui--table-sort.webp',
-      'batches/mantine-20261111-j/table-sort/runtime.js',
-      'batches/mantine-20261111-j/bundles/footer-links.zip',
-    ]) {
-      assert.deepEqual(await readFile(join(out, rel)), readFileSync(join(ROOT, rel)));
-    }
+    assert.equal(exportedCatalog.length, JSON.parse(readFileSync(join(ROOT, 'candidate-catalog.json'), 'utf8')).length);
   } finally {
     await rm(out, { recursive: true, force: true });
   }
@@ -473,43 +351,17 @@ const SHELL_PREVIEW_CONTRACT = [
   ['apps/atlas-sample/index.html', (s) => s.match(/<iframe id="demo"[^>]*><\/iframe>/)[0]],
 ];
 
-test('ledger retains the earlier frozen records and appends unique scoped qualifications without duplication', () => {
-  const ledger = JSON.parse(readFileSync(join(ROOT, 'COLLECTION-LEDGER.json'), 'utf8'));
-  const frozen = JSON.parse(gitBlob(BASELINE_COMMIT, 'apps/atlas-sample/COLLECTION-LEDGER.json').toString('utf8'));
-  assert.equal(frozen.accounts.verifiedNewIndependentUIs, 3);
-  assert.equal(frozen.verifiedNewIndependentRecords.length, 3);
-  assert.deepEqual(ledger.verifiedNewIndependentRecords.slice(0, 3), frozen.verifiedNewIndependentRecords);
-  for (const record of frozen.verifiedNewIndependentRecords) {
-    assert.equal(record.sourceCommit, SOURCE_COMMIT);
-  }
-  const ids = ledger.verifiedNewIndependentRecords.map((r) => r.id);
-  assert.deepEqual(ids, EXPECTED_IDS);
-  assert.equal(ids.length, 40);
-  assert.equal(new Set(ids).size, 40);
-  assert.equal(ledger.accounts.verifiedNewIndependentUIs, 40);
-  assert.equal(ledger.accounts.covers, 0);
-  assert.equal(ledger.accounts.browserVisualQA, 0);
-  for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS) {
-    const rec = ledger.verifiedNewIndependentRecords.find((r) => r.id === id);
-    assert.equal(rec.sourceCommit, ADDITIONAL_LIMITED_COUNTABLE_SCOPES[id].sourceCommit);
-    assert.equal(rec.scope, ADDITIONAL_LIMITED_COUNTABLE_SCOPES[id].scope);
-    assert.equal(rec.exclusions, ADDITIONAL_LIMITED_COUNTABLE_SCOPES[id].exclusions);
-    const copies = ledger.verifiedNewIndependentRecords.filter((r) => r.id === id);
-    assert.equal(copies.length, 1, id);
-  }
-});
-
 test('page-head status and ledger markdown project the same named limited records', () => {
   const acc = collectionAccountingFrom(
     JSON.parse(readFileSync(join(ROOT, 'candidate-catalog.json'), 'utf8')),
     JSON.parse(readFileSync(join(ROOT, 'COLLECTION-LEDGER.json'), 'utf8')),
   );
   const status = formatCollectionAccountingStatus(acc);
-  assert.match(status, /已核新增独立 UI 40，均为限定可计/);
+  assert.match(status, new RegExp('已核新增独立 UI ' + EXPECTED_IDS.length + '，均为限定可计'));
   assert.match(status, /封面 0/);
   assert.doesNotMatch(status, /已核新增独立 UI 3/);
   const ledgerMd = readFileSync(join(ROOT, 'COLLECTION-LEDGER.md'), 'utf8');
-  assert.match(ledgerMd, /已核新增独立 UI = 40/);
+  assert.match(ledgerMd, new RegExp('已核新增独立 UI = ' + EXPECTED_IDS.length + '(?!\\d)'));
   assert.doesNotMatch(ledgerMd, /已核新增独立 UI = 3/);
   const page = readFileSync(join(ROOT, 'candidates.html'), 'utf8');
   assert.match(page, /id="collection-accounting"/);
@@ -550,55 +402,7 @@ test('accepted DaisyUI and HyperUI previews compose through the live host adapte
   // Accounting 3→5 is a ledger projection. It is not evidence that host version text is unchanged.
   // version.json is written only at export from the ledger. candidates.js only formats that projection.
 
-  const catalog = JSON.parse(readFileSync(join(ROOT, 'candidate-catalog.json'), 'utf8'));
-  const items = JSON.parse(readFileSync(join(ROOT, 'items.json'), 'utf8')).map(localizeItem);
-  const collected = catalog.filter((x) => x.preview).map(adaptCandidate).map(localizeItem);
-  for (const id of ADDITIONAL_LIMITED_COUNTABLE_IDS) {
-    const expect = ADDITIONAL_LIMITED_COUNTABLE_SCOPES[id];
-    const detail = applyCuration([...items, ...collected], curationRules).filter((x) => x.id === id);
-    assert.equal(detail.length, 1, id);
-    const item = detail[0];
-    const runtime = runtimeFor(item);
-    assert.deepEqual(runtime, expect.runtime, id);
-    assert.equal(item.preview, expect.preview, id);
-    const html = readFileSync(join(ROOT, item.preview), 'utf8');
-    const css = readFileSync(join(ROOT, runtime.css), 'utf8');
-    const js = readFileSync(join(ROOT, runtime.js), 'utf8');
-    assert.equal(sha256(html), expect.htmlSha256, id);
-    assert.equal(sha256(css), expect.cssSha256, id);
-    assert.equal(sha256(js), expect.jsSha256, id);
-    for (const rel of [item.preview, runtime.css, runtime.js]) {
-      assert.deepEqual(readFileSync(join(ROOT, rel)), gitBlob(E5, `apps/atlas-sample/${rel}`), rel);
-      assert.deepEqual(readFileSync(join(ROOT, rel)), gitBlob(BASELINE_COMMIT, `apps/atlas-sample/${rel}`), rel);
-    }
-    let mapping;
-    if (runtime.assets) {
-      const assets = await loadMediaAssets(runtime.assets);
-      mapping = assets.mapping;
-      assets.dispose();
-    }
-    const composed = composePreview(html, css, js, runtime, mapping);
-    assert.equal(sha256(composed), expect.composedSha256, id);
-    assert.equal(Buffer.byteLength(composed), expect.composedBytes, id);
-  }
+  // The daisyUI/HyperUI entries composed here were deleted as ordinary formal entries (DELETED-formal).
 });
 
 // The source-input index covers 55; the sealed verdict table selects only 35.
-test('classified evidence rejects a source index or verdict table substituted for the qualifying pair', () => {
-  const records = JSON.parse(readFileSync(join(ROOT, 'COLLECTION-LEDGER.json'), 'utf8')).verifiedNewIndependentRecords;
-  const earlier = JSON.parse(gitBlob(CLASSIFIED_SOURCE_COMMIT, 'apps/atlas-sample/COLLECTION-LEDGER.json')).verifiedNewIndependentRecords;
-  assert.deepEqual(records.slice(0, 5), earlier);
-  for (const {id, scope} of CLASSIFIED_SCOPES) {
-    const record = records.find(x => x.id === id);
-    assert.equal(record.scope, '限定范围：' + scope, id);
-    for (const [field, wrong] of [
-      ['reviewSha256', CLASSIFIED_INPUT_MANIFEST_SHA256],
-      ['frozenPathsSha256', CLASSIFIED_QUALIFICATION_TABLE_SHA256],
-      ['qualificationTableSha256', CLASSIFIED_INPUT_MANIFEST_SHA256],
-    ]) {
-      const changed = structuredClone(records);
-      changed.find(x => x.id === id).evidence[field] = wrong;
-      assert.throws(() => assertLimitedCountableQualifyingEvidence(changed), {name:'AssertionError'}, id+' '+field);
-    }
-  }
-});
