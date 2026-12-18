@@ -17631,5 +17631,812 @@
       "featured": true,
       "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 8≥2，并通过 reports/aesthetic-20261216b/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
     }
+  },
+  {
+    "id": "hairline:storm",
+    "title": "暴雨线稿：光标引导云朵降雨",
+    "source": "Hairline",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/lucasmarkes/hairline/blob/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/apps/site/public/skill/hairline-storm.html",
+    "website": "https://github.com/lucasmarkes/hairline",
+    "revision": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "交互线稿",
+    "preview": "batches/aesthetic-x-20261218/hairline-storm/index.html",
+    "code": "batches/aesthetic-x-20261218/hairline-storm/originals/apps/site/public/skill/hairline-storm.html",
+    "archive": "batches/aesthetic-x-20261218/hairline-storm/bundle.zip",
+    "description": "Hairline 细线等距线稿：一座积木般的城市街区上空悬着一朵云，云下只有中部落下的雨线能触及屋顶，整体是克制的单色工程制图风格。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "移动光标引导云朵在街区上空移动，雨随云变化；可调 intensity、切换主题与播放。",
+    "styleTags": [
+      "线稿",
+      "等距",
+      "极简"
+    ],
+    "interactionTags": [
+      "光标跟随",
+      "滑杆"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Hairline Hairline 暴雨线稿（光标引导云） hairline svg isometric rain",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "上游 apps/site/public/skill/hairline-storm.html 为自包含单文件（内联 kernel、bench 与 figure 三段脚本及样式），本站把三段内联脚本按文档顺序合并进 runtime.js，样式与 body 原样。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/RealMarvelX/status/2130598389641290040",
+        "handle": "@RealMarvelX",
+        "authorName": "MAIL",
+        "postedAt": "2026-12-09T09:40:15.000Z",
+        "quote": "Hairline → create interactive line-based figures that follow your cursor",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--hairline-storm.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 4,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+1 动效/质感词 动效"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "hairline:storm",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 4≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "hairline:deploy-liftoff",
+    "title": "发射升空线稿",
+    "source": "Hairline",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/lucasmarkes/hairline/blob/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/apps/site/public/skill/hairline-deploy-liftoff.html",
+    "website": "https://github.com/lucasmarkes/hairline",
+    "revision": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "交互线稿",
+    "preview": "batches/aesthetic-x-20261218/hairline-deploy-liftoff/index.html",
+    "code": "batches/aesthetic-x-20261218/hairline-deploy-liftoff/originals/apps/site/public/skill/hairline-deploy-liftoff.html",
+    "archive": "batches/aesthetic-x-20261218/hairline-deploy-liftoff/bundle.zip",
+    "description": "Hairline 细线等距线稿：发射台上的火箭与周边构件以极细线条绘制，表现部署/升空主题。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放线稿动画；光标移动会牵动图形，可调 intensity、切换主题与播放。",
+    "styleTags": [
+      "线稿",
+      "等距",
+      "极简"
+    ],
+    "interactionTags": [
+      "光标跟随",
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Hairline Hairline 发射升空线稿 hairline svg rocket isometric",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "上游 apps/site/public/skill/hairline-deploy-liftoff.html 为自包含单文件（内联 kernel、bench 与 figure 三段脚本及样式），本站把三段内联脚本按文档顺序合并进 runtime.js，样式与 body 原样。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/RealMarvelX/status/2130598389641290040",
+        "handle": "@RealMarvelX",
+        "authorName": "MAIL",
+        "postedAt": "2026-12-09T09:40:15.000Z",
+        "quote": "Hairline → create interactive line-based figures that follow your cursor",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--hairline-deploy-liftoff.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 5,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 动效/质感词 动效,动画"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "hairline:deploy-liftoff",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 5≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "hairline:sidings",
+    "title": "轨道侧线线稿",
+    "source": "Hairline",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/lucasmarkes/hairline/blob/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/apps/site/public/skill/hairline-sidings.html",
+    "website": "https://github.com/lucasmarkes/hairline",
+    "revision": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "交互线稿",
+    "preview": "batches/aesthetic-x-20261218/hairline-sidings/index.html",
+    "code": "batches/aesthetic-x-20261218/hairline-sidings/originals/apps/site/public/skill/hairline-sidings.html",
+    "archive": "batches/aesthetic-x-20261218/hairline-sidings/bundle.zip",
+    "description": "Hairline 细线等距线稿：轨道侧线与沿线构件以细线勾勒，层次分明。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即播放线稿动画；光标移动会牵动图形，可调 intensity、切换主题与播放。",
+    "styleTags": [
+      "线稿",
+      "等距",
+      "极简"
+    ],
+    "interactionTags": [
+      "光标跟随",
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Hairline Hairline 轨道侧线线稿 hairline svg railway isometric",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "上游 apps/site/public/skill/hairline-sidings.html 为自包含单文件（内联 kernel、bench 与 figure 三段脚本及样式），本站把三段内联脚本按文档顺序合并进 runtime.js，样式与 body 原样。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/RealMarvelX/status/2130598389641290040",
+        "handle": "@RealMarvelX",
+        "authorName": "MAIL",
+        "postedAt": "2026-12-09T09:40:15.000Z",
+        "quote": "Hairline → create interactive line-based figures that follow your cursor",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--hairline-sidings.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 6,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+3 动效/质感词 动效,动画,轨道"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "hairline:sidings",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 6≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "paper-shaders:mesh",
+    "title": "流动网格渐变",
+    "source": "Paper Shaders",
+    "license": "Apache-2.0",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/paper-design/shaders/blob/0b37965274993bdc37217cdb70bbbed6360a3b40/packages/shaders/src/vertex-shader.ts",
+    "website": "https://github.com/paper-design/shaders",
+    "revision": "0b37965274993bdc37217cdb70bbbed6360a3b40",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261218/paper-shaders-mesh/index.html",
+    "code": "batches/aesthetic-x-20261218/paper-shaders-mesh/originals/packages/shaders/src/vertex-shader.ts",
+    "archive": "batches/aesthetic-x-20261218/paper-shaders-mesh/bundle.zip",
+    "description": "Paper Shaders 的 Mesh Gradient 着色器：多团柔和色彩在画布上缓慢流动、混合，形成有机的网格渐变背景。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即自动流动播放。",
+    "styleTags": [
+      "渐变",
+      "流体",
+      "柔和"
+    ],
+    "interactionTags": [
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Paper Shaders Paper Shaders 流动网格渐变 paper shaders webgl mesh gradient background",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "packages/shaders/src 上游原样；演示按上游 React 包装组件的 default preset 参数，由本站写成 vanilla 挂载（tools/aesthetic-picks/c/demos/paper-mesh.js）。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "demoSource": "tools/aesthetic-picks/c/demos/paper-mesh.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/unpaidalpha/status/2133140500441866466",
+        "handle": "@unpaidalpha",
+        "authorName": "UNPAID ALPHA ✦",
+        "postedAt": "2026-12-16T10:01:41.000Z",
+        "quote": "zero-dependency canvas shaders you install from npm and drop in as backgrounds",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--paper-shaders-mesh.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 7,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+4 动效/质感词 动效,webgl,shader,渐变"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "paper-shaders:mesh",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 7≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "paper-shaders:godrays",
+    "title": "体积光束",
+    "source": "Paper Shaders",
+    "license": "Apache-2.0",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/paper-design/shaders/blob/0b37965274993bdc37217cdb70bbbed6360a3b40/packages/shaders/src/vertex-shader.ts",
+    "website": "https://github.com/paper-design/shaders",
+    "revision": "0b37965274993bdc37217cdb70bbbed6360a3b40",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261218/paper-shaders-godrays/index.html",
+    "code": "batches/aesthetic-x-20261218/paper-shaders-godrays/originals/packages/shaders/src/vertex-shader.ts",
+    "archive": "batches/aesthetic-x-20261218/paper-shaders-godrays/bundle.zip",
+    "description": "Paper Shaders 的 God Rays 着色器：蓝紫色光束从画面深处向外放射，带体积光般的明暗层次。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即自动播放光束流动。",
+    "styleTags": [
+      "光效",
+      "放射",
+      "深色"
+    ],
+    "interactionTags": [
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Paper Shaders Paper Shaders 体积光束 paper shaders webgl god rays background",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "packages/shaders/src 上游原样；演示按上游 React 包装组件的 default preset 参数，由本站写成 vanilla 挂载（tools/aesthetic-picks/c/demos/paper-godrays.js）。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "demoSource": "tools/aesthetic-picks/c/demos/paper-godrays.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/unpaidalpha/status/2133140500441866466",
+        "handle": "@unpaidalpha",
+        "authorName": "UNPAID ALPHA ✦",
+        "postedAt": "2026-12-16T10:01:41.000Z",
+        "quote": "zero-dependency canvas shaders you install from npm and drop in as backgrounds",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--paper-shaders-godrays.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 光效",
+        "+4 动效/质感词 动效,webgl,shader,光效"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "paper-shaders:godrays",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "paper-shaders:liquid",
+    "title": "液态金属（点击换形状）",
+    "source": "Paper Shaders",
+    "license": "Apache-2.0",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/paper-design/shaders/blob/0b37965274993bdc37217cdb70bbbed6360a3b40/packages/shaders/src/vertex-shader.ts",
+    "website": "https://github.com/paper-design/shaders",
+    "revision": "0b37965274993bdc37217cdb70bbbed6360a3b40",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261218/paper-shaders-liquid/index.html",
+    "code": "batches/aesthetic-x-20261218/paper-shaders-liquid/originals/packages/shaders/src/vertex-shader.ts",
+    "archive": "batches/aesthetic-x-20261218/paper-shaders-liquid/bundle.zip",
+    "description": "Paper Shaders 的 Liquid Metal 着色器：铬金属质感的形体带有流动高光与折射边缘，呈现液态金属效果。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即自动流动；点击画面切换金属形体的形状。",
+    "styleTags": [
+      "金属",
+      "材质",
+      "高光"
+    ],
+    "interactionTags": [
+      "自动播放",
+      "点击"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Paper Shaders Paper Shaders 液态金属（点击换形状） paper shaders webgl liquid metal chrome",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "packages/shaders/src 上游原样；演示按上游 React 包装组件的 default preset 参数，由本站写成 vanilla 挂载（tools/aesthetic-picks/c/demos/paper-liquid.js）。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "demoSource": "tools/aesthetic-picks/c/demos/paper-liquid.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/unpaidalpha/status/2133140500441866466",
+        "handle": "@unpaidalpha",
+        "authorName": "UNPAID ALPHA ✦",
+        "postedAt": "2026-12-16T10:01:41.000Z",
+        "quote": "zero-dependency canvas shaders you install from npm and drop in as backgrounds",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--paper-shaders-liquid.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 7,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+4 动效/质感词 动效,webgl,shader,liquid"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "paper-shaders:liquid",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 7≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "matterjs:cloth",
+    "title": "可拖拽布料",
+    "source": "Matter.js",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/liabru/matter-js/blob/b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5/build/matter.js",
+    "website": "https://github.com/liabru/matter-js",
+    "revision": "b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "物理交互",
+    "preview": "batches/aesthetic-x-20261218/matterjs-cloth/index.html",
+    "code": "batches/aesthetic-x-20261218/matterjs-cloth/originals/build/matter.js",
+    "archive": "batches/aesthetic-x-20261218/matterjs-cloth/bundle.zip",
+    "description": "Matter.js 官方 cloth 示例：由质点与约束连成的网格布料在重力下垂坠、摆动，线框呈现柔软的布面。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "用鼠标按住布料上的点拖拽、甩动，松手后布料继续受重力与约束摆动。",
+    "styleTags": [
+      "物理拟态",
+      "线框"
+    ],
+    "interactionTags": [
+      "拖拽"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Matter.js Matter.js 可拖拽布料 matter.js physics cloth constraint",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "build/matter.js 与 examples/cloth.js 为上游原样；本站入口只补全局 Matter，并以普通内联 script 元素执行上游示例（预览 CSP 允许 unsafe-inline，不使用 eval），并把示例画布移入舞台、按预览尺寸缩放。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "demoSource": "tools/aesthetic-picks/c/demos/matter-cloth.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/RealMarvelX/status/2130598389641290040",
+        "handle": "@RealMarvelX",
+        "authorName": "MAIL",
+        "postedAt": "2026-12-09T09:40:15.000Z",
+        "quote": "Matter.js → add realistic physics, collisions, gravity and bouncing objects to web projects",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--matterjs-cloth.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 物理拟态",
+        "+4 动效/质感词 动效,拟态,拖拽,物理"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "matterjs:cloth",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "matterjs:softbody",
+    "title": "软体堆叠与鼠标拖拽",
+    "source": "Matter.js",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/liabru/matter-js/blob/b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5/build/matter.js",
+    "website": "https://github.com/liabru/matter-js",
+    "revision": "b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "物理交互",
+    "preview": "batches/aesthetic-x-20261218/matterjs-softbody/index.html",
+    "code": "batches/aesthetic-x-20261218/matterjs-softbody/originals/build/matter.js",
+    "archive": "batches/aesthetic-x-20261218/matterjs-softbody/bundle.zip",
+    "description": "Matter.js 官方 softBody 示例：多个由粒子和约束构成的软体方块与长条相互碰撞、挤压变形。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "用鼠标拖拽软体，软体会被拉伸、碰撞并回弹。",
+    "styleTags": [
+      "物理拟态",
+      "线框"
+    ],
+    "interactionTags": [
+      "拖拽"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Matter.js Matter.js 软体与鼠标拖拽 matter.js physics soft body",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "build/matter.js 与 examples/softBody.js 为上游原样；本站入口只补全局 Matter，并以普通内联 script 元素执行上游示例（预览 CSP 允许 unsafe-inline，不使用 eval），并把示例画布移入舞台、按预览尺寸缩放。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "demoSource": "tools/aesthetic-picks/c/demos/matter-softbody.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/RealMarvelX/status/2130598389641290040",
+        "handle": "@RealMarvelX",
+        "authorName": "MAIL",
+        "postedAt": "2026-12-09T09:40:15.000Z",
+        "quote": "Matter.js → add realistic physics, collisions, gravity and bouncing objects to web projects",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--matterjs-softbody.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 9,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+2 风格标签 物理拟态",
+        "+4 动效/质感词 动效,粒子,拟态,拖拽"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "matterjs:softbody",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 9≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "cobe:globe",
+    "title": "可拖动 点阵地球仪",
+    "source": "cobe",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/shuding/cobe/blob/a67c34e01eccc2a0a4095b1431d4d1ed931a8e98/src/webgl.js",
+    "website": "https://github.com/shuding/cobe",
+    "revision": "a67c34e01eccc2a0a4095b1431d4d1ed931a8e98",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "背景动效",
+    "preview": "batches/aesthetic-x-20261218/cobe-globe/index.html",
+    "code": "batches/aesthetic-x-20261218/cobe-globe/originals/src/webgl.js",
+    "archive": "batches/aesthetic-x-20261218/cobe-globe/bundle.zip",
+    "description": "cobe 渲染的深色点阵地球，大陆由发光小点构成，粉色标记点之间以弧线相连，边缘有柔和光晕。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "地球自动缓慢旋转；按住拖动可自由旋转地球。",
+    "styleTags": [
+      "点阵",
+      "深色",
+      "光晕"
+    ],
+    "interactionTags": [
+      "自动播放",
+      "拖拽"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "cobe cobe 可拖动 WebGL 地球仪 cobe webgl globe markers",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "src/ 与 scripts/build.js 为上游原样；着色器占位符 __GLOBE_*__、__MARKER_*__、__ARC_*__、__TEXTURE__ 按上游 scripts/build.js 的同样步骤用 glslx 0.3.1 编译后以 esbuild define 注入；演示按上游 README 的地球仪用法（标记点与弧线）由本站写成，并加自动旋转与拖动旋转。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "demoSource": "tools/aesthetic-picks/c/demos/cobe.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/naka_1717/status/2132407750667702420",
+        "handle": "@naka_1717",
+        "authorName": "ためトラ",
+        "postedAt": "2026-12-14T09:30:00.000Z",
+        "quote": "たった5KBで回るWebGL地球儀。",
+        "quoteField": "note_tweet.text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--cobe-globe.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 7,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+4 动效/质感词 动效,webgl,光晕,拖拽"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "cobe:globe",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 7≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "mojs:bursts",
+    "title": "点击爆裂动效",
+    "source": "mo.js",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/legomushroom/mojs/blob/0a9cf9a87dd5637e6fa770755e79048489bcf817/src/mojs.babel.js",
+    "website": "https://github.com/legomushroom/mojs",
+    "revision": "0a9cf9a87dd5637e6fa770755e79048489bcf817",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "微交互",
+    "preview": "batches/aesthetic-x-20261218/mojs-bursts/index.html",
+    "code": "batches/aesthetic-x-20261218/mojs-bursts/originals/src/mojs.babel.js",
+    "archive": "batches/aesthetic-x-20261218/mojs-bursts/bundle.zip",
+    "description": "mo.js Burst 爆裂动效：彩色圆点、方块、多边形与白色短线从点击处向外迸射并缩小消失。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "点击任意位置在该处迸出爆裂；打开后也会自动在不同位置循环播放几次爆裂。",
+    "styleTags": [
+      "彩色",
+      "粒子"
+    ],
+    "interactionTags": [
+      "点击",
+      "自动播放"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "mo.js mo.js 点击爆裂动效 mo.js burst motion graphics",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "src/ 为上游原样源码（含 CoffeeScript 模块）；打包时用上游 devDependency coffeescript 2.7.0 以 bare 模式把 .coffee 编译为 JS，并复现上游 webpack 的别名与 build.revision/build.mode 定义。爆裂用法参照上游 dev/index.js，由本站写成点击触发的演示。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "demoSource": "tools/aesthetic-picks/c/demos/mojs.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/AKhomssi/status/2129971447078498587",
+        "handle": "@AKhomssi",
+        "authorName": "EL KHOMSSI ABDERRAHIM⏳",
+        "postedAt": "2026-12-07T16:09:00.000Z",
+        "quote": "mo.js — Motion graphics, bursts and expressive effects",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--mojs-bursts.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 7,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+4 动效/质感词 动效,motion,粒子,粒"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "mojs:bursts",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 7≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
+  },
+  {
+    "id": "twojs:lissajous",
+    "title": "利萨如光带",
+    "source": "Two.js",
+    "license": "MIT",
+    "licenseStatus": "明确开源",
+    "entryType": "source",
+    "upstream": "https://github.com/jonobr1/two.js/blob/47dc4f43974fc439a5f74bb800362a17bd5779e4/build/two.js",
+    "website": "https://github.com/jonobr1/two.js",
+    "revision": "47dc4f43974fc439a5f74bb800362a17bd5779e4",
+    "batch": "aesthetic-x-20261218",
+    "category": "视觉与动效",
+    "format": "组件与效果",
+    "kind": "生成艺术",
+    "preview": "batches/aesthetic-x-20261218/twojs-lissajous/index.html",
+    "code": "batches/aesthetic-x-20261218/twojs-lissajous/originals/build/two.js",
+    "archive": "batches/aesthetic-x-20261218/twojs-lissajous/bundle.zip",
+    "description": "用 Two.js 路径绘制的三条彩色利萨如曲线，持续流动交错，形成发光的编织光带。上游原样源码按固定 SHA 构建为站内可运行预览，ZIP 内含源码、LICENSE 与依赖许可。",
+    "behavior": "打开即自动流动；移动光标改变曲线频率，光带形态随之变化。",
+    "styleTags": [
+      "生成艺术",
+      "霓虹",
+      "深色"
+    ],
+    "interactionTags": [
+      "自动播放",
+      "光标跟随"
+    ],
+    "purposeTags": [
+      "视觉与动效"
+    ],
+    "keywords": "Two.js Two.js 利萨如光带 two.js canvas lissajous generative",
+    "buildStatus": "固定 SHA 源码经 esbuild 构建；站内预览挂载、脚本化指针交互、许可与本机路径检查见 reports/aesthetic-20261218/ACCEPTANCE.md",
+    "gaps": [
+      "构建为本站用 esbuild 单文件打包，非上游官方发布产物。",
+      "build/two.js 为上游原样构建；演示由本站写成（tools/aesthetic-picks/c/demos/two.js），用 Two.js 路径绘制随光标改变频率的利萨如光带。",
+      "独立人工验收尚未进行：本条只通过本站可复现的自动检查（源码构建、预览挂载、交互脚本、许可、本机路径），不是人工视觉/交互验收。"
+    ],
+    "thirdParty": [],
+    "demoSource": "tools/aesthetic-picks/c/demos/two.js",
+    "citations": [
+      {
+        "platform": "X",
+        "postUrl": "https://x.com/HoodieFade_/status/2127070126633541747",
+        "handle": "@HoodieFade_",
+        "authorName": "Hoodie",
+        "postedAt": "2026-11-29T16:00:11.000Z",
+        "quote": "two.js → 2D drawing for the web",
+        "quoteField": "text"
+      }
+    ],
+    "thumbnail": "thumbnails/aesthetic--twojs-lissajous.webp",
+    "aestheticReview": {
+      "rulesVersion": "2026-12-16",
+      "score": 7,
+      "threshold": 2,
+      "reasons": [
+        "+1 独立项目展示件",
+        "+2 类别 视觉与动效",
+        "+4 动效/质感词 动效,canvas,霓虹,发光"
+      ]
+    },
+    "formalAcceptance": {
+      "standard": "美观特别（2026-12-16 起）",
+      "status": "passed",
+      "report": "reports/aesthetic-20261218/ACCEPTANCE.md",
+      "independentHumanReview": "not_run"
+    },
+    "editorialApproval": {
+      "id": "twojs:lissajous",
+      "featured": true,
+      "evidence": "按 tools/x-picks/COLLECTING.md 新门槛打分 7≥2，并通过 reports/aesthetic-20261218/ACCEPTANCE.md 的自动检查；独立人工验收尚未进行。"
+    }
   }
 ]

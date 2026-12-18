@@ -1,0 +1,6 @@
+Upstream: https://github.com/liabru/matter-js @ b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5
+License: MIT
+Built from the upstream lockfile install (frozen) with esbuild 0.28.2 as one IIFE.
+entry.tsx is the local mount wrapper.
+build/matter.js 与 examples/cloth.js 为上游原样；本站入口只补全局 Matter，并以普通内联 script 元素执行上游示例（预览 CSP 允许 unsafe-inline，不使用 eval），并把示例画布移入舞台、按预览尺寸缩放。
+Original sources: originals/; bundled third-party licenses: THIRD-PARTY.md.

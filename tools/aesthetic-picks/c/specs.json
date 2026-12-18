@@ -1,0 +1,376 @@
+{
+ "gapsBase": [
+  "构建为本站用 esbuild 单文件打包，非上游官方发布产物。"
+ ],
+ "libs": {
+  "hairline": {
+   "dir": "../aesthetic-r11/src/lucasmarkes-hairline",
+   "repo": "https://github.com/lucasmarkes/hairline",
+   "source": "Hairline",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2130598389641290040",
+    "quote": "Hairline → create interactive line-based figures that follow your cursor"
+   }
+  },
+  "paper": {
+   "dir": "../aesthetic-r11/src/paper-design-shaders",
+   "repo": "https://github.com/paper-design/shaders",
+   "source": "Paper Shaders",
+   "license": "Apache-2.0",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE",
+    "NOTICE"
+   ],
+   "cite": {
+    "post": "2133140500441866466",
+    "quote": "zero-dependency canvas shaders you install from npm and drop in as backgrounds"
+   }
+  },
+  "matter": {
+   "dir": "../aesthetic-r11/src/liabru-matter-js",
+   "repo": "https://github.com/liabru/matter-js",
+   "source": "Matter.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2130598389641290040",
+    "quote": "Matter.js → add realistic physics, collisions, gravity and bouncing objects to web projects"
+   }
+  },
+  "cobe": {
+   "dir": "../aesthetic-r11/src/shuding-cobe",
+   "repo": "https://github.com/shuding/cobe",
+   "source": "cobe",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2132407750667702420",
+    "quote": "たった5KBで回るWebGL地球儀。"
+   },
+   "esbuildArgs": [
+    "--define:__TEXTURE__=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAACAAQAAAADMzoqnAAAEDElEQVR42tTUMWzdRBzH8a+fQ5yhxGWiCNQ3diRslYrq7EsHdhH2gVYdYAB8AcSEKPuSrmzdVeldYIiYsouhrkDNglqnQfSquP4hy+d7Z+c1GVjgu9RqP/3f+d69hy7oPwg2C3X99FrQwAwwolgNLKii6+bu68CX9FVT8I0Hl4F3DImyMWi51oMuRyoZvio9OJYkkwSQWN6XzP2rA3gsSSdbnaIr444k1bnlGSpkOJQk13lggwz1nZoUl6vRkQctkAmuvpCvxBXyNYUcMNfLPQUg2nkEDFDolaJoS/lc0dKAynsjsJH1Dw9v1fOahsT/D18LRf+w8ZHNKyB7qVEDaGjILJCPQFHB/M+PJTnaHWwHnJY114E3qrR7RDXApbW61JDjNpD8mEiSKXuQ3lGoSmpgDUpJdekANtN9hUxSQddc6k4H4LNUy+rE9iCX1EimA/EpNYnpgT8rusfFCNDXj33Z8aSMwN/4EkkL/WKHYUce/MWQpHvat8OwXQ/+iMGpnB/2ai951AMbL/GbdvrHhdu758EPMVBDV/HrYZ0dqG9zBSh/vvvi4PfhowhJUt2Dr99dyIP6yghUPeCtPQ/qnSUow5Zvzj7Z04m62q2tAIoANhQOs/mgHgHjP1jwwF2zAeSSBrpvhgmbhDKpGXZz8lx97RqhdenhAEIty1LV68sX1rMzICmrdS8llUfqaohaVLMlWPQ33xH1qIou3+J0V5KeE3WrWg/vq0ey3Ygn9KUGyKrUBnDYgVIGn6UDdieAZ7LzpliusN2BY7sZwJFM7uZPiEtk1gI4EXk1r9eJKwxL0JDbt90YpG4JTmtykzVjQARkyUzapIy6vgQtZGb2BZa4K8WD8DV2pGZ2PWFULhe+xjXp9uxysk3cuhog8QCbklhGlQr3oQKbmK0zoAJu5D3gTfs5U1DjF7HApq0ZpyUwQLY/AYm/Qqm/jOnByX3iwj+obQCSg5P1KZCJACdP053JEnLRUhw/vdFOJzTRZtnJ0HRCG70u70Hx4DyQGwpD1BSAvWQnoAEo5BjaGR+13Bik3xJXeFDKbfkr8v1KILnbfuZ3xM2l2gO/Sx0SlwXwuAeJBDNCqQel9qvhLwyMQNWD3WpY064ChXbtsOtqbQys/6XsQSnVjEDLaMIUZGo8mBztFMzb1wJ3EfD3oAlnPwVV/6e7CNQD2B2/RS7bg+3wk7KYAKbNKy5fBDYi0DAtM2xGvGZFl0bzpiWWrQjYs8Bwm1Aeg5CNJrCi1ETAcH7FhYALuvqvQW44v9Twf8hwfjlxmWXah0TN8urKnFGJi++OujQGDb5UOu5BS1Th/EqZltVngCbZMNWoAXKF4hGf6q4kBxQrgcKOEk0DmMtXhcdQC7b4Z8R0aUcVAACmec3sn2VLEQAAAABJRU5ErkJggg==\"",
+    "--define:__GLOBE_VERT__=\"attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}\"",
+    "--define:__GLOBE_FRAG__=\"precision highp float;uniform vec2 v,F,y;uniform vec3 C,D;uniform float n,z,G,L,o;uniform vec4 m,A;uniform sampler2D H;float E;mat3 M(float a,float b){float d=cos(a),e=cos(b),f=sin(a),g=sin(b);return mat3(e,g*f,-g*d,0,d,f,g,e*-f,e*d);}float c;vec2 I(vec3 d,float p,out float B){float r=max(2.,floor(log2(2.236068*n*3.141593*(1.-d.y*d.y))*.72021)),q=9.;vec2 i=floor(pow(1.618034,r)/2.236068*vec2(1,1.618034)+.5),e=fract((i+1.)*.618034)*6.283185-3.883222,f=-2.*i,g=vec2(p,d.y/c-1.),s=floor(vec2(f.y*g.x-e.y*(g.y*n+1.),-f.x*g.x+e.x*(g.y*n+1.))/(e.x*f.y-f.x*e.y)),t;for(float j=0.;j<4.;j+=1.){vec2 u=vec2(mod(j,2.),floor(j*.5));float k=dot(i,s+u),h=c*(1.-2.*k*E);if(abs(h)>sin(c*3.141593*.5))continue;float a=abs(k),b=0.;a>=16384.?(a-=16384.,b+=.868872):0.,a>=8192.?(a-=8192.,b+=.934436):0.,a>=4096.?(a-=4096.,b+=.467218):0.,a>=2048.?(a-=2048.,b+=.733609):0.,a>=1024.?(a-=1024.,b+=.866804):0.,a>=512.?(a-=512.,b+=.433402):0.,a>=256.?(a-=256.,b+=.216701):0.,a>=128.?(a-=128.,b+=.108351):0.,a>=64.?(a-=64.,b+=.554175):0.,a>=32.?(a-=32.,b+=.777088):0.,a>=16.?(a-=16.,b+=.888544):0.,a>=8.?(a-=8.,b+=.944272):0.,a>=4.?(a-=4.,b+=.472136):0.,a>=2.?(a-=2.,b+=.236068):0.,a>=1.?(a-=1.,b+=.618034):0.;float l=sqrt(1.-h*h),w=fract(b)*sign(k)*6.283185;b=atan(d.x,d.z)+c*(mod(w-p+3.141593,6.283185)-3.141593);float x=length(d-vec3(l*sin(b),h,l*cos(b)));if(x<q)q=x,t=vec2(w,asin(h)/c);}B=q/c;return t;}void main(){E=1./n;vec2 h=1./v,e=(gl_FragCoord.xy*h*2.-1.)/z-F*vec2(1,-1)*h;e.x*=v.x*h.y;float p=dot(e,e),f=0.;vec4 b=vec4(0);bool w=o<1.;c=max(1.-L,.01);float q=y.y*c;vec2 d=e/.8-vec2(0,sin(q)*(1./c-1.));float r=1.-dot(d,d)*c*c;vec3 a=vec3(d*c,sqrt(r));float i=a.z;a=a*M(q,0.);float s=atan(a.x,a.z);if(r>=0.&&abs(a.y)<=sin(c*3.141593*.5)&&abs(s)<=c*3.141593){float g;vec4 x=vec4(0);vec2 j=I(a,mod(y.x-s/c+4.712389,6.283185)-3.141593,g);float k=max(texture2D(H,vec2(.5-j.x/6.283185,-(j.y/3.141593+.5))).x,G),B=k*smoothstep(8e-3,0.,g)*pow(i,m.y)*m.x;x+=vec4(C*(mix((1.-B)*pow(i,.4),B,m.z)+.1)+pow(1.-i,4.)*D,1),b+=x*(1.+m.w)*.5;if(w){float t=length(d)*c,J=(1.-t)/c*.8*v.y*z*.5,N=mix(clamp(J,0.,1.),1.,o),u=min(k*smoothstep(8e-3,0.,g)*m.x,1.);A.w>0.?u*=mix(1.,smoothstep(0.,A.w,1.-t),smoothstep(.5,1.,c)):0.;vec3 l=clamp(mix(C,A.rgb,u),0.,1.)*b.a;l=o>0.?mix(l,clamp(b.rgb,0.,1.),o):l,b=vec4(l,b.a)*N*b.a;}}else if(p>.64){float K=sqrt(.2/(p-.64));f=smoothstep(.5,1.,K/(K+1.))*c;}gl_FragColor=b+(w?vec4(clamp(f*D,0.,1.),f)*f*o:vec4(f*D,f));}\"",
+    "--define:__MARKER_VERT__=\"varying vec4 s,j,y;attribute vec2 I;attribute vec3 J,Q;attribute float G,R;uniform vec2 m,K;uniform float D,A,v,t,i,B;void main(){float c=max(1.-B,.01),h=.8/c,e=h+t,k=A*c,l=cos(D),n=sin(D),o=cos(k),f=sin(k);vec3 a=J;float p=l*a.x+n*a.z,q=l*a.z-n*a.x,g=c*asin(clamp(a.y,-1.,1.)),r=abs(p)+abs(q)>0.?c*atan(p,q):0.;vec3 b=vec3(cos(g)*sin(r),sin(g),cos(g)*cos(r)),d=vec3(b.x,o*b.y-f*b.z,f*b.y+o*b.z);vec2 w=vec2(d.x*e,d.y*e+f*(h-.8));float u=G*(i<1.?.52:.42),z=i>0.?u:0.;if(d.z<-z/e&&(t<=0.||length(d.xy)*e+z<h)){gl_Position=vec4(2,2,0,1);return;}float C=m.y/m.x;vec2 x=w+I*u,E=x*vec2(C,1)*v+K*vec2(1,-1)*v/m;gl_Position=vec4(E,0,1),s=vec4(x,w),j=vec4(d,G),y=vec4(Q,R);}\"",
+    "--define:__MARKER_FRAG__=\"precision highp float;varying vec4 s,j,y;uniform vec2 m;uniform float A,v,t,i,B;uniform vec3 M,S;uniform vec2 F;void main(){float c=j.w*.5;if(c<=0.)discard;float d=max(1.-B,.01),e=.8/d,f=e+t,n=A*d,o=cos(n),g=sin(n);vec2 h=(s.xy-vec2(0,g*(e-.8)))/f;float k=dot(h,h),p=e/f;bool C=t>0.&&k>p*p;float l=0.;vec3 u=vec3(0);if(i>0.&&k<=1.){float b=sqrt(1.-k),E=C&&j.z<0.?-b:b;vec3 a=vec3(h,E);bool w=true;if(d<1.){vec3 x=vec3(a.x,o*a.y+g*a.z,-g*a.y+o*a.z);w=abs(x.y)>sin(d*3.141593*.5)||abs(atan(x.x,x.z))>d*3.141593?false:w;}if(w){float N=length(a-j.xyz)*(f/.8);if(N<c){float T=b>0.?pow(b,F.y)*F.x:0.;l=min(1.,(1.-smoothstep(0.,c,N))*T);float q=1.-b,O=q*q;u=O*O*S;}}}float z=0.;if(i<1.&&(j.z>=0.||length(j.xy)*f>=e)){float U=length(s.xy-s.zw),V=clamp(3./(m.y*v),c*.01,c*.5);z=1.-smoothstep(c-V,c,U);}float r=mix(z,l,i);if(r<=0.)discard;vec3 P=y.w>.5?y.xyz:M,W=P+u*(i*l/r);gl_FragColor=vec4(W,r);}\"",
+    "--define:__ARC_VERT__=\"varying vec3 l;varying float m,y,z,h;attribute vec3 i,n,T;attribute float D,E,U;attribute vec2 o,p;uniform vec2 j,F;uniform float G,H,k,I,V;mat3 J(float a,float b){float c=cos(a),d=cos(b),e=sin(a),f=sin(b);return mat3(d,f*e,-f*c,0,c,e,f,d*-e,d*c);}vec3 q(vec3 c,vec3 d,vec3 e,float a){float b=1.-a;return b*b*c+2.*b*a*d+a*a*e;}float g,A,r,B;vec3 s(vec3 a){float d=length(a),f=.8/g;h=B+mod(atan(a.x,a.z)-B+3.141593,6.283186)-3.141593;float b=g*asin(clamp(a.y/d,-1.,1.)),e=g*h;vec3 c=vec3(cos(b)*sin(e),sin(b),cos(b)*cos(e))*(f+d-.8);return vec3(c.x,A*c.y-r*(c.z+.8-f),r*c.y+A*c.z);}void main(){mat3 a=J(0.,G);g=max(1.-V,.01);float K=H*g;A=cos(K),r=sin(K);float d=.8+I;vec3 e=i*d,f=n*d,t=i+n;float u=length(t);vec3 L=u>1e-3?t/u:vec3(0,1,0),v=L*(.8+D),M=a*i;B=atan(M.x,M.z);float w=mix(p.x,p.y,o.x);vec3 N=s(a*q(e,v,f,w+1e-3)),b=s(a*q(e,v,f,w));vec2 c=N.xy-b.xy;float x=length(c);vec2 O=x>0.?vec2(-c.y,c.x)/x:vec2(1,0);float P=j.x/j.y;vec2 Q=b.xy*vec2(1./P,1)*k+F*vec2(1,-1)*k/j,W=Q+O*E*o.y*k;gl_Position=vec4(W,0,1),l=T,m=U,y=b.z,z=length(b.xy-vec2(0,r*(.8/g-.8)))*g/.8,h=g<.5?abs(h)/3.141593:0.;}\"",
+    "--define:__ARC_FRAG__=\"precision highp float;varying vec3 l;varying float m,y,z,h;uniform vec3 S;void main(){if(y<0.&&z<1.)discard;if(h>1.)discard;vec3 a=m>.5?l:S;gl_FragColor=vec4(a,1);}\"",
+    "--define:GLOBE_V_aPosition=\"a\"",
+    "--define:GLOBE_F_renderParams=\"m\"",
+    "--define:GLOBE_F_dots=\"n\"",
+    "--define:GLOBE_F_shading=\"o\"",
+    "--define:GLOBE_F_uResolution=\"v\"",
+    "--define:GLOBE_F_rotation=\"y\"",
+    "--define:GLOBE_F_scale=\"z\"",
+    "--define:GLOBE_F_landColor=\"A\"",
+    "--define:GLOBE_F_baseColor=\"C\"",
+    "--define:GLOBE_F_glowColor=\"D\"",
+    "--define:GLOBE_F_offset=\"F\"",
+    "--define:GLOBE_F_mapBaseBrightness=\"G\"",
+    "--define:GLOBE_F_uTexture=\"H\"",
+    "--define:GLOBE_F_flatten=\"L\"",
+    "--define:MARKER_markerSurface=\"i\"",
+    "--define:MARKER_uResolution=\"m\"",
+    "--define:MARKER_markerElevation=\"t\"",
+    "--define:MARKER_scale=\"v\"",
+    "--define:MARKER_theta=\"A\"",
+    "--define:MARKER_flatten=\"B\"",
+    "--define:MARKER_phi=\"D\"",
+    "--define:MARKER_lightingParams=\"F\"",
+    "--define:MARKER_aMarkerSize=\"G\"",
+    "--define:MARKER_aPosition=\"I\"",
+    "--define:MARKER_aMarkerPos=\"J\"",
+    "--define:MARKER_offset=\"K\"",
+    "--define:MARKER_markerColor=\"M\"",
+    "--define:MARKER_aMarkerColor=\"Q\"",
+    "--define:MARKER_aHasColor=\"R\"",
+    "--define:MARKER_glowColor=\"S\"",
+    "--define:ARC_aArcFrom=\"i\"",
+    "--define:ARC_uResolution=\"j\"",
+    "--define:ARC_scale=\"k\"",
+    "--define:ARC_aArcTo=\"n\"",
+    "--define:ARC_aPosition=\"o\"",
+    "--define:ARC_aArcProgress=\"p\"",
+    "--define:ARC_aArcHeight=\"D\"",
+    "--define:ARC_aArcWidth=\"E\"",
+    "--define:ARC_offset=\"F\"",
+    "--define:ARC_phi=\"G\"",
+    "--define:ARC_theta=\"H\"",
+    "--define:ARC_markerElevation=\"I\"",
+    "--define:ARC_arcColor=\"S\"",
+    "--define:ARC_aArcColor=\"T\"",
+    "--define:ARC_aHasColor=\"U\"",
+    "--define:ARC_flatten=\"V\""
+   ]
+  },
+  "mojs": {
+   "dir": "../aesthetic-r11/src/legomushroom-mojs",
+   "repo": "https://github.com/legomushroom/mojs",
+   "source": "mo.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE.md"
+   ],
+   "cite": {
+    "post": "2129971447078498587",
+    "quote": "mo.js — Motion graphics, bursts and expressive effects"
+   },
+   "esbuildArgs": [
+    "--alias:src=/workspace/ui-vault-20261216-evidence/aesthetic-r11/mojs-src-compiled/src",
+    "--alias:shapes=/workspace/ui-vault-20261216-evidence/aesthetic-r11/mojs-src-compiled/src/shapes",
+    "--alias:delta=/workspace/ui-vault-20261216-evidence/aesthetic-r11/mojs-src-compiled/src/delta",
+    "--alias:easing=/workspace/ui-vault-20261216-evidence/aesthetic-r11/mojs-src-compiled/src/easing",
+    "--alias:tween=/workspace/ui-vault-20261216-evidence/aesthetic-r11/mojs-src-compiled/src/tween",
+    "--alias:vendor=/workspace/ui-vault-20261216-evidence/aesthetic-r11/mojs-src-compiled/src/vendor",
+    "--resolve-extensions=.js,.babel.js",
+    "--define:build.revision=\"1.7.1\"",
+    "--define:build.mode=\"production\""
+   ]
+  },
+  "two": {
+   "dir": "../aesthetic-r11/src/jonobr1-two.js",
+   "repo": "https://github.com/jonobr1/two.js",
+   "source": "Two.js",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2127070126633541747",
+    "quote": "two.js → 2D drawing for the web"
+   }
+  },
+  "tsparticles": {
+   "dir": "../aesthetic-r11/src/tsparticles-tsparticles",
+   "repo": "https://github.com/tsparticles/tsparticles",
+   "source": "tsParticles",
+   "license": "MIT",
+   "licenseStatus": "明确开源",
+   "licenseFiles": [
+    "LICENSE"
+   ],
+   "cite": {
+    "post": "2126438593631596921",
+    "quote": "tsParticles - particles, snow and sparks behind anything"
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hairline:storm",
+   "lib": "hairline",
+   "title": "Hairline 暴雨线稿（光标引导云）",
+   "category": "视觉与动效",
+   "entryDir": "apps/site/public/skill",
+   "allScriptsFromHtml": "apps/site/public/skill/hairline-storm.html",
+   "cssFromHtml": "apps/site/public/skill/hairline-storm.html",
+   "bodyFromHtml": "apps/site/public/skill/hairline-storm.html",
+   "wrapStyle": "",
+   "note": "上游 apps/site/public/skill/hairline-storm.html 为自包含单文件（内联 kernel、bench 与 figure 三段脚本及样式），本站把三段内联脚本按文档顺序合并进 runtime.js，样式与 body 原样。"
+  },
+  {
+   "id": "hairline:deploy-liftoff",
+   "lib": "hairline",
+   "title": "Hairline 发射升空线稿",
+   "category": "视觉与动效",
+   "entryDir": "apps/site/public/skill",
+   "allScriptsFromHtml": "apps/site/public/skill/hairline-deploy-liftoff.html",
+   "cssFromHtml": "apps/site/public/skill/hairline-deploy-liftoff.html",
+   "bodyFromHtml": "apps/site/public/skill/hairline-deploy-liftoff.html",
+   "wrapStyle": "",
+   "note": "上游 apps/site/public/skill/hairline-deploy-liftoff.html 为自包含单文件（内联 kernel、bench 与 figure 三段脚本及样式），本站把三段内联脚本按文档顺序合并进 runtime.js，样式与 body 原样。"
+  },
+  {
+   "id": "hairline:sidings",
+   "lib": "hairline",
+   "title": "Hairline 轨道侧线线稿",
+   "category": "视觉与动效",
+   "entryDir": "apps/site/public/skill",
+   "allScriptsFromHtml": "apps/site/public/skill/hairline-sidings.html",
+   "cssFromHtml": "apps/site/public/skill/hairline-sidings.html",
+   "bodyFromHtml": "apps/site/public/skill/hairline-sidings.html",
+   "wrapStyle": "",
+   "note": "上游 apps/site/public/skill/hairline-sidings.html 为自包含单文件（内联 kernel、bench 与 figure 三段脚本及样式），本站把三段内联脚本按文档顺序合并进 runtime.js，样式与 body 原样。"
+  },
+  {
+   "id": "paper-shaders:mesh",
+   "lib": "paper",
+   "title": "Paper Shaders 流动网格渐变",
+   "category": "视觉与动效",
+   "entryDir": "",
+   "customFile": "tools/aesthetic-picks/c/demos/paper-mesh.js",
+   "noReactMount": true,
+   "body": "<div id=\"shader\" style=\"position:fixed;inset:0\"></div>",
+   "wrapStyle": "background:#000",
+   "note": "packages/shaders/src 上游原样；演示按上游 React 包装组件的 default preset 参数，由本站写成 vanilla 挂载（tools/aesthetic-picks/c/demos/paper-mesh.js）。",
+   "extraCss": "tools/aesthetic-picks/c/demos/paper.css"
+  },
+  {
+   "id": "paper-shaders:godrays",
+   "lib": "paper",
+   "title": "Paper Shaders 体积光束",
+   "category": "视觉与动效",
+   "entryDir": "",
+   "customFile": "tools/aesthetic-picks/c/demos/paper-godrays.js",
+   "noReactMount": true,
+   "body": "<div id=\"shader\" style=\"position:fixed;inset:0\"></div>",
+   "wrapStyle": "background:#000",
+   "note": "packages/shaders/src 上游原样；演示按上游 React 包装组件的 default preset 参数，由本站写成 vanilla 挂载（tools/aesthetic-picks/c/demos/paper-godrays.js）。",
+   "extraCss": "tools/aesthetic-picks/c/demos/paper.css"
+  },
+  {
+   "id": "paper-shaders:liquid",
+   "lib": "paper",
+   "title": "Paper Shaders 液态金属（点击换形状）",
+   "category": "视觉与动效",
+   "entryDir": "",
+   "customFile": "tools/aesthetic-picks/c/demos/paper-liquid.js",
+   "noReactMount": true,
+   "body": "<div id=\"shader\" style=\"position:fixed;inset:0\"></div>",
+   "wrapStyle": "background:#000",
+   "note": "packages/shaders/src 上游原样；演示按上游 React 包装组件的 default preset 参数，由本站写成 vanilla 挂载（tools/aesthetic-picks/c/demos/paper-liquid.js）。",
+   "extraCss": "tools/aesthetic-picks/c/demos/paper.css"
+  },
+  {
+   "id": "matterjs:cloth",
+   "lib": "matter",
+   "title": "Matter.js 可拖拽布料",
+   "category": "视觉与动效",
+   "entryDir": "",
+   "customFile": "tools/aesthetic-picks/c/demos/matter-cloth.js",
+   "noReactMount": true,
+   "body": "<div id=\"stage\"></div>",
+   "wrapStyle": "",
+   "extraCss": "tools/aesthetic-picks/c/demos/matter.css",
+   "extraOriginals": [
+    "build/matter.js",
+    "examples/cloth.js"
+   ],
+   "note": "build/matter.js 与 examples/cloth.js 为上游原样；本站入口只补全局 Matter，并以普通内联 script 元素执行上游示例（预览 CSP 允许 unsafe-inline，不使用 eval），并把示例画布移入舞台、按预览尺寸缩放。"
+  },
+  {
+   "id": "matterjs:softbody",
+   "lib": "matter",
+   "title": "Matter.js 软体与鼠标拖拽",
+   "category": "视觉与动效",
+   "entryDir": "",
+   "customFile": "tools/aesthetic-picks/c/demos/matter-softbody.js",
+   "noReactMount": true,
+   "body": "<div id=\"stage\"></div>",
+   "wrapStyle": "",
+   "extraCss": "tools/aesthetic-picks/c/demos/matter.css",
+   "extraOriginals": [
+    "build/matter.js",
+    "examples/softBody.js"
+   ],
+   "note": "build/matter.js 与 examples/softBody.js 为上游原样；本站入口只补全局 Matter，并以普通内联 script 元素执行上游示例（预览 CSP 允许 unsafe-inline，不使用 eval），并把示例画布移入舞台、按预览尺寸缩放。"
+  },
+  {
+   "id": "cobe:globe",
+   "lib": "cobe",
+   "title": "cobe 可拖动 WebGL 地球仪",
+   "category": "视觉与动效",
+   "entryDir": "",
+   "customFile": "tools/aesthetic-picks/c/demos/cobe.js",
+   "noReactMount": true,
+   "body": "<canvas id=\"cobe\"></canvas>",
+   "wrapStyle": "",
+   "extraCss": "tools/aesthetic-picks/c/demos/cobe.css",
+   "note": "src/ 与 scripts/build.js 为上游原样；着色器占位符 __GLOBE_*__、__MARKER_*__、__ARC_*__、__TEXTURE__ 按上游 scripts/build.js 的同样步骤用 glslx 0.3.1 编译后以 esbuild define 注入；演示按上游 README 的地球仪用法（标记点与弧线）由本站写成，并加自动旋转与拖动旋转。",
+   "extraOriginals": [
+    "src/anchor.js",
+    "src/arc.glslx",
+    "src/globe.frag.glslx",
+    "src/globe.vert.glslx",
+    "src/index.d.ts",
+    "src/index.js",
+    "src/marker.glslx",
+    "src/texture.js",
+    "src/texture.png",
+    "src/webgl.js",
+    "scripts/build.js"
+   ]
+  },
+  {
+   "id": "mojs:bursts",
+   "lib": "mojs",
+   "title": "mo.js 点击爆裂动效",
+   "category": "视觉与动效",
+   "entryDir": "",
+   "customFile": "tools/aesthetic-picks/c/demos/mojs.js",
+   "noReactMount": true,
+   "body": "<div class=\"hint\">点击任意位置，迸出 mo.js 爆裂动效</div>",
+   "wrapStyle": "",
+   "extraCss": "tools/aesthetic-picks/c/demos/mojs.css",
+   "extraOriginals": [
+    "src/burst.babel.js",
+    "src/delta/delta.babel.js",
+    "src/delta/deltas.babel.js",
+    "src/easing/approximate-map.babel.js",
+    "src/easing/approximate.babel.js",
+    "src/easing/bezier-easing.coffee",
+    "src/easing/easing.coffee",
+    "src/easing/mix.coffee",
+    "src/easing/path-easing.coffee",
+    "src/h.coffee",
+    "src/html.babel.js",
+    "src/module.babel.js",
+    "src/mojs.babel.js",
+    "src/motion-path.coffee",
+    "src/shape-swirl.babel.js",
+    "src/shape.babel.js",
+    "src/shapes/bit.babel.js",
+    "src/shapes/circle.coffee",
+    "src/shapes/cross.coffee",
+    "src/shapes/curve.babel.js",
+    "src/shapes/custom.babel.js",
+    "src/shapes/equal.coffee",
+    "src/shapes/line.coffee",
+    "src/shapes/polygon.coffee",
+    "src/shapes/rect.coffee",
+    "src/shapes/shapesMap.coffee",
+    "src/shapes/zigzag.coffee",
+    "src/spriter.babel.js",
+    "src/stagger.babel.js",
+    "src/thenable.babel.js",
+    "src/tunable.babel.js",
+    "src/tween/timeline.babel.js",
+    "src/tween/tween.babel.js",
+    "src/tween/tweenable.babel.js",
+    "src/tween/tweener.babel.js",
+    "src/vendor/resize.coffee"
+   ],
+   "note": "src/ 为上游原样源码（含 CoffeeScript 模块）；打包时用上游 devDependency coffeescript 2.7.0 以 bare 模式把 .coffee 编译为 JS，并复现上游 webpack 的别名与 build.revision/build.mode 定义。爆裂用法参照上游 dev/index.js，由本站写成点击触发的演示。"
+  },
+  {
+   "id": "twojs:lissajous",
+   "lib": "two",
+   "title": "Two.js 利萨如光带",
+   "category": "视觉与动效",
+   "entryDir": "",
+   "customFile": "tools/aesthetic-picks/c/demos/two.js",
+   "noReactMount": true,
+   "body": "<div class=\"hint\">移动光标改变利萨如曲线频率</div>",
+   "wrapStyle": "background:#0b0b12",
+   "extraCss": "tools/aesthetic-picks/c/demos/two.css",
+   "extraOriginals": [
+    "build/two.js"
+   ],
+   "note": "build/two.js 为上游原样构建；演示由本站写成（tools/aesthetic-picks/c/demos/two.js），用 Two.js 路径绘制随光标改变频率的利萨如光带。"
+  }
+ ]
+}

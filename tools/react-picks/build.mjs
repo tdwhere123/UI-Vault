@@ -26,6 +26,7 @@ for(const s of specs.items){
  try{
   if(s.customFile)s.custom=await readFile(join(root,s.customFile),'utf8');
   if(s.entryCode)s.custom=s.entryCode;
+  if(s.allScriptsFromHtml){const h=await readFile(join(repoDir,s.allScriptsFromHtml),'utf8');const m=[...h.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].filter(x=>!/\ssrc=/.test(x[1]));if(!m.length)throw Error('no inline scripts in '+s.allScriptsFromHtml);s.custom=m.map(x=>x[1]).join('\n;\n');s.noReactMount=true;s.extraOriginals=[...new Set([...(s.extraOriginals||[]),s.allScriptsFromHtml])]}
   if(s.scriptFromHtml){const h=await readFile(join(repoDir,s.scriptFromHtml),'utf8');const m=[...h.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];if(m.length!==1)throw Error('expected one inline module script in '+s.scriptFromHtml);s.custom=m[0][1];s.extraOriginals=[...new Set([...(s.extraOriginals||[]),s.scriptFromHtml])]}
   let srcFiles=s.files||[];
   for(const f of srcFiles)if(!existsSync(join(repoDir,f)))throw Error('missing upstream file '+f);

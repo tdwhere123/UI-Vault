@@ -1,0 +1,6 @@
+Upstream: https://github.com/shuding/cobe @ a67c34e01eccc2a0a4095b1431d4d1ed931a8e98
+License: MIT
+Built from the upstream lockfile install (frozen) with esbuild 0.28.2 as one IIFE.
+entry.tsx is the local mount wrapper.
+src/ 与 scripts/build.js 为上游原样；着色器占位符 __GLOBE_*__、__MARKER_*__、__ARC_*__、__TEXTURE__ 按上游 scripts/build.js 的同样步骤用 glslx 0.3.1 编译后以 esbuild define 注入；演示按上游 README 的地球仪用法（标记点与弧线）由本站写成，并加自动旋转与拖动旋转。
+Original sources: originals/; bundled third-party licenses: THIRD-PARTY.md.

@@ -34,5 +34,5 @@
 - 21 个旧源补接批次补了与包/源码/运行绑定的真实 manifest。
 
 <!-- aesthetic-formal:start（由 tools/aesthetic-picks/assemble.mjs 生成）-->
-**正式口径（新，自 2026-12-16 起）**：按「美观特别」新门槛验收通过 28 条（React Bits 16、Anime.js 2、ThreeUI 2、three.js 2、WebGL Fluid Simulation 1、canvas-confetti 1、Rough Notation 1、Rough.js 1、NumberFlow 1、Spectral.js 1；许可 受限 16、明确开源 12），分批：`aesthetic-x-20261216` 21 条（`reports/aesthetic-20261216/ACCEPTANCE.md`）；`aesthetic-x-20261216b` 7 条（`reports/aesthetic-20261216b/ACCEPTANCE.md`）。旧口径 40 条已于 2026-12-16 21:16 删除，不并入。**独立人工验收尚未进行**，本口径只表示可复现自动检查通过。
+**正式口径（新，自 2026-12-16 起）**：按「美观特别」新门槛验收通过 39 条（React Bits 16、Hairline 3、Paper Shaders 3、Anime.js 2、ThreeUI 2、three.js 2、Matter.js 2、WebGL Fluid Simulation 1、canvas-confetti 1、Rough Notation 1、Rough.js 1、NumberFlow 1、Spectral.js 1、cobe 1、mo.js 1、Two.js 1；许可 明确开源 23、受限 16），分批：`aesthetic-x-20261216` 21 条（`reports/aesthetic-20261216/ACCEPTANCE.md`）；`aesthetic-x-20261216b` 7 条（`reports/aesthetic-20261216b/ACCEPTANCE.md`）；`aesthetic-x-20261218` 11 条（`reports/aesthetic-20261218/ACCEPTANCE.md`）。旧口径 40 条已于 2026-12-16 21:16 删除，不并入。**独立人工验收尚未进行**，本口径只表示可复现自动检查通过。
 <!-- aesthetic-formal:end -->

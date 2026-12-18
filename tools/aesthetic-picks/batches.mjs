@@ -2,6 +2,7 @@
 export const BATCHES={
  'aesthetic-x-20261216':{dir:'tools/aesthetic-picks',report:'reports/aesthetic-20261216',label:'2026-12-16'},
  'aesthetic-x-20261216b':{dir:'tools/aesthetic-picks/b',report:'reports/aesthetic-20261216b',label:'2026-12-16 第二批',maxShare:0.3},
+ 'aesthetic-x-20261218':{dir:'tools/aesthetic-picks/c',report:'reports/aesthetic-20261218',label:'2026-12-18 第三批',maxShare:0.3},
 };
 export function currentBatch(env=process.env){const batch=env.AESTHETIC_BATCH||'aesthetic-x-20261216';const c=BATCHES[batch];if(!c)throw Error('unknown aesthetic batch '+batch);return {batch,...c}}
 /** Owner (GitHub user/org) of an upstream blob/tree URL. */

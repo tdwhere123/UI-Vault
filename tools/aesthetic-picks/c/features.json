@@ -1,0 +1,224 @@
+{
+ "hairline:storm": {
+  "kind": "交互线稿",
+  "titleZh": "暴雨线稿：光标引导云朵降雨",
+  "feature": "Hairline 细线等距线稿：一座积木般的城市街区上空悬着一朵云，云下只有中部落下的雨线能触及屋顶，整体是克制的单色工程制图风格。",
+  "behavior": "移动光标引导云朵在街区上空移动，雨随云变化；可调 intensity、切换主题与播放。",
+  "styleTags": [
+   "线稿",
+   "等距",
+   "极简"
+  ],
+  "interactionTags": [
+   "光标跟随",
+   "滑杆"
+  ],
+  "keywords": [
+   "hairline",
+   "svg",
+   "isometric",
+   "rain"
+  ]
+ },
+ "hairline:deploy-liftoff": {
+  "kind": "交互线稿",
+  "titleZh": "发射升空线稿",
+  "feature": "Hairline 细线等距线稿：发射台上的火箭与周边构件以极细线条绘制，表现部署/升空主题。",
+  "behavior": "打开即播放线稿动画；光标移动会牵动图形，可调 intensity、切换主题与播放。",
+  "styleTags": [
+   "线稿",
+   "等距",
+   "极简"
+  ],
+  "interactionTags": [
+   "光标跟随",
+   "自动播放"
+  ],
+  "keywords": [
+   "hairline",
+   "svg",
+   "rocket",
+   "isometric"
+  ]
+ },
+ "hairline:sidings": {
+  "kind": "交互线稿",
+  "titleZh": "轨道侧线线稿",
+  "feature": "Hairline 细线等距线稿：轨道侧线与沿线构件以细线勾勒，层次分明。",
+  "behavior": "打开即播放线稿动画；光标移动会牵动图形，可调 intensity、切换主题与播放。",
+  "styleTags": [
+   "线稿",
+   "等距",
+   "极简"
+  ],
+  "interactionTags": [
+   "光标跟随",
+   "自动播放"
+  ],
+  "keywords": [
+   "hairline",
+   "svg",
+   "railway",
+   "isometric"
+  ]
+ },
+ "paper-shaders:mesh": {
+  "kind": "背景动效",
+  "titleZh": "流动网格渐变",
+  "feature": "Paper Shaders 的 Mesh Gradient 着色器：多团柔和色彩在画布上缓慢流动、混合，形成有机的网格渐变背景。",
+  "behavior": "打开即自动流动播放。",
+  "styleTags": [
+   "渐变",
+   "流体",
+   "柔和"
+  ],
+  "interactionTags": [
+   "自动播放"
+  ],
+  "keywords": [
+   "paper shaders",
+   "webgl",
+   "mesh gradient",
+   "background"
+  ]
+ },
+ "paper-shaders:godrays": {
+  "kind": "背景动效",
+  "titleZh": "体积光束",
+  "feature": "Paper Shaders 的 God Rays 着色器：蓝紫色光束从画面深处向外放射，带体积光般的明暗层次。",
+  "behavior": "打开即自动播放光束流动。",
+  "styleTags": [
+   "光效",
+   "放射",
+   "深色"
+  ],
+  "interactionTags": [
+   "自动播放"
+  ],
+  "keywords": [
+   "paper shaders",
+   "webgl",
+   "god rays",
+   "background"
+  ]
+ },
+ "paper-shaders:liquid": {
+  "kind": "背景动效",
+  "titleZh": "液态金属（点击换形状）",
+  "feature": "Paper Shaders 的 Liquid Metal 着色器：铬金属质感的形体带有流动高光与折射边缘，呈现液态金属效果。",
+  "behavior": "打开即自动流动；点击画面切换金属形体的形状。",
+  "styleTags": [
+   "金属",
+   "材质",
+   "高光"
+  ],
+  "interactionTags": [
+   "自动播放",
+   "点击"
+  ],
+  "keywords": [
+   "paper shaders",
+   "webgl",
+   "liquid metal",
+   "chrome"
+  ]
+ },
+ "matterjs:cloth": {
+  "kind": "物理交互",
+  "titleZh": "可拖拽布料",
+  "feature": "Matter.js 官方 cloth 示例：由质点与约束连成的网格布料在重力下垂坠、摆动，线框呈现柔软的布面。",
+  "behavior": "用鼠标按住布料上的点拖拽、甩动，松手后布料继续受重力与约束摆动。",
+  "styleTags": [
+   "物理拟态",
+   "线框"
+  ],
+  "interactionTags": [
+   "拖拽"
+  ],
+  "keywords": [
+   "matter.js",
+   "physics",
+   "cloth",
+   "constraint"
+  ]
+ },
+ "matterjs:softbody": {
+  "kind": "物理交互",
+  "titleZh": "软体堆叠与鼠标拖拽",
+  "feature": "Matter.js 官方 softBody 示例：多个由粒子和约束构成的软体方块与长条相互碰撞、挤压变形。",
+  "behavior": "用鼠标拖拽软体，软体会被拉伸、碰撞并回弹。",
+  "styleTags": [
+   "物理拟态",
+   "线框"
+  ],
+  "interactionTags": [
+   "拖拽"
+  ],
+  "keywords": [
+   "matter.js",
+   "physics",
+   "soft body"
+  ]
+ },
+ "cobe:globe": {
+  "kind": "背景动效",
+  "titleZh": "可拖动 点阵地球仪",
+  "feature": "cobe 渲染的深色点阵地球，大陆由发光小点构成，粉色标记点之间以弧线相连，边缘有柔和光晕。",
+  "behavior": "地球自动缓慢旋转；按住拖动可自由旋转地球。",
+  "styleTags": [
+   "点阵",
+   "深色",
+   "光晕"
+  ],
+  "interactionTags": [
+   "自动播放",
+   "拖拽"
+  ],
+  "keywords": [
+   "cobe",
+   "webgl",
+   "globe",
+   "markers"
+  ]
+ },
+ "mojs:bursts": {
+  "kind": "微交互",
+  "titleZh": "点击爆裂动效",
+  "feature": "mo.js Burst 爆裂动效：彩色圆点、方块、多边形与白色短线从点击处向外迸射并缩小消失。",
+  "behavior": "点击任意位置在该处迸出爆裂；打开后也会自动在不同位置循环播放几次爆裂。",
+  "styleTags": [
+   "彩色",
+   "粒子"
+  ],
+  "interactionTags": [
+   "点击",
+   "自动播放"
+  ],
+  "keywords": [
+   "mo.js",
+   "burst",
+   "motion graphics"
+  ]
+ },
+ "twojs:lissajous": {
+  "kind": "生成艺术",
+  "titleZh": "利萨如光带",
+  "feature": "用 Two.js 路径绘制的三条彩色利萨如曲线，持续流动交错，形成发光的编织光带。",
+  "behavior": "打开即自动流动；移动光标改变曲线频率，光带形态随之变化。",
+  "styleTags": [
+   "生成艺术",
+   "霓虹",
+   "深色"
+  ],
+  "interactionTags": [
+   "自动播放",
+   "光标跟随"
+  ],
+  "keywords": [
+   "two.js",
+   "canvas",
+   "lissajous",
+   "generative"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+Upstream: https://github.com/legomushroom/mojs @ 0a9cf9a87dd5637e6fa770755e79048489bcf817
+License: MIT
+Built from the upstream lockfile install (frozen) with esbuild 0.28.2 as one IIFE.
+entry.tsx is the local mount wrapper.
+src/ 为上游原样源码（含 CoffeeScript 模块）；打包时用上游 devDependency coffeescript 2.7.0 以 bare 模式把 .coffee 编译为 JS，并复现上游 webpack 的别名与 build.revision/build.mode 定义。爆裂用法参照上游 dev/index.js，由本站写成点击触发的演示。
+Original sources: originals/; bundled third-party licenses: THIRD-PARTY.md.
